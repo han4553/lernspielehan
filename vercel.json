@@ -51,6 +51,14 @@
     {
       "source": "/kaufvertragsstoerungen/",
       "destination": "/kaufvertragsstoerungen/Kaufvertragsstoerungen.html"
+    },
+    {
+      "source": "/1-2-oder-3",
+      "destination": "/1-2-oder-3/Eins_Zwei_Drei.html"
+    },
+    {
+      "source": "/1-2-oder-3/",
+      "destination": "/1-2-oder-3/Eins_Zwei_Drei.html"
     }
   ],
   "redirects": [
