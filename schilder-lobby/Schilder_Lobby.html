@@ -2565,8 +2565,12 @@ function toast(t){const e=document.createElement('div');e.className='toast';e.te
 function flo(t){const e=document.createElement('div');e.className='fl';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1000);}
 
 /* ============ Fragen aus Seed bauen ============ */
-function distract(c,pool,k,r){
+const wset=c=>new Set(BY[c].n.toLowerCase().split(/[^a-zäöüß0-9]+/).filter(w=>w.length>3));
+function sim(a,b){const A=wset(a),B=wset(b);let n=0;A.forEach(w=>{if(B.has(w))n++;});return n+cp(BY[a].n,BY[b].n)/40;}
+function distract(c,pool,k,r,hard){
   let cand=shufR(pool.filter(x=>!clash(c,x)),r);
+  if(hard)cand=cand.map(x=>[x,sim(c,x)]).sort((a,b)=>b[1]-a[1]).slice(0,Math.max(k+3,10)).map(z=>z[0]);
+  if(hard)cand=shufR(cand,r);
   if(cand.length<k)cand=cand.concat(shufR(D.map(x=>x.c).filter(x=>!clash(c,x)&&!cand.includes(x)),r));
   const out=[];for(const x of cand){if(out.every(y=>!clash(x,y)))out.push(x);if(out.length===k)break;}
   return out;
@@ -2577,7 +2581,7 @@ function buildQs(seed,cfg){
   const same=c=>pool.filter(x=>BY[x].k===BY[c].k);
   const mp=shufR(MASS.filter(m=>BY[m[0]]&&cats.includes(BY[m[0]].k)),r);
   let mi=0,used=new Set(),out=[];
-  const pat=['name','mass','sign','match','mass','name','mass','sign','match','mass'];
+  const pat=cfg.mode==='match'?['match']:['name','mass','sign','match','mass','name','mass','sign','match','mass'];
   const take=()=>{let av=pool.filter(x=>!used.has(x));if(av.length<4){used=new Set();av=pool.slice();}const c=av[Math.floor(r()*av.length)];used.add(c);return c;};
   for(let i=0;i<cfg.n;i++){
     let t=pat[i%pat.length];
@@ -2588,17 +2592,18 @@ function buildQs(seed,cfg){
     }
     if(t==='match'){
       const cs=[];let tries=0;
+      if(cfg.hard){const b=take();cs.push(b);const sm=shufR(same(b).filter(x=>x!==b),r);for(const x of sm){if(cs.length>=4)break;if(cs.every(y=>!clash(x,y)))cs.push(x);}}
       while(cs.length<4&&tries++<80){const c=take();if(cs.every(y=>!clash(c,y)))cs.push(c);}
       while(cs.length<4)cs.push(take());
       out.push({t:'match',cs,pm:shufR([0,1,2,3],r)});continue;
     }
     const c=take();
-    const o=shufR([c,...distract(c,same(c).length>=8?same(c):pool,3,r)],r);
+    const o=shufR([c,...distract(c,same(c).length>=8?same(c):pool,3,r,cfg.hard)],r);
     out.push({t,c,o,a:o.indexOf(c)});
   }
   return out;
 }
-const qDur=(q,cfg)=>({name:20,sign:20,mass:35,match:50}[q.t])*(cfg.calm?1.5:1);
+const qDur=(q,cfg)=>({name:20,sign:20,mass:35,match:50}[q.t])*(cfg.calm?1.5:1)*(cfg.hard?0.8:1);
 function calcPts(q,ok,left,dur,h,pairs,wrong){
   left=Math.max(0,left);
   if(q.t==='match')return Math.max(0,pairs*125+(pairs===4?Math.floor(200*left/dur):0)-wrong*25-(h?50:0));
@@ -2616,7 +2621,7 @@ async function api(a,o){
 async function retry(f,n=3){for(let i=0;i<n;i++){try{return await f();}catch(e){if(i===n-1)throw e;await new Promise(r=>setTimeout(r,700*(i+1)));}}}
 
 /* ============ Zustand ============ */
-let APP={role:null,code:null,pid:null,hk:null,name:'',av:AVS[0],cfg:null,seed:null,qs:null,off:0,S:null,res:{},missed:{},score:0,view:'',busy:false,pollT:null,pollN:0,setup:{n:10,cats:'MPWEF',calm:0,auto:1}};
+let APP={role:null,code:null,pid:null,hk:null,name:'',av:AVS[0],cfg:null,seed:null,qs:null,off:0,S:null,res:{},missed:{},score:0,view:'',busy:false,pollT:null,pollN:0,setup:{n:10,cats:'MPWEF',calm:0,auto:1,mode:'mix',hard:0}};
 let QS=null;
 const srv=()=>Date.now()+APP.off;
 const SKEY='schilderLobby.v1';
@@ -2632,6 +2637,8 @@ function settingsForm(solo){
   return `<label class="f">Anzahl Fragen</label><div class="chips" id="sN">${[10,15,20].map(n=>`<button class="chip${s.n===n?' on':''}" data-n="${n}">${n}</button>`).join('')}</div>
   <label class="f">Zeichengruppen</label><div class="chips" id="sC">${Object.keys(CATS).map(k=>`<button class="chip${s.cats.includes(k)?' on':''}" data-k="${k}">${CATS[k].n}</button>`).join('')}</div>
   <label class="f">Tempo</label><div class="chips" id="sT"><button class="chip${s.calm?'':' on'}" data-c="0">Normal</button><button class="chip${s.calm?' on':''}" data-c="1">Ruhig (+50 % Zeit)</button></div>
+  <label class="f">Aufgaben</label><div class="chips" id="sM"><button class="chip${s.mode==='match'?'':' on'}" data-m="mix">Gemischt</button><button class="chip${s.mode==='match'?' on':''}" data-m="match">Nur Zuordnen</button></div>
+  <label class="f">Schwierigkeit</label><div class="chips" id="sH"><button class="chip${s.hard?'':' on'}" data-h="0">Normal</button><button class="chip${s.hard?' on':''}" data-h="1">Schwer (ähnliche Zeichen, 20 % weniger Zeit)</button></div>
   ${solo?'':`<label class="f">Ablauf</label><div class="chips" id="sA"><button class="chip${s.auto?' on':''}" data-a="1">Auto-Weiter nach der Auflösung</button><button class="chip${s.auto?'':' on'}" data-a="0">Ich klicke selbst weiter</button></div>`}`;
 }
 function bindSettings(solo){
@@ -2639,6 +2646,8 @@ function bindSettings(solo){
   document.querySelectorAll('#sN .chip').forEach(b=>b.onclick=()=>{s.n=+b.dataset.n;document.querySelectorAll('#sN .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sC .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let c=s.cats;if(c.includes(k)){if(c.length>1)c=c.replace(k,'');}else c+=k;s.cats=c;b.classList.toggle('on',c.includes(k));});
   document.querySelectorAll('#sT .chip').forEach(b=>b.onclick=()=>{s.calm=+b.dataset.c;document.querySelectorAll('#sT .chip').forEach(x=>x.classList.toggle('on',x===b));});
+  document.querySelectorAll('#sM .chip').forEach(b=>b.onclick=()=>{s.mode=b.dataset.m;document.querySelectorAll('#sM .chip').forEach(x=>x.classList.toggle('on',x===b));});
+  document.querySelectorAll('#sH .chip').forEach(b=>b.onclick=()=>{s.hard=+b.dataset.h;document.querySelectorAll('#sH .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sA .chip').forEach(b=>b.onclick=()=>{s.auto=+b.dataset.a;document.querySelectorAll('#sA .chip').forEach(x=>x.classList.toggle('on',x===b));});
 }
 function home(msg){
@@ -2687,7 +2696,7 @@ async function doJoin(){
 async function doCreate(){
   const e=$('#merr');e.textContent='Erstelle Raum …';
   const s=APP.setup;
-  try{const r=await retry(()=>api('create',{cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:s.auto}}));
+  try{const r=await retry(()=>api('create',{cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:s.auto,mode:s.mode,hard:s.hard}}));
     if(r.err){e.textContent=r.err;return;}
     Object.assign(APP,{role:'host',code:r.code,hk:r.hk,seed:r.seed,cfg:r.cfg,off:r.now-Date.now(),res:{},missed:{},score:0});
     saveSess();enter();
@@ -2748,7 +2757,7 @@ function hostLobby(){
   $('#app').innerHTML=`<section class="plate" style="text-align:center"><div style="font-weight:800">Gehe auf <b>${esc(url.replace(/^https?:\/\//,'').replace(/\?raum=.*/,''))}</b> und gib diesen Code ein:</div>
    <div style="margin:10px 0"><div class="code">${APP.code}</div></div>
    <div class="row" style="justify-content:center;gap:24px"><div class="qrbox">${qrSvg(url)}</div>
-   <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
+   <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${c.mode==='match'?'nur Zuordnen':'gemischt'} · ${c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
    <div class="row"><button class="btn alt" id="cp">🔗 Link kopieren</button></div></div></div></section>
    <section class="plate"><h2>Spieler in der Lobby <small id="pc"></small></h2><div id="pl"></div>
    <div class="row" style="margin-top:12px"><button class="btn big" id="go" disabled>Spiel starten</button></div></section>`;
@@ -3024,7 +3033,7 @@ function hostEnd(){
 function soloPlayers(){return [{id:'me',n:'Du',av:APP.av,s:APP.score,ls:Date.now()}];}
 function soloStart(){
   const s=APP.setup;
-  Object.assign(APP,{role:'solo',code:null,pid:'me',name:'Du',seed:Math.floor(Math.random()*2**31),cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:0},res:{},missed:{},score:0,off:0});
+  Object.assign(APP,{role:'solo',code:null,pid:'me',name:'Du',seed:Math.floor(Math.random()*2**31),cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:0,mode:s.mode,hard:s.hard},res:{},missed:{},score:0,off:0});
   APP.qs=buildQs(APP.seed,APP.cfg);soloGo(0);
 }
 function soloGo(i){
