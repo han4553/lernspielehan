@@ -70,6 +70,9 @@ input[type=text]:focus{border-color:var(--yel)}
 .opts.img{grid-template-columns:1fr 1fr}
 .opts.img .opt{padding:8px;aspect-ratio:1;background:#fff}
 .opts.img .opt .sg{pointer-events:none}
+.opts.tf{grid-template-columns:1fr 1fr}.opts.tf .opt{text-align:center;font-size:20px}
+.pxc{width:100%;height:100%;display:block;border-radius:12px;background:#fff;border:3px solid #000}
+.est{display:flex;gap:10px;align-items:center;margin:12px 0}.est input{flex:1;min-width:0;font-size:28px;font-weight:800;padding:12px;border:3px solid #000;border-radius:14px;text-align:center}.est span{font-weight:800;font-size:20px}
 .mrow{display:flex;gap:12px;align-items:center;margin-bottom:8px}
 .mrow .sgw{width:min(30vw,120px);height:min(30vw,120px);flex:none}
 .sit{margin:0;font-size:17px;line-height:1.4;font-weight:700}
@@ -2536,6 +2539,20 @@ const FACTS=[
  'Der Notruf <b>112</b> gilt in der ganzen EU. Wichtig sind die fünf W-Fragen: Wo, Was, Wie viele, Welche Verletzungen, Warten auf Rückfragen.',
  'Gefährdungsgrade: <b>GEFAHR</b> (rot, hoch), <b>WARNUNG</b> (orange, mittel), <b>VORSICHT</b> (gelb, niedrig).'
 ];
+const cntK=k=>D.filter(x=>x.k===k).length;
+const EST=[
+ {q:'Wie viele Verbotszeichen enthält diese Sammlung?',v:cntK('P'),u:'Zeichen',c:'P002',e:'Es sind '+cntK('P')+' Verbotszeichen: rund, roter Rand mit Balken.'},
+ {q:'Wie viele Gebotszeichen enthält diese Sammlung?',v:cntK('M'),u:'Zeichen',c:'M014',e:'Es sind '+cntK('M')+' Gebotszeichen: rund und blau.'},
+ {q:'Wie viele Warnzeichen enthält diese Sammlung?',v:cntK('W'),u:'Zeichen',c:'W011',e:'Es sind '+cntK('W')+' Warnzeichen: Dreieck, gelb.'},
+ {q:'Wie viele Rettungszeichen enthält diese Sammlung?',v:cntK('E'),u:'Zeichen',c:'E003',e:'Es sind '+cntK('E')+' Rettungszeichen: grün, quadratisch oder rechteckig.'},
+ {q:'Wie viele Brandschutzzeichen enthält diese Sammlung?',v:cntK('F'),u:'Zeichen',c:'F001',e:'Es sind '+cntK('F')+' Brandschutzzeichen: rot und quadratisch.'},
+ {q:'Alle wie viele Jahre muss ein Feuerlöscher mindestens geprüft werden?',v:2,u:'Jahre',c:'F001',e:'Feuerlöscher werden mindestens alle 2 Jahre von einem Sachkundigen geprüft (ASR A2.2).'},
+ {q:'Wie lang darf ein Fluchtweg in einem normalen Büro oder Lager höchstens sein?',v:35,u:'m',c:'E001',e:'Bis zu einem sicheren Bereich sind höchstens 35 m Lauflänge erlaubt, bei erhöhter Brandgefahr 25 m (ASR A2.3).'},
+ {q:'Wie viele Ersthelfer sind in einem Industriebetrieb mit 200 Beschäftigten mindestens nötig?',v:20,u:'Ersthelfer',c:'E003',e:'In Industrie und sonstigen Betrieben sind es 10 %, in Verwaltung und Handel 5 % der Beschäftigten (DGUV Vorschrift 1).'},
+ {q:'Wie viele Brandklassen gibt es in Europa?',v:5,u:'Klassen',c:'F001',e:'A feste Stoffe, B Flüssigkeiten, C Gase, D Metalle, F Speiseöle und Fette.'},
+ {q:'Wie weit darf der nächste Feuerlöscher höchstens entfernt sein?',v:20,u:'m',c:'F001',e:'Die Lauflänge zum nächsten Feuerlöscher darf höchstens 20 m betragen (ASR A2.2).'},
+ {q:'Ab wie vielen Beschäftigten muss ein Betrieb Sicherheitsbeauftragte bestellen?',v:20,u:'Beschäftigte',c:'M014',e:'Ab 20 Beschäftigten sind Sicherheitsbeauftragte Pflicht (§ 22 SGB VII).'}
+];
 const MEMES=[
  {c:'P002',t:'Schild: Rauchen verboten',b:'Azubi: „Ist nur E-Zigarette“'},
  {c:'M014',t:'Baustelle ohne Helm',b:'Das Schild: „Ich sehe was, was du nicht siehst“'},
@@ -2581,7 +2598,8 @@ function buildQs(seed,cfg){
   const same=c=>pool.filter(x=>BY[x].k===BY[c].k);
   const mp=shufR(MASS.filter(m=>BY[m[0]]&&cats.includes(BY[m[0]].k)),r);
   let mi=0,used=new Set(),out=[];
-  const pat=cfg.mode==='match'?['match']:['name','mass','sign','match','mass','name','mass','sign','match','mass'];
+  const pat=cfg.mode==='match'?['match']:cfg.mode==='pix'?['pix']:['name','mass','pix','match','tf','mass','odd','grp','est','sign','mass','pix','match','rule','tf','mass','odd','est','name','match'];
+  const ep=shufR(EST,r);let ei=0;
   const take=()=>{let av=pool.filter(x=>!used.has(x));if(av.length<4){used=new Set();av=pool.slice();}const c=av[Math.floor(r()*av.length)];used.add(c);return c;};
   for(let i=0;i<cfg.n;i++){
     let t=pat[i%pat.length];
@@ -2590,6 +2608,18 @@ function buildQs(seed,cfg){
         out.push({t:'mass',c:m[0],q:m[1],o:o.map(z=>z.x),a:o.findIndex(z=>z.ok),e:m[4]});continue;}
       t='name';
     }
+    if(t==='est'){if(ei<ep.length){const e=ep[ei++];out.push({t:'est',c:BY[e.c]?e.c:D[0].c,q:e.q,v:e.v,u:e.u,e:e.e});continue;}t='name';}
+    if(t==='tf'){const c=take();const tr=r()<0.5;let sh=c;if(!tr){sh=distract(c,pool.length>=8?pool:D.map(x=>x.c),1,r,cfg.hard)[0]||c;}out.push({t:'tf',c,sh,o:['Stimmt','Stimmt nicht'],a:sh===c?0:1});continue;}
+    if(t==='grp'){const c=take(),k=BY[c].k;const o=shufR([k,...shufR(Object.keys(CATS).filter(x=>x!==k),r).slice(0,3)],r).map(x=>CATS[x].n);out.push({t:'grp',c,o,a:o.indexOf(CATS[k].n)});continue;}
+    if(t==='rule'){const ks=Object.keys(CATS),k=ks[Math.floor(r()*ks.length)],ex=shufR(D.filter(x=>x.k===k).map(x=>x.c),r)[0];const vb=r()<0.5;const tx=vb?CATS[k].verb:CATS[k].rule;
+      const o=shufR([k,...shufR(ks.filter(x=>x!==k),r).slice(0,3)],r).map(x=>CATS[x].n);out.push({t:'rule',c:ex,k,verb:vb,text:tx,q:(vb?'Welche Gruppe bedeutet: ':'Welche Gruppe sieht so aus: ')+tx,o,a:o.indexOf(CATS[k].n)});continue;}
+    if(t==='odd'){const ks=Object.keys(CATS).filter(k=>pool.filter(x=>BY[x].k===k).length>=3);const k=ks.length?ks[Math.floor(r()*ks.length)]:null;
+      if(k){const par={M:'P',P:'M',E:'F',F:'E',W:'P'};const three=[];for(const x of shufR(pool.filter(x=>BY[x].k===k),r)){if(three.every(y=>!clash(x,y)))three.push(x);if(three.length===3)break;}
+        const k2=cfg.hard&&par[k]?par[k]:shufR(Object.keys(CATS).filter(x=>x!==k),r)[0];
+        const od=shufR(D.filter(x=>x.k===k2).map(x=>x.c),r).find(x=>three.every(y=>!clash(x,y)));
+        if(three.length===3&&od){const o=shufR([...three,od],r);out.push({t:'odd',c:od,k,o,a:o.indexOf(od)});continue;}}
+      t='name';}
+    if(t==='pix'){const c=take();const o=shufR([c,...distract(c,same(c).length>=8?same(c):pool,3,r,cfg.hard)],r);out.push({t:'name',px:1,c,o,a:o.indexOf(c)});continue;}
     if(t==='match'){
       const cs=[];let tries=0;
       if(cfg.hard){const b=take();cs.push(b);const sm=shufR(same(b).filter(x=>x!==b),r);for(const x of sm){if(cs.length>=4)break;if(cs.every(y=>!clash(x,y)))cs.push(x);}}
@@ -2603,9 +2633,10 @@ function buildQs(seed,cfg){
   }
   return out;
 }
-const qDur=(q,cfg)=>({name:20,sign:20,mass:35,match:50}[q.t])*(cfg.calm?1.5:1)*(cfg.hard?0.8:1);
+const qDur=(q,cfg)=>(q.px?25:{name:20,sign:20,mass:35,match:50,tf:15,grp:20,rule:25,odd:25,est:40}[q.t])*(cfg.calm?1.5:1)*(cfg.hard?0.8:1);
 function calcPts(q,ok,left,dur,h,pairs,wrong){
   left=Math.max(0,left);
+  if(q.t==='est'){const e=Math.abs(pairs-q.v)/q.v;return Math.max(0,Math.round(1000*Math.max(0,1-e/0.5))-[0,100,250][h]);}
   if(q.t==='match')return Math.max(0,pairs*125+(pairs===4?Math.floor(200*left/dur):0)-wrong*25-(h?50:0));
   if(!ok)return 0;
   return Math.max(0,500+Math.floor(500*left/dur)-[0,100,250][h]);
@@ -2637,7 +2668,7 @@ function settingsForm(solo){
   return `<label class="f">Anzahl Fragen</label><div class="chips" id="sN">${[10,15,20].map(n=>`<button class="chip${s.n===n?' on':''}" data-n="${n}">${n}</button>`).join('')}</div>
   <label class="f">Zeichengruppen</label><div class="chips" id="sC">${Object.keys(CATS).map(k=>`<button class="chip${s.cats.includes(k)?' on':''}" data-k="${k}">${CATS[k].n}</button>`).join('')}</div>
   <label class="f">Tempo</label><div class="chips" id="sT"><button class="chip${s.calm?'':' on'}" data-c="0">Normal</button><button class="chip${s.calm?' on':''}" data-c="1">Ruhig (+50 % Zeit)</button></div>
-  <label class="f">Aufgaben</label><div class="chips" id="sM"><button class="chip${s.mode==='match'?'':' on'}" data-m="mix">Gemischt</button><button class="chip${s.mode==='match'?' on':''}" data-m="match">Nur Zuordnen</button></div>
+  <label class="f">Aufgaben</label><div class="chips" id="sM"><button class="chip${s.mode==='match'||s.mode==='pix'?'':' on'}" data-m="mix">Gemischt</button><button class="chip${s.mode==='match'?' on':''}" data-m="match">Nur Zuordnen</button><button class="chip${s.mode==='pix'?' on':''}" data-m="pix">Nur Pixel-Schilder</button></div>
   <label class="f">Schwierigkeit</label><div class="chips" id="sH"><button class="chip${s.hard?'':' on'}" data-h="0">Normal</button><button class="chip${s.hard?' on':''}" data-h="1">Schwer (ähnliche Zeichen, 20 % weniger Zeit)</button></div>
   ${solo?'':`<label class="f">Ablauf</label><div class="chips" id="sA"><button class="chip${s.auto?' on':''}" data-a="1">Auto-Weiter nach der Auflösung</button><button class="chip${s.auto?'':' on'}" data-a="0">Ich klicke selbst weiter</button></div>`}`;
 }
@@ -2757,7 +2788,7 @@ function hostLobby(){
   $('#app').innerHTML=`<section class="plate" style="text-align:center"><div style="font-weight:800">Gehe auf <b>${esc(url.replace(/^https?:\/\//,'').replace(/\?raum=.*/,''))}</b> und gib diesen Code ein:</div>
    <div style="margin:10px 0"><div class="code">${APP.code}</div></div>
    <div class="row" style="justify-content:center;gap:24px"><div class="qrbox">${qrSvg(url)}</div>
-   <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${c.mode==='match'?'nur Zuordnen':'gemischt'} · ${c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
+   <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${c.mode==='match'?'nur Zuordnen':c.mode==='pix'?'nur Pixel-Schilder':'gemischt'} · ${c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
    <div class="row"><button class="btn alt" id="cp">🔗 Link kopieren</button></div></div></div></section>
    <section class="plate"><h2>Spieler in der Lobby <small id="pc"></small></h2><div id="pl"></div>
    <div class="row" style="margin-top:12px"><button class="btn big" id="go" disabled>Spiel starten</button></div></section>`;
@@ -2801,6 +2832,30 @@ function factHTML(i){
   return `<div class="meme"><div class="sgw">${sg(m.c)}</div><p>${esc(m.t)}<small>${esc(m.b)}</small></p></div>`;
 }
 
+/* ============ Pixel-Schilder ============ */
+const PXD={};
+const pixHTML=c=>`<canvas class="pxc" data-c="${c}" width="256" height="256"></canvas>`;
+function pxBase(c,cb){
+  if(PXD[c])return cb(PXD[c]);
+  const sym=document.getElementById('z-'+c.toLowerCase());if(!sym)return;
+  const vb=sym.getAttribute('viewBox')||'0 0 200 200',img=new Image();
+  img.onload=()=>{const k=document.createElement('canvas');k.width=k.height=64;const x=k.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,64,64);x.drawImage(img,0,0,64,64);PXD[c]={img,d:x.getImageData(0,0,64,64).data};cb(PXD[c]);};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="256" height="256">${sym.innerHTML}</svg>`);
+}
+function pxDraw(cv,c,frac){
+  const cs=frac>=0.9?1:Math.max(1,Math.round(64/(4*Math.pow(16,frac))));
+  if(cv._cs===cs)return;
+  pxBase(c,b=>{
+    if(cv._cs===cs)return;cv._cs=cs;const g=cv.getContext('2d');
+    if(cs===1){g.imageSmoothingEnabled=true;g.fillStyle='#fff';g.fillRect(0,0,256,256);g.drawImage(b.img,0,0,256,256);return;}
+    const sc=4;
+    for(let y=0;y<64;y+=cs)for(let x=0;x<64;x+=cs){let r=0,gg=0,bb=0,n=0;
+      for(let j=y;j<Math.min(64,y+cs);j++)for(let i=x;i<Math.min(64,x+cs);i++){const o=(j*64+i)*4;r+=b.d[o];gg+=b.d[o+1];bb+=b.d[o+2];n++;}
+      g.fillStyle=`rgb(${r/n|0},${gg/n|0},${bb/n|0})`;g.fillRect(x*sc,y*sc,Math.min(cs,64-x)*sc,Math.min(cs,64-y)*sc);}
+  });
+}
+function pxTick(){const cv=document.querySelector('canvas.pxc');if(!cv||!QS||!QS.q.px)return;pxDraw(cv,cv.dataset.c,Math.min(1,Math.max(0,1-QS.left/QS.dur)));}
+
 /* ============ Frage (Spieler, Solo) ============ */
 function newQS(q,qi,dur,kind){return {q,qi,dur,kind,locked:false,h:0,hs:'idle',hints:[],struck:[],sel:null,pairs:{},wrong:0,missed:new Set(),left:dur,t:null,active:true};}
 function headQ(qi){return `<div class="qhead"><span class="pill">Frage <b>${qi+1}</b>/${APP.qs.length}</span><span class="pill">⭐ <b id="sc">${myScore()}</b></span></div>
@@ -2811,20 +2866,33 @@ function playerQ(){
   QS=newQS(q,qi,dur,'play');
   if(APP.res[qi]){showWait();return;}
   let body='';
-  if(q.t==='name')body=`<h2>Was bedeutet dieses Schild?</h2><div class="bigsign sgw">${sg(q.c)}</div><div class="opts" id="opts">${q.o.map((c,i)=>`<button class="opt" data-i="${i}">${esc(BY[c].n)}</button>`).join('')}</div>`;
+  if(q.t==='name'&&q.px)body=`<h2>Was bedeutet dieses Schild? <small>Es wird immer schärfer</small></h2><div class="bigsign">${pixHTML(q.c)}</div><div class="opts" id="opts">${q.o.map((c,i)=>`<button class="opt" data-i="${i}">${esc(BY[c].n)}</button>`).join('')}</div>`;
+  else if(q.t==='name')body=`<h2>Was bedeutet dieses Schild?</h2><div class="bigsign sgw">${sg(q.c)}</div><div class="opts" id="opts">${q.o.map((c,i)=>`<button class="opt" data-i="${i}">${esc(BY[c].n)}</button>`).join('')}</div>`;
   if(q.t==='sign')body=`<h2>Welches Schild bedeutet:<br><span style="color:var(--yel)">${esc(BY[q.c].n)}</span></h2><div class="opts img" id="opts">${q.o.map((c,i)=>`<button class="opt" data-i="${i}">${sg(c)}</button>`).join('')}</div>`;
   if(q.t==='mass')body=`<div class="mrow"><div class="sgw">${sg(q.c)}</div><p class="sit">${esc(q.q)}</p></div><h2>Welche Maßnahme ist richtig?</h2><div class="opts" id="opts">${q.o.map((x,i)=>`<button class="opt" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
+  if(q.t==='tf')body=`<h2>Stimmt das?</h2><div class="mrow"><div class="sgw">${sg(q.c)}</div><p class="sit">Dieses Schild bedeutet:<br><b>„${esc(BY[q.sh].n)}“</b></p></div><div class="opts tf" id="opts">${q.o.map((x,i)=>`<button class="opt" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
+  if(q.t==='grp')body=`<h2>Zu welcher Zeichengruppe gehört dieses Schild?</h2><div class="bigsign sgw">${sg(q.c)}</div><div class="opts" id="opts">${q.o.map((x,i)=>`<button class="opt" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
+  if(q.t==='rule')body=`<h2>${q.verb?'Welche Zeichengruppe bedeutet:':'Welche Zeichengruppe sieht so aus:'}<br><span style="color:var(--yel)">${esc(q.text)}</span></h2><div class="opts" id="opts">${q.o.map((x,i)=>`<button class="opt" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
+  if(q.t==='odd')body=`<h2>Welches Schild gehört <u>nicht</u> zu den anderen drei?</h2><div class="opts img" id="opts">${q.o.map((c,i)=>`<button class="opt" data-i="${i}">${sg(c)}</button>`).join('')}</div>`;
+  if(q.t==='est')body=`<h2>Schätze!</h2><p class="sit" style="font-size:19px">${esc(q.q)}</p><div class="est"><input id="eg" type="text" inputmode="decimal" autocomplete="off" placeholder="Dein Tipp"><span>${esc(q.u)}</span></div><button class="btn big" id="eok">Tipp abgeben</button>`;
   if(q.t==='match')body=`<h2>Ordne die Schilder zu <small>Schild antippen, dann die Bedeutung</small></h2><div class="mgrid"><div class="mcol" id="ms">${q.cs.map((c,i)=>`<button class="msg" data-s="${i}">${sg(c)}</button>`).join('')}</div><div class="mcol" id="mn">${q.pm.map((p,j)=>`<button class="mnm" data-n="${j}">${esc(BY[q.cs[p]].n)}</button>`).join('')}</div></div>`;
   $('#app').innerHTML=headQ(qi)+`<section class="plate" id="stage">${body}<div class="hint" id="hint"></div></section>`;
   renderHint();bindQ();uiTick();
 }
 function bindQ(){
   const q=QS.q;
-  if(q.t!=='match')document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.i));
+  if(q.t==='est'){const g=$('#eg');$('#eok').onclick=submitEst;g.onkeydown=e=>{if(e.key==='Enter')submitEst();};}
+  else if(q.t!=='match')document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.i));
   else{
     document.querySelectorAll('#ms .msg').forEach(b=>b.onclick=()=>{if(QS.locked)return;QS.sel=+b.dataset.s;document.querySelectorAll('#ms .msg').forEach(x=>x.classList.toggle('sel',x===b));renderHint();});
     document.querySelectorAll('#mn .mnm').forEach(b=>b.onclick=()=>pickName(+b.dataset.n,b));
   }
+}
+function estVal(){const e=$('#eg');if(!e)return NaN;const s=String(e.value).trim().replace(',','.');return s===''?NaN:+s;}
+function submitEst(){
+  if(!QS||QS.locked)return;const q=QS.q,g=estVal();
+  if(!isFinite(g)||g<0){toast('Bitte eine Zahl eingeben');return;}
+  submit({pts:calcPts(q,0,QS.left,QS.dur,QS.h,g,0),ok:Math.abs(g-q.v)/q.v<=0.1?1:0,pick:String(g),h:QS.h,missed:[]});
 }
 function pickOpt(i){
   if(QS.locked)return;const q=QS.q;
@@ -2868,10 +2936,11 @@ function uiTick(){
   if(!QS||!QS.active)return;
   const S=APP.S;const el=(srv()-S.ts)/1000;
   QS.left=Math.max(0,QS.dur-el);
+  pxTick();
   const tb=$('#tb'),tn=$('#tn'),bar=$('#tbar');
   if(tb){tb.style.width=(QS.left/QS.dur*100)+'%';tn.textContent=Math.ceil(QS.left)+' s';bar.classList.toggle('low',QS.left<6);}
   if(QS.kind==='play'&&QS.left<=0&&!QS.locked){
-    if(QS.q.t==='match')finishMatch();else submit({pts:0,ok:0,pick:'-',h:QS.h,missed:[QS.q.c]});
+    if(QS.q.t==='match')finishMatch();else if(QS.q.t==='est'){if(isFinite(estVal()))submitEst();else submit({pts:0,ok:0,pick:'-',h:QS.h,missed:[]});}else submit({pts:0,ok:0,pick:'-',h:QS.h,missed:[QS.q.c]});
     return;
   }
 }
@@ -2879,10 +2948,12 @@ setInterval(uiTick,250);
 
 /* ============ Hilfen (angenommen, mit Wartezeit, keine Lösung) ============ */
 function hintCost(){const q=QS.q;return q.t==='match'?[50]:[100,150];}
-function hintMax(){return QS.q.t==='match'?1:2;}
+function hintMax(){return QS.q.t==='match'||QS.q.t==='tf'?1:2;}
+function estHint(q,lv){const f=lv?[0.7,1.5]:[0.4,2.2];return `Der Wert liegt zwischen <b>${Math.max(0,Math.floor(q.v*f[0]))}</b> und <b>${Math.ceil(q.v*f[1])}</b> ${esc(q.u)}.`;}
 function hintText(){
   const q=QS.q;
   if(q.t==='match'){const c=BY[q.cs[QS.sel]];return c?`Das markierte Schild ist ein <b>${CATS[c.k].n}</b>: ${CATS[c.k].rule}. ${CATS[c.k].verb}`:'';}
+  if(q.t==='odd')return `Drei der Schilder gehören zu den <b>${CATS[q.k].n}</b>.`;
   const k=BY[q.c].k;
   return `Gesucht ist ein <b>${CATS[k].n}</b> (${CATS[k].rule}). ${CATS[k].verb}`;
 }
@@ -2907,23 +2978,34 @@ function hintGo(){
   setTimeout(()=>{
     if(!QS||QS!==q||q.locked)return;
     q.h=lv+1;q.hs='idle';
-    if(q.q.t==='match'){q.hints.push(hintText());}
+    const t=q.q.t;
+    const strike=n=>{
+      const wrong=q.q.o.map((_,i)=>i).filter(i=>i!==q.q.a&&!q.struck.includes(i));
+      const add=shufR(wrong,rng(q.qi*7+3+lv)).slice(0,n);q.struck.push(...add);
+      q.hints.push(n===1?'Eine falsche Antwort ist durchgestrichen.':'Zwei falsche Antworten sind durchgestrichen.');
+      add.forEach(i=>{const b=document.querySelector(`#opts .opt[data-i="${i}"]`);if(b)b.classList.add('struck');});
+    };
+    if(t==='match'){q.hints.push(hintText());}
+    else if(t==='est')q.hints.push(estHint(q.q,lv));
+    else if(t==='grp'||t==='rule')strike(1);
     else if(lv===0)q.hints.push(hintText());
-    else{
-      const wrong=q.q.o.map((_,i)=>i).filter(i=>i!==q.q.a);
-      const r=rng(q.qi*7+3);q.struck=shufR(wrong,r).slice(0,2);
-      q.hints.push('Zwei falsche Antworten sind durchgestrichen.');
-      q.struck.forEach(i=>{const b=document.querySelector(`#opts .opt[data-i="${i}"]`);if(b)b.classList.add('struck');});
-    }
+    else strike(2);
     renderHint();
   },wait);
 }
 
 /* ============ Auflösung ============ */
 function ranked(ps){return ps.slice().sort((a,b)=>b.s-a.s||String(a.n).localeCompare(String(b.n),'de'));}
-function optLabel(q,i){return q.t==='sign'?`<div class="sgw">${sg(q.o[i])}</div>`:esc(q.t==='name'?BY[q.o[i]].n:q.o[i]);}
+const optText=(q,i)=>q.t==='name'?BY[q.o[i]].n:q.o[i];
+function optLabel(q,i){return q.t==='sign'||q.t==='odd'?`<div class="sgw">${sg(q.o[i])}</div>`:esc(optText(q,i));}
+const fmtN=v=>String(v).replace('.',',');
 function answerBlock(q,small){
   if(q.t==='name'||q.t==='sign')return `<div class="ans ${small?'sm':''}"><div class="sgw">${sg(q.c)}</div><div><b>${esc(BY[q.c].n)}</b><div class="expl">${CATS[BY[q.c].k].n}: ${CATS[BY[q.c].k].rule}. ${CATS[BY[q.c].k].verb}</div></div></div>`;
+  if(q.t==='tf')return `<div class="ans"><div class="sgw">${sg(q.c)}</div><div><b>${q.a===0?'✔ Das stimmt':'✘ Das stimmt nicht'}: ${esc(BY[q.c].n)}</b><div class="expl">${CATS[BY[q.c].k].n}: ${CATS[BY[q.c].k].rule}.</div></div></div>`;
+  if(q.t==='grp')return `<div class="ans"><div class="sgw">${sg(q.c)}</div><div><b>${CATS[BY[q.c].k].n}</b><div class="expl">${CATS[BY[q.c].k].rule}. ${CATS[BY[q.c].k].verb}</div></div></div>`;
+  if(q.t==='rule')return `<div class="ans"><div class="sgw">${sg(q.c)}</div><div><b>${CATS[q.k].n}</b><div class="expl">${CATS[q.k].rule}. ${CATS[q.k].verb}</div></div></div>`;
+  if(q.t==='odd')return `<div class="ans"><div class="sgw">${sg(q.c)}</div><div><b>${esc(BY[q.c].n)}</b><div class="expl">Das ist ein ${CATS[BY[q.c].k].n}. Die anderen drei sind ${CATS[q.k].n}.</div></div></div>`;
+  if(q.t==='est')return `<div class="ans"><div class="sgw">${sg(q.c)}</div><div><b>${fmtN(q.v)} ${esc(q.u)}</b><div class="expl">${esc(q.e)}</div></div></div>`;
   if(q.t==='mass')return `<div class="ans"><div class="sgw">${sg(q.c)}</div><div><b>✔ ${esc(q.o[q.a])}</b><div class="expl">${esc(q.e)}</div></div></div>`;
   return q.cs.map(c=>`<div class="ans sm"><div class="sgw">${sg(c)}</div><div><b>${esc(BY[c].n)}</b></div></div>`).join('');
 }
@@ -2938,11 +3020,12 @@ function playerReveal(){
   const S=APP.S,qi=S.qi,q=APP.qs[qi];if(!q)return;
   const res=APP.res[qi];const ps=S.players||[];
   const cls=!res?'none':res.ok?'ok':(res.pts>0?'none':'bad');
-  const head=!res?'Keine Antwort':res.ok?(q.t==='match'?'Alles richtig!':'Richtig!'):(q.t==='match'?'Teilweise richtig':'Leider falsch');
+  const head=!res?'Keine Antwort':q.t==='est'?(res.ok?'Sehr nah dran!':res.pts>0?'Nicht schlecht':'Leider daneben'):res.ok?(q.t==='match'?'Alles richtig!':'Richtig!'):(q.t==='match'?'Teilweise richtig':'Leider falsch');
   const mine=ps.find(p=>p.id===APP.pid);
   const rk=ranked(ps).findIndex(p=>p.id===APP.pid)+1;
   let picked='';
-  if(res&&!res.ok&&q.t!=='match'&&res.pick!=='-'){const i=+res.pick;picked=`<p class="expl">Deine Antwort war: <b>${esc(q.t==='mass'?q.o[i]:BY[q.o[i]].n)}</b></p>`;}
+  if(res&&q.t==='est'&&res.pick!=='-')picked=`<p class="expl">Dein Tipp: <b>${esc(fmtN(res.pick))} ${esc(q.u)}</b></p>`;
+  else if(res&&!res.ok&&q.t!=='match'&&res.pick!=='-'){const i=+res.pick;picked=`<p class="expl">Deine Antwort war: <b>${esc(q.t==='odd'?BY[q.o[i]].n:optText(q,i))}</b></p>`;}
   $('#app').innerHTML=`<section class="plate res ${cls}"><div class="big">${head}</div><div class="pts">+${res?res.pts:0}</div>${res&&res.h?`<div class="expl">Hilfe genutzt (${res.h}×)</div>`:''}${picked}
    ${answerBlock(q)}<div class="expl">Dein Stand: <b>${mine?mine.s:APP.score}</b> Punkte${rk?' · Platz <b>'+rk+'</b> von '+ps.length:''}</div></section>
    <section class="plate"><h3>Rangliste</h3>${lbHTML(ps,APP.pid,5)}</section>${factHTML(qi)}`;
@@ -2964,13 +3047,24 @@ function playerEnd(){
 /* ============ Lehrkraft-Ansichten ============ */
 function boardPrompt(q,qi){
   let p='';
-  if(q.t==='name')p=`<div class="prompt"><div class="bigsign sgw">${sg(q.c)}</div><div class="qn">Was bedeutet dieses Schild?</div></div>`;
+  if(q.t==='tf')p=`<div class="prompt"><div class="bigsign sgw">${sg(q.c)}</div><div class="qn">Dieses Schild bedeutet:<br><span style="color:var(--yel)">„${esc(BY[q.sh].n)}“</span><br>Stimmt das?</div></div>`;
+  if(q.t==='grp')p=`<div class="prompt"><div class="bigsign sgw">${sg(q.c)}</div><div class="qn">Zu welcher Zeichengruppe gehört dieses Schild?</div></div>`;
+  if(q.t==='rule')p=`<div class="prompt"><div class="qn">${q.verb?'Welche Zeichengruppe bedeutet:':'Welche Zeichengruppe sieht so aus:'}<br><span style="color:var(--yel)">${esc(q.text)}</span></div></div>`;
+  if(q.t==='odd')p=`<div class="prompt"><div class="qn">Welches Schild gehört <u>nicht</u> zu den anderen drei?</div></div>`;
+  if(q.t==='est')p=`<div class="prompt"><div class="qn">${esc(q.q)}<br><span style="color:var(--yel)">Schätze in ${esc(q.u)}!</span></div></div>`;
+  if(q.t==='name'&&q.px)p=`<div class="prompt"><div class="bigsign">${pixHTML(q.c)}</div><div class="qn">Was bedeutet dieses Schild? Es wird immer schärfer.</div></div>`;
+  else if(q.t==='name')p=`<div class="prompt"><div class="bigsign sgw">${sg(q.c)}</div><div class="qn">Was bedeutet dieses Schild?</div></div>`;
   if(q.t==='sign')p=`<div class="prompt"><div class="qn">Welches Schild bedeutet: <span style="color:var(--yel)">${esc(BY[q.c].n)}</span>?</div></div>`;
   if(q.t==='mass')p=`<div class="prompt"><div class="bigsign sgw">${sg(q.c)}</div><p class="sit">${esc(q.q)}</p></div>`;
   if(q.t==='match')p=`<div class="prompt"><div class="qn">Ordne die vier Schilder ihrer Bedeutung zu</div></div><div class="signrow">${q.cs.map(c=>`<div class="sgw" style="width:110px;height:110px;animation:none">${sg(c)}</div>`).join('')}</div>`;
   return p;
 }
 function boardOpts(q,reveal,counts,total){
+  if(q.t==='est'){
+    if(!reveal)return '';
+    const S=APP.S,g=(S.players||[]).filter(p=>p.q&&p.q[S.qi]&&p.q[S.qi][3]!=='-').map(p=>({n:p.n,g:+p.q[S.qi][3],d:Math.abs(+p.q[S.qi][3]-q.v)})).sort((a,b)=>a.d-b.d).slice(0,12);
+    return `<div class="bopts">${g.map((x,i)=>`<div class="bo ${i===0?'right':''}"><span class="L">${i+1}</span>${esc(x.n)}: <b style="margin-left:6px">${esc(fmtN(x.g))}</b></div>`).join('')||'<div class="bo">Keine Tipps abgegeben</div>'}</div>`;
+  }
   if(q.t==='match')return `<div class="bopts">${q.pm.map((p,j)=>`<div class="bo"><span class="L">${j+1}</span>${esc(BY[q.cs[p]].n)}</div>`).join('')}</div>`;
   return `<div class="bopts">${q.o.map((_,i)=>{const c=counts?counts[i]||0:0,w=total?Math.round(c/total*100):0;
    return `<div class="bo ${reveal&&i===q.a?'right':''}"><span class="L">${L[i]}</span>${optLabel(q,i)}${reveal?`<span class="cnt">${c}×</span><span class="bar" style="width:${w}%"></span>`:''}</div>`;}).join('')}</div>`;
@@ -3015,7 +3109,7 @@ function hostEnd(){
   const S=APP.S,ps=S.players||[],r=ranked(ps),n=APP.qs.length;
   const pod=[1,0,2].filter(i=>r[i]).map(i=>`<div class="pod p${i+1}"><div class="sgw">${sg(r[i].av)}</div><div class="nm">${esc(r[i].n)}</div><div class="blk">${i+1}</div><b>${r[i].s}</b></div>`).join('');
   const hard=APP.qs.map((q,i)=>{let a=0,w=0;ps.forEach(p=>{const x=p.q&&p.q[i];if(x){a++;if(!x[1])w++;}});return {q,i,a,w,pct:a?w/a:0};}).filter(x=>x.a).sort((x,y)=>y.pct-x.pct).slice(0,5);
-  const lab=q=>q.t==='match'?'Zuordnung mit 4 Schildern':q.t==='mass'?q.q.slice(0,70)+'…':BY[q.c].n;
+  const lab=q=>q.t==='match'?'Zuordnung mit 4 Schildern':q.q?q.q.slice(0,70)+'…':BY[q.c].n;
   $('#app').innerHTML=`<section class="plate" style="text-align:center"><h2>🏆 Siegerehrung</h2><div class="podium">${pod||'<p>Keine Spieler</p>'}</div></section>
    <div class="grid2"><section class="plate"><h3>Alle Ergebnisse</h3><table class="lb">${r.map((p,i)=>`<tr><td class="r">${i+1}</td><td><div class="sgw">${sg(p.av)}</div></td><td>${esc(p.n)}</td><td class="s">${p.s}</td></tr>`).join('')}</table></section>
    <section class="plate"><h3>Hier lagen die meisten falsch</h3>${hard.map(x=>`<div class="hard"><div class="sgw">${sg(x.q.t==='match'?x.q.cs[0]:x.q.c)}</div><div><b>${esc(lab(x.q))}</b><div class="expl">Frage ${x.i+1}: ${Math.round(x.pct*100)} % nicht richtig (${x.w} von ${x.a})</div></div></div>`).join('')||'<p>Keine Daten</p>'}</section></div>
