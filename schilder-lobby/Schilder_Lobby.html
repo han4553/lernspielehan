@@ -96,6 +96,7 @@ svg.wk .lgA,svg.wk .lgB{transform-box:fill-box;transform-origin:50% 0}
 .rc.run svg.wk .lgA{animation:lgA .15s linear infinite alternate}.rc.run svg.wk .lgB{animation:lgB .15s linear infinite alternate}
 .wait svg.wk,.wkbig svg.wk{animation:wkidle 2s ease-in-out infinite}
 .wkcats{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.wkarr{display:flex;align-items:center;gap:10px;margin:8px 0}.wkarr .btn{min-width:64px;font-size:26px;padding:6px 0}.wkv{flex:1;text-align:center;line-height:1.25}.wkv b{display:block;font-size:12px;text-transform:uppercase;color:var(--yel)}.wkv span{display:block;font-size:19px;font-weight:800}.wkv small{opacity:.8}
+.mdesc{margin:4px 0 6px;font-size:13px;opacity:.85;line-height:1.3}.ci.scb.dd{grid-column:1/-1;flex-direction:row;text-align:left;padding:8px 10px}.ci.scb.dd .t{font-size:13px}
 .pxc{width:100%;height:100%;display:block;border-radius:12px;background:#fff;border:3px solid #000}
 .est{display:flex;gap:10px;align-items:center;margin:12px 0}.est input{flex:1;min-width:0;font-size:28px;font-weight:800;padding:12px;border:3px solid #000;border-radius:14px;text-align:center}.est span{font-weight:800;font-size:20px}
 .mrow{display:flex;gap:12px;align-items:center;margin-bottom:8px}
@@ -2690,13 +2691,14 @@ function buildQs(seed,cfg){
   const same=c=>pool.filter(x=>BY[x].k===BY[c].k);
   const mp=shufR(MASS.filter(m=>BY[m[0]]&&cats.includes(BY[m[0]].k)),r);
   let mi=0,used=new Set(),out=[];
-  const pat=cfg.mode==='match'?['match']:cfg.mode==='desc'?['mdesc']:cfg.mode==='scn'?['scn']:cfg.mode==='cat'?['cat']:cfg.mode==='catd'?['catd']:cfg.mode==='cats'?['cats']:cfg.mode==='pix'?['pix']:['name','mass','pix','match','tf','mass','odd','grp','est','scn','mass','pix','mdesc','rule','tf','mass','odd','est','scn','match'];
+  const pat=cfg.mode==='zuord'?['catd','scn','scn','scn','scn','scn','cats']:cfg.mode==='match'?['match']:cfg.mode==='desc'?['mdesc']:cfg.mode==='scn'?['scn']:cfg.mode==='cat'?['cat']:cfg.mode==='catd'?['catd']:cfg.mode==='cats'?['cats']:cfg.mode==='pix'?['pix']:['name','mass','pix','match','tf','mass','odd','grp','est','scn','mass','pix','mdesc','rule','tf','mass','odd','est','scn','match'];
   const cnt=k=>scoped.filter(x=>x.k===k).length,REP={M:'M014',P:'P002',W:'W011',E:'E003',F:'F001'};
   const ep=shufR([...EST,...GO.split('').map(k=>({q:'Wie viele '+CATS[k].n+' enthält diese Sammlung?',v:cnt(k),u:'Zeichen',c:REP[k],e:'Es sind '+cnt(k)+' '+CATS[k].n+': '+CATS[k].rule+'.'}))],r);let ei=0;
   const dpool=shufR(pool.filter(x=>BY[x].s),r);let di=0;
   const take=()=>{let av=pool.filter(x=>!used.has(x));if(av.length<4){used=new Set();av=pool.slice();}const c=av[Math.floor(r()*av.length)];used.add(c);return c;};
-  for(let i=0;i<cfg.n;i++){
-    let t=pat[i%pat.length];const lv=lvOf(i,cfg.n,cfg);
+  const NQ=cfg.mode==='zuord'?pat.length:cfg.n;
+  for(let i=0;i<NQ;i++){
+    let t=pat[i%pat.length];const lv=lvOf(i,NQ,cfg);
     if(t==='mass'){
       if(mi<mp.length){const m=mp[mi++];const o=shufR([{x:m[2],ok:1},...m[3].map(x=>({x,ok:0}))],r);
         out.push({t:'mass',c:m[0],q:m[1],o:o.map(z=>z.x),a:o.findIndex(z=>z.ok),e:m[4]});continue;}
@@ -2721,7 +2723,7 @@ function buildQs(seed,cfg){
     if(t==='cats'){const sp=shufR(pool.filter(x=>SCN[x]),r),cs=[];for(const x of sp){if(cs.length>=Math.min(lv===0?30:lv===1?35:40,sp.length))break;if(cs.every(y=>!clash(x,y)))cs.push(x);}out.push({t:'cat',sc:1,cs});continue;}
     if(t==='cat'||t==='catd'){const dd=t==='catd',cpool=dd?pool.filter(x=>BY[x].s):pool;const K=Math.min(dd?(lv===0?30:lv===1?35:40):(lv===0?30:lv===1?40:50),cpool.length),byk={};shufR(cpool,r).forEach(x=>{(byk[BY[x].k]=byk[BY[x].k]||[]).push(x);});
       const ks=Object.keys(byk),cs=[];let idx=0,g=0;while(cs.length<K&&g++<4000){const k=ks[idx++%ks.length],lst=byk[k];if(!lst.length){if(ks.every(z=>!byk[z].length))break;continue;}const x=lst.shift();if(cs.every(y=>!clash(x,y)))cs.push(x);}
-      cs.sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));out.push(dd?{t:'cat',d:1,cs}:{t:'cat',cs});continue;}
+      if(!dd)cs.sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));out.push(dd?{t:'cat',d:1,cs:shufR(cs,r)}:{t:'cat',cs});continue;}
     if(t==='match'){
       const cs=[];let tries=0;
       if(lv===0){const ks=new Set();while(cs.length<4&&tries++<200){const c=take();if(!ks.has(BY[c].k)&&cs.every(y=>!clash(c,y))){cs.push(c);ks.add(BY[c].k);}}}
@@ -2731,7 +2733,7 @@ function buildQs(seed,cfg){
       out.push({t:'match',cs,pm:shufR([0,1,2,3],r)});continue;
     }
     if(t==='scn'){const sp=pool.filter(x=>SCN[x]);if(sp.length){const av=sp.filter(x=>!used.has(x)),a2=av.length?av:sp,c=a2[Math.floor(r()*a2.length)];used.add(c);
-      if(cfg.mode==='scn'){const K=Math.min(lv===0?20:lv===1?30:40,pool.length);const cs=[c];
+      if(cfg.mode==='scn'||cfg.mode==='zuord'){const K=Math.min(lv===0?20:lv===1?30:40,pool.length);const cs=[c];
         for(const x of shufR(pool,r)){if(cs.length>=K)break;if(x!==c&&![...wset(c)].some(w=>wset(x).has(w))&&cs.every(y=>!clash(x,y)))cs.push(x);}
         cs.sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));out.push({t:'sign',sc:1,big:1,c,o:cs,a:cs.indexOf(c)});continue;}
       const o=shufR([c,...distract(c,lv!==0&&same(c).length>=8?same(c):pool,3,r,lv)],r);out.push({t:'sign',sc:1,c,o,a:o.indexOf(c)});continue;}t='sign';}
@@ -2775,22 +2777,22 @@ function leave(msg){clearInterval(APP.pollT);APP.pollT=null;QS=null;clearSess();
 
 /* ============ Startseite ============ */
 function settingsForm(solo){
-  const s=APP.setup;
-  const nOpts=isCat(s.mode)?[1,2,3]:[10,15,20];
-  return `<label class="f">${isCat(s.mode)?'Anzahl Kataloge':'Anzahl Fragen'}</label><div class="chips" id="sN">${nOpts.map(n=>`<button class="chip${s.n===n?' on':''}" data-n="${n}">${n}</button>`).join('')}</div>
+  const s=APP.setup,z=s.mode==='zuord';
+  return `<label class="f">Spielmodus</label><div class="chips" id="sM"><button class="chip${z?'':' on'}" data-m="mix">Klassisches Quiz nach Zeit</button><button class="chip${z?' on':''}" data-m="zuord">Zuordnungsmodus (eigenes Tempo)</button></div>
+  <p class="mdesc">${z?'Aufgabe 1: 30 Beschreibungen den Schildern zuordnen. Aufgabe 2: fünf Gefahrenbilder, das Schild aus 20 bis 40 wählen. Aufgabe 3: 30 Situationen den Schildern zuordnen. Jeder arbeitet in seinem eigenen Tempo.':'Alle Fragen gleichzeitig, Zeit pro Frage, schneller antworten gibt mehr Punkte. Gemischte Fragetypen.'}</p>
+  ${z?'':`<label class="f">Anzahl Fragen</label><div class="chips" id="sN">${[10,15,20].map(n=>`<button class="chip${s.n===n?' on':''}" data-n="${n}">${n}</button>`).join('')}</div>`}
   <label class="f">Zeichen</label><div class="chips" id="sS"><button class="chip${s.scope==='all'?'':' on'}" data-s="core">Betrieb (${D.filter(x=>!x.x).length})</button><button class="chip${s.scope==='all'?' on':''}" data-s="all">Alle (${D.length})</button></div>
   <label class="f">Zeichengruppen</label><div class="chips" id="sC">${Object.keys(CATS).map(k=>`<button class="chip${s.cats.includes(k)?' on':''}" data-k="${k}">${CATS[k].n}</button>`).join('')}</div>
-  <label class="f">Tempo</label><div class="chips" id="sT"><button class="chip${s.calm?'':' on'}" data-c="0">Normal</button><button class="chip${s.calm?' on':''}" data-c="1">Ruhig (+50 % Zeit)</button></div>
-  <label class="f">Aufgaben</label><div class="chips" id="sM"><button class="chip${['match','pix','desc','cat','catd','cats','scn'].includes(s.mode)?'':' on'}" data-m="mix">Gemischt</button><button class="chip${s.mode==='match'?' on':''}" data-m="match">Nur Zuordnen</button><button class="chip${s.mode==='catd'?' on':''}" data-m="catd">Aufgabe 1: Schilder und Beschreibungen zuordnen (30)</button><button class="chip${s.mode==='cats'?' on':''}" data-m="cats">Aufgabe 3: Situationen und Schilder zuordnen (30)</button><button class="chip${s.mode==='desc'?' on':''}" data-m="desc">Beschreibungen in 4er-Gruppen</button><button class="chip${s.mode==='scn'?' on':''}" data-m="scn">Aufgabe 2: Gefahrenbild, Schild aus 20 bis 40 wählen</button><button class="chip${s.mode==='cat'?' on':''}" data-m="cat">Großer Katalog</button><button class="chip${s.mode==='pix'?' on':''}" data-m="pix">Nur Pixel-Schilder</button></div>
-  <label class="f">Schwierigkeit</label><div class="chips" id="sH"><button class="chip${s.hard===2?' on':''}" data-h="2">Steigend (einfach, dann schwerer)</button><button class="chip${s.hard===0?' on':''}" data-h="0">Normal</button><button class="chip${s.hard===1?' on':''}" data-h="1">Schwer (ähnliche Zeichen, weniger Zeit)</button></div>
-  ${solo?'':`<label class="f">Tempo der Klasse</label><div class="chips" id="sP"><button class="chip${s.pace?'':' on'}" data-p="0">Gemeinsam (Lehrkraft schaltet weiter)</button><button class="chip${s.pace?' on':''}" data-p="1">Jeder in eigenem Tempo</button></div><label class="f">Ablauf</label><div class="chips" id="sA"><button class="chip${s.auto?' on':''}" data-a="1">Auto-Weiter nach der Auflösung</button><button class="chip${s.auto?'':' on'}" data-a="0">Ich klicke selbst weiter</button></div>`}`;
+  ${z?'':`<label class="f">Zeit</label><div class="chips" id="sT"><button class="chip${s.calm?'':' on'}" data-c="0">Normal</button><button class="chip${s.calm?' on':''}" data-c="1">Ruhig (+50 % Zeit)</button></div>`}
+  <label class="f">Schwierigkeit</label><div class="chips" id="sH"><button class="chip${s.hard===2?' on':''}" data-h="2">Steigend (einfach, dann schwerer)</button><button class="chip${s.hard===0?' on':''}" data-h="0">Normal</button><button class="chip${s.hard===1?' on':''}" data-h="1">Schwer (ähnliche Zeichen${z?'':', weniger Zeit'})</button></div>
+  ${solo||z?'':`<label class="f">Ablauf</label><div class="chips" id="sA"><button class="chip${s.auto?' on':''}" data-a="1">Auto-Weiter nach der Auflösung</button><button class="chip${s.auto?'':' on'}" data-a="0">Ich klicke selbst weiter</button></div>`}`;
 }
 function bindSettings(solo){
   const s=APP.setup;
   document.querySelectorAll('#sN .chip').forEach(b=>b.onclick=()=>{s.n=+b.dataset.n;document.querySelectorAll('#sN .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sC .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let c=s.cats;if(c.includes(k)){if(c.length>1)c=c.replace(k,'');}else c+=k;s.cats=c;b.classList.toggle('on',c.includes(k));});
   document.querySelectorAll('#sT .chip').forEach(b=>b.onclick=()=>{s.calm=+b.dataset.c;document.querySelectorAll('#sT .chip').forEach(x=>x.classList.toggle('on',x===b));});
-  document.querySelectorAll('#sM .chip').forEach(b=>b.onclick=()=>{s.mode=b.dataset.m;s.pace=['match','desc','cat','catd','cats','scn'].includes(s.mode)?1:0;if(isCat(s.mode)&&s.n>3)s.n=2;if(!isCat(s.mode)&&s.n<10)s.n=10;const f=$('#sf');if(f){f.innerHTML=settingsForm(false);bindSettings(false);}else document.querySelectorAll('#sM .chip').forEach(x=>x.classList.toggle('on',x===b));});
+  document.querySelectorAll('#sM .chip').forEach(b=>b.onclick=()=>{s.mode=b.dataset.m;s.pace=s.mode==='zuord'?1:0;if(s.n<10)s.n=10;const f=$('#sf');if(f){f.innerHTML=settingsForm(false);bindSettings(false);}});
   document.querySelectorAll('#sS .chip').forEach(b=>b.onclick=()=>{s.scope=b.dataset.s;document.querySelectorAll('#sS .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sH .chip').forEach(b=>b.onclick=()=>{s.hard=+b.dataset.h;document.querySelectorAll('#sH .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sP .chip').forEach(b=>b.onclick=()=>{s.pace=+b.dataset.p;document.querySelectorAll('#sP .chip').forEach(x=>x.classList.toggle('on',x===b));});
@@ -2939,7 +2941,7 @@ function hostLobby(){
   $('#app').innerHTML=`<section class="plate" style="text-align:center"><div style="font-weight:800">Gehe auf <b>${esc(url.replace(/^https?:\/\//,'').replace(/\?raum=.*/,''))}</b> und gib diesen Code ein:</div>
    <div style="margin:10px 0"><div class="code">${APP.code}</div></div>
    <div class="row" style="justify-content:center;gap:24px"><div class="qrbox">${qrSvg(url)}</div>
-   <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${({match:'nur Zuordnen',catd:'Aufgabe 1: Schilder und Beschreibungen zuordnen',cats:'Aufgabe 3: Situationen und Schilder zuordnen',desc:'Beschreibungen in 4er-Gruppen',scn:'Aufgabe 2: Gefahrenbilder',cat:'großer Katalog',pix:'nur Pixel-Schilder'})[c.mode]||'gemischt'} · ${c.hard===2?'steigend':c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
+   <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${({zuord:'Zuordnungsmodus (eigenes Tempo)',match:'nur Zuordnen',catd:'Aufgabe 1: Schilder und Beschreibungen zuordnen',cats:'Aufgabe 3: Situationen und Schilder zuordnen',desc:'Beschreibungen in 4er-Gruppen',scn:'Aufgabe 2: Gefahrenbilder',cat:'großer Katalog',pix:'nur Pixel-Schilder'})[c.mode]||'Klassisches Quiz nach Zeit'} · ${c.hard===2?'steigend':c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
    <div class="row"><button class="btn alt" id="cp">🔗 Link kopieren</button></div></div></div></section>
    <section class="plate"><h2>Spieler in der Lobby <small id="pc"></small></h2><div id="pl"></div>
    <div class="row" style="margin-top:12px"><button class="btn big" id="go" disabled>Spiel starten</button></div></section>`;
@@ -3032,7 +3034,7 @@ function playerQ(){
   renderHint();bindQ();uiTick();
 }
 function catHTML(q){
-  if(q.sc)return `<h2>${q.cs.length} Situationen und ${q.cs.length} Schilder <small>Situation antippen, dann das passende Schild wählen</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div><div class="scgrid">${q.cs.map((c,i)=>`<button class="ci scb" data-i="${i}"><span class="e">${SCN[c][0]}</span><span class="t">${esc(SCN[c][1])}</span></button>`).join('')}</div>`;
+  if(q.sc||q.d)return `<h2>${q.cs.length} ${q.sc?'Situationen':'Beschreibungen'} und ${q.cs.length} Schilder <small>${q.sc?'Situation':'Beschreibung'} antippen, dann das passende Schild wählen</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div><div class="scgrid">${q.cs.map((c,i)=>`<button class="ci scb${q.d?' dd':''}" data-i="${i}">${q.sc?`<span class="e">${SCN[c][0]}</span>`:''}<span class="t">${esc(q.sc?SCN[c][1]:BY[c].s)}</span></button>`).join('')}</div>`;
   const gs=[...new Set(q.cs.map(c=>BY[c].k))].sort((a,b)=>GO.indexOf(a)-GO.indexOf(b));
   return `<h2>${q.d?q.cs.length+' Schilder und '+q.cs.length+' Beschreibungen':'Katalog mit '+q.cs.length+' Schildern'} <small>Schild antippen, dann ${q.d?'die passende Beschreibung':'den passenden Namen'} wählen</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div>`
    +gs.map(k=>`<div class="cg" style="--gc:${CATS[k].col}"><h4>${CATS[k].n}</h4><div class="cgrid">${q.cs.map((c,i)=>BY[c].k===k?`<button class="ci" data-i="${i}">${sg(c)}</button>`:'').join('')}</div></div>`).join('');
@@ -3043,8 +3045,8 @@ function openSheet(i){
   document.querySelectorAll('.ci').forEach(x=>x.classList.toggle('sel',+x.dataset.i===i));
   let s=$('#sheet');if(!s){s=document.createElement('div');s.id='sheet';s.className='sheet';document.body.appendChild(s);}
   const names=q.cs.map((c,j)=>j).filter(j=>!QS.pairs[j]).map(j=>q.cs[j]).sort((a,b)=>mlab(q,a).localeCompare(mlab(q,b),'de'));
-  if(q.sc){const sg2=q.cs.filter((c,j)=>!QS.pairs[j]).sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));
-    s.innerHTML=`<div class="shh"><b>Welches Schild passt zu: ${esc(SCN[q.cs[i]][1])}?</b><button class="btn sm alt" id="shx">Schließen</button></div><div class="shl sgs">${sg2.map(c=>`<button data-c="${c}">${sg(c)}</button>`).join('')}</div>`;
+  if(q.sc||q.d){const sg2=q.cs.filter((c,j)=>!QS.pairs[j]).sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));
+    s.innerHTML=`<div class="shh"><b>Welches Schild passt zu: ${esc(q.sc?SCN[q.cs[i]][1]:BY[q.cs[i]].s)}?</b><button class="btn sm alt" id="shx">Schließen</button></div><div class="shl sgs">${sg2.map(c=>`<button data-c="${c}">${sg(c)}</button>`).join('')}</div>`;
     $('#shx').onclick=closeSheet;s.querySelectorAll('.shl button').forEach(b=>b.onclick=()=>pickCat(b.dataset.c,b));renderHint();return;}
   s.innerHTML=`<div class="shh"><b>${q.d?'Welche Beschreibung passt?':'Welcher Name passt?'}</b><button class="btn sm alt" id="shx">Schließen</button></div><div class="shl${q.d?' d':''}">${names.map(c=>`<button data-c="${c}">${esc(mlab(q,c))}</button>`).join('')}</div>`;
   $('#shx').onclick=closeSheet;
