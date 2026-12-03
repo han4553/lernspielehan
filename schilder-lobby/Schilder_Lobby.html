@@ -97,7 +97,8 @@ svg.wk .lgA,svg.wk .lgB{transform-box:fill-box;transform-origin:50% 0}
 .wait svg.wk,.wkbig svg.wk{animation:wkidle 2s ease-in-out infinite}
 .wkcats{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.wkarr{display:flex;align-items:center;gap:10px;margin:8px 0}.wkarr .btn{min-width:64px;font-size:26px;padding:6px 0}.wkv{flex:1;text-align:center;line-height:1.25}.wkv b{display:block;font-size:12px;text-transform:uppercase;color:var(--yel)}.wkv span{display:block;font-size:19px;font-weight:800}.wkv small{opacity:.8}
 .mdesc{margin:4px 0 6px;font-size:13px;opacity:.85;line-height:1.3}.ci.scb.dd{grid-column:1/-1;flex-direction:row;text-align:left;padding:8px 10px}.ci.scb.dd .t{font-size:13px}
-.dcols{display:grid;grid-template-columns:76px 1fr;gap:8px}.dcol{max-height:66vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}.dl .ci{height:68px;aspect-ratio:auto;flex:none;width:100%;padding:2px}.dl .ci .sg{width:100%;height:100%}.dc{background:#fff;color:#111;border:3px solid #000;border-radius:10px;padding:7px 9px;font-weight:700;font-size:12.5px;text-align:left;line-height:1.25}.srtgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.si{background:#fff;border:3px solid #000;border-radius:10px;padding:4px;min-height:84px;color:#111;font-weight:700;font-size:12.5px;text-align:left}.si .sg{width:100%;height:84px;display:block;pointer-events:none}.si.sd{font-size:12.5px;line-height:1.25;padding:7px 9px}.si.sel{outline:4px solid var(--yel);background:#fff3c4}
+.dcols{display:grid;grid-template-columns:76px 1fr;gap:8px}.dcol{max-height:66vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}.dl .ci{height:68px;aspect-ratio:auto;flex:none;width:100%;padding:2px}.dl .ci .sg{width:100%;height:100%}.dc{background:#fff;color:#111;border:3px solid #000;border-radius:10px;padding:7px 9px;font-weight:700;font-size:12.5px;text-align:left;line-height:1.25}.hr{display:grid;grid-template-columns:38px 1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff22}.hr .sgw{width:34px;height:34px;padding:0;animation:none}.hr .hm{min-width:0}.hr .hm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hr .hm small{display:block;opacity:.8;font-size:12px}.hr .hs{font-weight:900;color:var(--yel);font-size:18px}.hr .pbar{height:8px}
+.etime{margin-top:10px;padding:8px 10px;background:#0006;border:2px dashed var(--yel);border-radius:10px;font-weight:700}.etime small{display:block;font-weight:400;opacity:.8}.srtgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.si{background:#fff;border:3px solid #000;border-radius:10px;padding:4px;min-height:84px;color:#111;font-weight:700;font-size:12.5px;text-align:left}.si .sg{width:100%;height:84px;display:block;pointer-events:none}.si.sd{font-size:12.5px;line-height:1.25;padding:7px 9px}.si.sel{outline:4px solid var(--yel);background:#fff3c4}
 .srtbins{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;position:sticky;bottom:6px;background:#1c2330;padding:6px;border:2px solid #000;border-radius:14px}.bin{background:var(--gc);color:#fff;border:3px solid #000;border-radius:10px;padding:6px 2px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 0 #000;min-width:0}.bin .sh{font-size:24px;line-height:1}.bin b{font-size:10.5px;line-height:1.1;overflow-wrap:anywhere}.bin.shake{animation:shake .4s}
 .lrkw{background:#0006;border:2px solid #000;border-radius:12px;padding:6px 8px;margin:6px 0}.lrkt{font-size:11px;font-weight:800;text-transform:uppercase;opacity:.7;margin-bottom:4px}.lrk{position:relative}.lr{position:absolute;left:0;right:0;height:34px;display:flex;align-items:center;gap:8px;transition:top .7s cubic-bezier(.3,1.3,.5,1);border-radius:8px;padding:0 6px;background:#fff1}.lr.me{background:#F9A80055;outline:2px solid var(--yel)}.lr .rk{width:18px;text-align:center}.lr .sgw{width:30px;height:30px;flex:none;padding:0;animation:none}.lr .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.lr .sc{font-weight:900;color:var(--yel)}.pzov{position:fixed;inset:0;background:#000d;z-index:999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}.btn.danger{background:#d33;color:#fff}select{font:inherit;padding:8px;border-radius:8px;border:2px solid #000}.htools{margin:8px 0;gap:8px}.pact{white-space:nowrap;text-align:right}.pact .btn{margin-left:4px;padding:4px 8px}.dc.sel{outline:4px solid var(--yel);background:#fff3c4}.dc.done{opacity:.45;pointer-events:none;background:#bfe8cf}.dc.shake{animation:shake .4s}
 .setd{margin:6px 0}.setd>summary{cursor:pointer;font-weight:800;padding:8px 10px;background:#0006;border:2px solid #000;border-radius:10px;list-style:none}.setd>summary::-webkit-details-marker{display:none}.setd>summary small{color:var(--yel);font-weight:700}.setd[open]>summary{margin-bottom:6px}
@@ -2811,9 +2812,27 @@ function settingsForm(solo){
   <label class="f">Zeichengruppen</label><div class="chips" id="sC">${Object.keys(CATS).map(k=>`<button class="chip${s.cats.includes(k)?' on':''}" data-k="${k}">${CATS[k].n}</button>`).join('')}</div>
   ${z?'':`<label class="f">Zeit</label><div class="chips" id="sT"><button class="chip${s.calm?'':' on'}" data-c="0">Normal</button><button class="chip${s.calm?' on':''}" data-c="1">Ruhig (+50 % Zeit)</button></div>`}
   <label class="f">Schwierigkeit</label><div class="chips" id="sH"><button class="chip${s.hard===2?' on':''}" data-h="2">Steigend (einfach, dann schwerer)</button><button class="chip${s.hard===0?' on':''}" data-h="0">Normal</button><button class="chip${s.hard===1?' on':''}" data-h="1">Schwer (ähnliche Zeichen${z?'':', weniger Zeit'})</button></div>
-  ${solo||z?'':`<label class="f">Ablauf</label><div class="chips" id="sA"><button class="chip${s.auto?' on':''}" data-a="1">Auto-Weiter nach der Auflösung</button><button class="chip${s.auto?'':' on'}" data-a="0">Ich klicke selbst weiter</button></div>`}`;
+  ${solo||z?'':`<label class="f">Ablauf</label><div class="chips" id="sA"><button class="chip${s.auto?' on':''}" data-a="1">Auto-Weiter nach der Auflösung</button><button class="chip${s.auto?'':' on'}" data-a="0">Ich klicke selbst weiter</button></div>`}
+  <div class="etime" id="sEt"></div>`;
 }
+function estMin(s){
+  try{
+    const cfg={n:s.mode==='zuord'?9:s.n,cats:s.cats,calm:s.calm,mode:s.mode,hard:s.hard,scope:s.scope,auto:s.auto,pace:s.mode==='zuord'?1:0};
+    const qs=buildQs(7,cfg);let sum=0;qs.forEach(q=>sum+=qDur(q,cfg));const n=qs.length;
+    let lo,hi;
+    if(cfg.pace){lo=sum*0.9/60;hi=sum*1.8/60;}
+    else{lo=(sum*0.55+n*(cfg.auto?REVEAL_SEC:22))/60;hi=(sum+n*(cfg.auto?REVEAL_SEC:30))/60;}
+    const r5=x=>Math.max(5,Math.round(x/5)*5);lo=r5(lo);hi=Math.max(lo+5,r5(hi));
+    return {lo,hi,n};
+  }catch(e){return null;}
+}
+function updEt(){
+  const el=document.getElementById('sEt');if(!el)return;const r=estMin(APP.setup);
+  el.innerHTML=r?`⏱ Geschätzte Spielzeit: <b>ca. ${r.lo} bis ${r.hi} Minuten</b> <small>(${r.n} Aufgaben${APP.setup.mode==='zuord'?', jeder im eigenen Tempo, Fehler und Hilfen verlängern':', abhängig von der Antwortgeschwindigkeit'})</small>`:'';
+}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sf,#ssf'))setTimeout(updEt,0);});
 function bindSettings(solo){
+  setTimeout(updEt,0);
   const s=APP.setup;
   document.querySelectorAll('#sN .chip').forEach(b=>b.onclick=()=>{s.n=+b.dataset.n;document.querySelectorAll('#sN .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sC .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let c=s.cats;if(c.includes(k)){if(c.length>1)c=c.replace(k,'');}else c+=k;s.cats=c;b.classList.toggle('on',c.includes(k));});
@@ -2975,7 +2994,7 @@ function hostLobby(){
    <div style="margin:10px 0"><div class="code">${APP.code}</div></div>
    <div class="row" style="justify-content:center;gap:24px"><div class="qrbox">${qrSvg(url)}</div>
    <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${({zuord:'Zuordnungsmodus (eigenes Tempo)',match:'nur Zuordnen',catd:'Aufgabe 1: Schilder und Beschreibungen zuordnen',cats:'Aufgabe 3: Situationen und Schilder zuordnen',desc:'Beschreibungen in 4er-Gruppen',scn:'Aufgabe 2: Gefahrenbilder',cat:'großer Katalog',pix:'nur Pixel-Schilder'})[c.mode]||'Klassisches Quiz nach Zeit'} · ${c.hard===2?'steigend':c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
-   <div class="row"><button class="btn alt" id="cp">🔗 Link kopieren</button></div></div></div></section>
+   <div class="row"><button class="btn alt" id="cp">🔗 Link kopieren</button></div>${(()=>{const r=estMin({...c,cats:[...(c.cats||'')].join('')});return r?`<p class="etime">⏱ Geschätzte Spielzeit: <b>ca. ${r.lo} bis ${r.hi} Minuten</b></p>`:'';})()}</div></div></section>
    <section class="plate"><h3>🤖 Bots zum Testen</h3><p style="margin:0 0 8px">Computerspieler, die selbstständig mitspielen. Dein Fenster muss dafür offen bleiben.</p>
    <div class="row"><select id="bn"><option>3</option><option>5</option><option>8</option><option>12</option></select><select id="bl"><option value="1">leicht</option><option value="2" selected>mittel</option><option value="3">stark</option></select><button class="btn alt" id="badd">Bots hinzufügen</button></div></section>
    <section class="plate"><h2>Spieler in der Lobby <small id="pc"></small></h2><div id="pl"></div>
@@ -3383,9 +3402,12 @@ function paceDone(){
   ${miss.length?`<section class="plate"><h3>Das solltest du noch üben</h3>${miss.map(c=>`<div class="ans sm"><div class="sgw">${sg(c)}</div><div><b>${esc(BY[c].n)}</b></div></div>`).join('')}</section>`:''}`;
   raceUpd(ps);hdr();
 }
-function hostTools(){return `<div class="row htools"><button class="btn sm alt" id="tx">⏱ +15 s</button><button class="btn sm alt" id="tskip">⏭ Überspringen</button><button class="btn sm alt" id="tmsg">📢 Nachricht an alle</button><button class="btn sm" id="tpz">⏸ Pause</button><button class="btn sm danger" id="tend">⏹ Spiel beenden</button></div>`;}
+function hostTools(){return `<div class="row htools"><span class="pill" id="gclk">⏱ 0:00</span><button class="btn sm alt" id="tx">⏱ +15 s</button><button class="btn sm alt" id="tskip">⏭ Überspringen</button><button class="btn sm alt" id="tmsg">📢 Nachricht an alle</button><button class="btn sm" id="tpz">⏸ Pause</button><button class="btn sm danger" id="tend">⏹ Spiel beenden</button></div>`;}
 function pzLabel(){const b=$('#tpz');if(b)b.textContent=APP.S&&APP.S.pz?'▶ Weiter':'⏸ Pause';}
+function gclk(){const e=$('#gclk');if(!e||!APP.gstart)return;const m=Math.floor((Date.now()-APP.gstart)/1000);e.textContent='⏱ '+Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+(APP.est?' von ca. '+APP.est.lo+' bis '+APP.est.hi+' min':'');}
+setInterval(gclk,1000);
 function bindTools(){
+  if(!APP.gstart)APP.gstart=Date.now();if(!APP.est)APP.est=estMin(APP.cfg&&APP.cfg.mode?{...APP.cfg,cats:[...(APP.cfg.cats||'')].join('')}:APP.setup);gclk();
   const pz=$('#tpz');if(pz)pz.onclick=()=>api('set',{code:APP.code,hk:APP.hk,pause:!(APP.S&&APP.S.pz)}).then(poll);
   const te=$('#tend');if(te)te.onclick=()=>{if(confirm('Spiel jetzt beenden und zur Siegerehrung?'))hostSet('end');};
   pzLabel();
@@ -3394,9 +3416,9 @@ function bindTools(){
   const m=$('#tmsg');if(m)m.onclick=()=>{const t=prompt('Nachricht an alle Spieler (leer = Nachricht löschen):');if(t!=null)api('set',{code:APP.code,hk:APP.hk,msg:t}).then(()=>toast('Nachricht gesendet'));};
 }
 function hostRows(ps,n,pace){
-  return `<table class="lb">${ps.map(p=>{const a=Object.keys(p.q||{}).length,ok=Object.values(p.q||{}).filter(x=>x[1]).length;const ans=!pace&&p.q&&p.q[APP.S.qi];
-   const mid=pace?`<div class="pbar"><i style="width:${a/n*100}%"></i></div><small>${a} von ${n} · ${ok} ohne Fehler</small>`:`<small>${ans?'✔ geantwortet':'… denkt nach'} · ${ok} ohne Fehler</small>`;
-   return `<tr><td><div class="sgw">${sg(p.av)}</div></td><td>${esc(p.n)}</td><td style="width:36%">${mid}</td><td class="s">${p.s}</td><td class="pact"><button class="btn sm alt" data-b="${p.id}" title="100 Bonuspunkte">+100</button><button class="btn sm alt" data-m="${p.id}" title="Umbenennen oder entfernen">⋯</button></td></tr>`;}).join('')}</table>`;
+  return ps.map(p=>{const a=Object.keys(p.q||{}).length,ok=Object.values(p.q||{}).filter(x=>x[1]).length;const ans=!pace&&p.q&&p.q[APP.S.qi];
+   const mid=pace?`<div class="pbar"><i style="width:${a/n*100}%"></i></div><small>${a} von ${n} Aufgaben · ${ok} fehlerfrei</small>`:`<small>${ans?'✔ geantwortet':'… denkt nach'} · ${ok} fehlerfrei</small>`;
+   return `<div class="hr"><div class="sgw">${sg(p.av)}</div><div class="hm"><b>${esc(p.n)}</b>${mid}</div><div class="hs">${p.s}</div><div class="pact"><button class="btn sm alt" data-b="${p.id}" title="100 Bonuspunkte">+100</button><button class="btn sm alt" data-m="${p.id}" title="Umbenennen oder entfernen">⋯</button></div></div>`;}).join('');
 }
 function bindRows(el){
   el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>api('bonus',{code:APP.code,hk:APP.hk,pid:b.dataset.b,pts:100}).then(()=>{toast('+100 Bonuspunkte');poll();}));
