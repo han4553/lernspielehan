@@ -84,6 +84,17 @@ input[type=text]:focus{border-color:var(--yel)}
 .wkp{display:flex;align-items:center;gap:12px;margin-bottom:8px}.wkbig{width:96px;height:96px}.wkrow{display:flex;align-items:center;gap:6px;margin:4px 0}.wkrow>span{width:70px;font-size:12px;font-weight:800;text-transform:uppercase}.wkrow>div{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.wkrow button{aspect-ratio:1;background:#fff;border:2px solid #000;border-radius:7px;padding:1px}.wkrow button.on{outline:3px solid var(--yel)}.wkrow button .sg{width:100%;height:100%;pointer-events:none}svg.wk{width:100%;height:100%;display:block}
 .race{position:relative;border:3px solid #000;border-radius:12px;background:repeating-linear-gradient(90deg,#4a4f58 0 38px,#555b66 38px 76px);overflow:hidden;min-height:90px}.race .rfin{position:absolute;right:6px;top:2px;font-size:22px;z-index:1}.race .rstart{position:absolute;left:1.5%;top:0;bottom:0;width:4px;background:#fff;opacity:.7}
 .rc{position:absolute;width:56px;transition:left 1.2s cubic-bezier(.3,.9,.3,1),top .8s;text-align:center;margin-left:-4px}.rc .sgw{width:34px;height:34px;margin:0 auto;animation:none;border-radius:10px;background:#fff}.rc span{display:block;font-size:10px;font-weight:800;line-height:1;background:#000b;border-radius:6px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56px}.rc.me .sgw{outline:3px solid var(--yel)}.rc.lead .sgw{outline:3px solid #ffd400;box-shadow:0 0 12px #ffd400}.rc.nm span{display:none}
+.sgw:has(svg.wk){background:none;border:0;box-shadow:none;padding:0;border-radius:0}.wkrow button:has(svg.wk){background:#ffffff14;border-color:#0000}.wkrow button.on:has(svg.wk){background:#ffffff33}.rc .sgw:has(svg.wk){background:none;border-radius:0}.rc.me .sgw:has(svg.wk),.rc.lead .sgw:has(svg.wk){outline:none;box-shadow:none}
+.rc.me span{background:var(--yel);color:#000}.rc.lead span{background:#ffd400;color:#000}.rc.lead .sgw:has(svg.wk){filter:drop-shadow(0 0 6px #ffd400)}
+svg.wk .lgA,svg.wk .lgB{transform-box:fill-box;transform-origin:50% 0}
+@keyframes wkbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes lgA{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}@keyframes lgB{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes wkidle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.rc svg.wk{animation:wkidle 2.2s ease-in-out infinite}
+.rc.lead svg.wk{animation:wkbob .9s ease-in-out infinite}
+.rc.run svg.wk{animation:wkbob .3s ease-in-out infinite}
+.rc.run svg.wk .lgA{animation:lgA .15s linear infinite alternate}.rc.run svg.wk .lgB{animation:lgB .15s linear infinite alternate}
+.wait svg.wk,.wkbig svg.wk{animation:wkidle 2s ease-in-out infinite}
 .pxc{width:100%;height:100%;display:block;border-radius:12px;background:#fff;border:3px solid #000}
 .est{display:flex;gap:10px;align-items:center;margin:12px 0}.est input{flex:1;min-width:0;font-size:28px;font-weight:800;padding:12px;border:3px solid #000;border-radius:14px;text-align:center}.est span{font-weight:800;font-size:20px}
 .mrow{display:flex;gap:12px;align-items:center;margin-bottom:8px}
@@ -2642,7 +2653,7 @@ function worker(c){
    :g===2?`<rect x="24" y="55" width="52" height="29" rx="15" fill="${B}" ${st}/><rect x="24.5" y="66" width="51" height="4.5" fill="#e8eef2" opacity=".92"/><rect x="24.5" y="74" width="51" height="3" fill="#e8eef2" opacity=".92"/>`
    :`<rect x="29" y="55" width="42" height="28" rx="9" fill="${B}" ${st}/><rect x="29.5" y="66" width="41" height="4.5" fill="#e8eef2" opacity=".92"/><rect x="29.5" y="74" width="41" height="3" fill="#e8eef2" opacity=".92"/>`;
   const hx=g===2?20:25.5,hx2=g===2?80:74.5;
-  return `<svg class="sg wk" viewBox="0 0 100 100" role="img" aria-label="Arbeitsmännchen">${hairBack}<rect x="35" y="80" width="12" height="12" rx="3" fill="#37474f"/><rect x="53" y="80" width="12" height="12" rx="3" fill="#37474f"/><ellipse cx="41" cy="93" rx="9" ry="4" fill="#212121"/><ellipse cx="59" cy="93" rx="9" ry="4" fill="#212121"/><rect x="21" y="55" width="9" height="16" rx="4.5" fill="${B}" ${st}/><rect x="70" y="55" width="9" height="16" rx="4.5" fill="${B}" ${st}/>${torso}<circle cx="${hx}" cy="72" r="4.5" fill="${S}" stroke="${K}" stroke-width="1.6"/><circle cx="${hx2}" cy="72" r="4.5" fill="${S}" stroke="${K}" stroke-width="1.6"/>${item}<circle cx="50" cy="42" r="19" fill="${S}" ${st}/>${face}${lash}${hairFront}${hat}</svg>`;
+  return `<svg class="sg wk" viewBox="0 0 100 100" role="img" aria-label="Arbeitsmännchen">${hairBack}<g class="lgA"><rect x="35" y="80" width="12" height="12" rx="3" fill="#37474f"/><ellipse cx="41" cy="93" rx="9" ry="4" fill="#212121"/></g><g class="lgB"><rect x="53" y="80" width="12" height="12" rx="3" fill="#37474f"/><ellipse cx="59" cy="93" rx="9" ry="4" fill="#212121"/></g><rect x="21" y="55" width="9" height="16" rx="4.5" fill="${B}" ${st}/><rect x="70" y="55" width="9" height="16" rx="4.5" fill="${B}" ${st}/>${torso}<circle cx="${hx}" cy="72" r="4.5" fill="${S}" stroke="${K}" stroke-width="1.6"/><circle cx="${hx2}" cy="72" r="4.5" fill="${S}" stroke="${K}" stroke-width="1.6"/>${item}<circle cx="50" cy="42" r="19" fill="${S}" ${st}/>${face}${lash}${hairFront}${hat}</svg>`;
 }
 const rndWk=()=>WK.cnt.map(n=>Math.floor(Math.random()*n)).join('');
 const L='ABCD';
@@ -2879,7 +2890,7 @@ function raceUpd(ps){
     if(n.dataset.sig!==sig){n.dataset.sig=sig;n.innerHTML=`<div class="sgw">${sg(p.av)}</div><span>${i===0&&p.s>0?'👑 ':''}${esc(p.n)}</span>`;}
     n.classList.toggle('me',p.id===APP.pid);n.classList.toggle('lead',i===0&&p.s>0);
     n.classList.toggle('nm',big&&i>4&&p.id!==APP.pid);
-    n.style.left=(2+ (p.s/lead)*84)+'%';n.style.top=((i%lanes)*44+4)+'px';n.style.zIndex=String(200-i);
+    const nl=(2+(p.s/lead)*84)+'%';if(n.style.left!==nl){n.style.left=nl;n.classList.add('run');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('run'),1300);}n.style.top=((i%lanes)*44+4)+'px';n.style.zIndex=String(200-i);
   });
   el.querySelectorAll('.rc').forEach(n=>{if(!seen.has(n.dataset.id))n.remove();});
 }
