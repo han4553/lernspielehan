@@ -79,6 +79,9 @@ input[type=text]:focus{border-color:var(--yel)}
 .mgrid.d .mnm{font-size:13px;min-height:84px}
 .scn{margin:6px auto 10px;max-width:420px;background:linear-gradient(#bfe3ff,#e8f4ff 60%,#c9b79c 60%);border:4px solid #000;border-radius:14px;text-align:center;padding:10px 6px 6px;color:#111}.scne{font-size:54px;line-height:1.1;letter-spacing:4px}.scnc{font-weight:800;font-size:14px;background:#fff;border:2px solid #000;border-radius:8px;margin:8px 6px 2px;padding:4px 6px}
 .opts.img.big{grid-template-columns:repeat(5,1fr);gap:5px}.opts.img.big .opt{padding:2px;border-width:3px}.bigrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.bg{background:#fff;border:3px solid #000;border-radius:8px;position:relative;aspect-ratio:1;padding:2px;opacity:.55}.bg.right{opacity:1;outline:5px solid #34d399}.bg .sgw{width:100%;height:100%}.bg .cnt{position:absolute;right:2px;bottom:0;background:#000;color:#fff;font-size:11px;padding:0 4px;border-radius:4px}
+.shl.d{grid-template-columns:1fr}.shl.d button{font-weight:600;font-size:12.5px}.pbar{height:12px;background:#0006;border:2px solid #000;border-radius:8px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--yel)}
+.scgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ci.scb{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;color:#111}.ci.scb .e{font-size:30px;line-height:1.1}.ci.scb .t{font-size:11.5px;font-weight:700;line-height:1.15}.shl.sgs{grid-template-columns:repeat(4,1fr)}.shl.sgs button{aspect-ratio:1;background:#fff;padding:3px}.shl.sgs button .sg{width:100%;height:100%;pointer-events:none}
+.wkp{display:flex;align-items:center;gap:12px;margin-bottom:8px}.wkbig{width:96px;height:96px}.wkrow{display:flex;align-items:center;gap:6px;margin:4px 0}.wkrow>span{width:70px;font-size:12px;font-weight:800;text-transform:uppercase}.wkrow>div{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.wkrow button{aspect-ratio:1;background:#fff;border:2px solid #000;border-radius:7px;padding:1px}.wkrow button.on{outline:3px solid var(--yel)}.wkrow button .sg{width:100%;height:100%;pointer-events:none}svg.wk{width:100%;height:100%;display:block}
 .pxc{width:100%;height:100%;display:block;border-radius:12px;background:#fff;border:3px solid #000}
 .est{display:flex;gap:10px;align-items:center;margin:12px 0}.est input{flex:1;min-width:0;font-size:28px;font-weight:800;padding:12px;border:3px solid #000;border-radius:14px;text-align:center}.est span{font-weight:800;font-size:20px}
 .mrow{display:flex;gap:12px;align-items:center;margin-bottom:8px}
@@ -2574,7 +2577,72 @@ const REVEAL_SEC=18;
 /* ============ Helfer ============ */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sg=c=>BY[c]?`<svg class="sg" role="img" aria-label="${esc(BY[c].n)}"><use href="#z-${c.toLowerCase()}" width="100%" height="100%"/></svg>`:'';
+const sg=c=>BY[c]?`<svg class="sg" role="img" aria-label="${esc(BY[c].n)}"><use href="#z-${c.toLowerCase()}" width="100%" height="100%"/></svg>`:/^\d{4}$|^\d{9}$/.test(c||'')?worker(c):'';
+/* ============ Arbeitsmännchen (4 Ziffern: Helm, Gesicht, Kleidung, Werkzeug) ============ */
+const WK={hc:['#f5c400','#ff7a00','#e53935','#43a047','#1e88e5','#8e24aa','#ffffff','#00acc1','#f06292','#9e9e9e'],bc:['#ff7a00','#f5c400','#1e88e5','#43a047','#e53935','#8e24aa','#455a64','#00acc1','#f06292','#795548'],
+ skin:['#ffdbb4','#f1c27d','#e0ac69','#c68642','#8d5524','#5c3a21'],hair:['#2b1b12','#5a3825','#9c6b3f','#e3b448','#c0392b','#9e9e9e','#1e88e5','#ec407a'],
+ cnt:[3,6,10,8,10,10,10,10,10],lab:['Figur','Haut','Haare','Haarfarbe','Hut','Hutfarbe','Gesicht','Kleidung','Werkzeug']};
+function worker(c){
+  c=String(c);if(c.length===4)c='0'+'0'+'2'+'0'+(c[0]%2?'1':'0')+c[0]+c[1]+c[2]+c[3];
+  const [g,sk,hs,hcI,ht,hc2,f,b,t]=c.split('').map(Number),H=WK.hc[hc2],B=WK.bc[b],K='#000',S=WK.skin[sk]||WK.skin[0],R=WK.hair[hcI]||WK.hair[0],st=`stroke="${K}" stroke-width="2"`;
+  const E='<circle cx="43" cy="42" r="2.4" fill="#000"/><circle cx="57" cy="42" r="2.4" fill="#000"/>';
+  const face=[
+   E+`<path d="M42 50 Q50 57 58 50" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>`,
+   E+`<path d="M41 49 Q50 62 59 49 Z" fill="#7a1f1f" stroke="#000" stroke-width="2"/>`,
+   E+`<path d="M42 50 Q50 54 58 50" fill="none" stroke="#000" stroke-width="2.2"/><path d="M47 51 Q50 62 53 51 Z" fill="#ff6b81" stroke="#000" stroke-width="1.6"/>`,
+   `<rect x="36" y="39" width="12" height="7" rx="3" fill="#000"/><rect x="52" y="39" width="12" height="7" rx="3" fill="#000"/><rect x="47" y="41" width="6" height="2" fill="#000"/><path d="M43 52 Q50 57 57 52" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>`,
+   E+`<path d="M38 51 Q50 44 62 51 Q56 56 50 52 Q44 56 38 51Z" fill="#4e342e" stroke="#000" stroke-width="1.5"/>`,
+   `<circle cx="43" cy="41" r="4" fill="#fff" stroke="#000" stroke-width="1.5"/><circle cx="57" cy="41" r="4" fill="#fff" stroke="#000" stroke-width="1.5"/><circle cx="43" cy="41" r="1.6" fill="#000"/><circle cx="57" cy="41" r="1.6" fill="#000"/><ellipse cx="50" cy="52" rx="3.5" ry="4.5" fill="#7a1f1f" stroke="#000" stroke-width="1.6"/>`,
+   `<path d="M39 42 H47 M53 42 H61" stroke="#000" stroke-width="2.4" stroke-linecap="round"/><path d="M44 52 H56" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><text x="62" y="30" font-size="9" font-weight="900" fill="#1e88e5" stroke="none">z</text>`,
+   `<circle cx="43" cy="42" r="2.4" fill="#000"/><path d="M53 42 H61" stroke="#000" stroke-width="2.4" stroke-linecap="round"/><path d="M42 50 Q50 58 59 49" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>`,
+   `<circle cx="43" cy="41" r="4.2" fill="#fff" stroke="#000" stroke-width="1.4"/><circle cx="57" cy="42" r="2.2" fill="#fff" stroke="#000" stroke-width="1.4"/><circle cx="44" cy="42" r="1.4" fill="#000"/><circle cx="57" cy="42" r="1" fill="#000"/><path d="M41 52 L45 49 L49 53 L53 49 L57 53 L60 50" fill="none" stroke="#000" stroke-width="2"/>`,
+   `<path d="M38 37 L47 40 M62 37 L53 40" stroke="#000" stroke-width="2.4" stroke-linecap="round"/>`+E+`<path d="M43 54 Q50 48 57 54" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>`
+  ][f];
+  const lash=g===1?`<path d="M40 40 l-3 -2 M60 40 l3 -2" stroke="#000" stroke-width="1.8" stroke-linecap="round"/><circle cx="39" cy="49" r="2.2" fill="#ff7a9a" opacity=".6"/><circle cx="61" cy="49" r="2.2" fill="#ff7a9a" opacity=".6"/>`:'';
+  const item=[
+   `<rect x="78" y="46" width="4" height="28" rx="1.5" fill="#8d6e63" stroke="#000" stroke-width="1.3"/><rect x="71" y="41" width="18" height="8" rx="2" fill="#78909c" stroke="#000" stroke-width="1.5"/>`,
+   `<path d="M80 74 V50" stroke="#78909c" stroke-width="4.5" stroke-linecap="round"/><circle cx="80" cy="45" r="6" fill="none" stroke="#78909c" stroke-width="4.5"/>`,
+   `<rect x="73" y="45" width="19" height="26" rx="2" fill="#fff" stroke="#000" stroke-width="1.6"/><rect x="78" y="42" width="9" height="5" rx="1.5" fill="#9e9e9e" stroke="#000" stroke-width="1.2"/><path d="M76 54 H89 M76 59 H89 M76 64 H85" stroke="#1e88e5" stroke-width="1.6"/>`,
+   `<path d="M77 58 H89 V68 Q89 73 83 73 Q77 73 77 68 Z" fill="#fff" stroke="#000" stroke-width="1.6"/><path d="M89 60 Q95 60 95 65 Q95 69 89 68" fill="none" stroke="#000" stroke-width="1.6"/><path d="M80 55 Q78 51 81 48 M85 55 Q83 51 86 48" fill="none" stroke="#aaa" stroke-width="1.6" stroke-linecap="round"/>`,
+   `<path d="M83 38 L80 70" stroke="#8d6e63" stroke-width="3.5" stroke-linecap="round"/><path d="M72 69 H90 L92 80 H70 Z" fill="#f2c94c" stroke="#000" stroke-width="1.5"/>`,
+   `<path d="M76 72 Q70 52 84 46 Q80 58 90 68 Q83 76 76 72 Z" fill="#ffe135" stroke="#000" stroke-width="1.6"/><path d="M84 46 L86 42" stroke="#6d4c41" stroke-width="3" stroke-linecap="round"/>`,
+   `<rect x="72" y="53" width="18" height="10" rx="3" fill="#e53935" stroke="#000" stroke-width="1.6"/><rect x="75" y="62" width="7" height="12" rx="2" fill="#333" stroke="#000" stroke-width="1.3"/><path d="M90 58 H97" stroke="#9e9e9e" stroke-width="3" stroke-linecap="round"/>`,
+   `<path d="M75 36 V76 M88 36 V76 M75 42 H88 M75 50 H88 M75 58 H88 M75 66 H88" stroke="#a1887f" stroke-width="3" stroke-linecap="round"/>`,
+   `<path d="M82 38 L95 62 H69 Z" fill="#ffc400" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="M82 46 V55" stroke="#000" stroke-width="2.6" stroke-linecap="round"/><circle cx="82" cy="58.5" r="1.6" fill="#000"/>`,
+   `<path d="M76 74 L80 60 L84 72 L88 56 L92 70" fill="none" stroke="#000" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M76 74 L80 60 L84 72 L88 56 L92 70" fill="none" stroke="#f5c400" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`
+  ][t];
+  const hairBack=[``,``,``,``,
+   `<ellipse cx="30" cy="58" rx="4.5" ry="11" fill="${R}" ${st}/><ellipse cx="70" cy="58" rx="4.5" ry="11" fill="${R}" ${st}/>`,
+   `<ellipse cx="74" cy="52" rx="6" ry="13" fill="${R}" ${st} transform="rotate(-18 74 52)"/>`,
+   `<path d="M29 40 Q27 70 36 70 H64 Q73 70 71 40 Z" fill="${R}" ${st}/>`,``,``,``][hs];
+  const hairFront=[``,
+   `<path d="M31 40 A19 20 0 0 1 69 40 Q62 31 50 32 Q38 31 31 40 Z" fill="${R}" ${st}/>`,
+   `<path d="M31 41 A19 20 0 0 1 69 41 Q66 30 52 31 Q44 41 31 41 Z" fill="${R}" ${st}/>`,
+   `<g fill="${R}" ${st}><circle cx="34" cy="33" r="7"/><circle cx="43" cy="26" r="7.5"/><circle cx="57" cy="26" r="7.5"/><circle cx="66" cy="33" r="7"/><circle cx="50" cy="24" r="7"/></g>`,
+   `<path d="M31 40 A19 20 0 0 1 69 40 Q62 31 50 32 Q38 31 31 40 Z" fill="${R}" ${st}/>`,
+   `<path d="M31 40 A19 20 0 0 1 69 40 Q62 31 50 32 Q38 31 31 40 Z" fill="${R}" ${st}/>`,
+   `<path d="M30 46 Q28 24 50 23 Q72 24 70 46 Q62 30 50 32 Q38 30 30 46 Z" fill="${R}" ${st}/>`,
+   `<path d="M31 40 A19 20 0 0 1 69 40 Q62 31 50 32 Q38 31 31 40 Z" fill="${R}" ${st}/><circle cx="50" cy="19" r="7.5" fill="${R}" ${st}/>`,
+   `<path d="M42 30 L46 12 L50 28 L54 10 L58 30 Z" fill="${R}" ${st} stroke-linejoin="round"/>`,
+   `<path d="M33 50 Q35 66 50 68 Q65 66 67 50 Q60 58 50 57 Q40 58 33 50 Z" fill="${R}" ${st}/>`][hs];
+  const hat=[
+   `<path d="M30 35 A20 20 0 0 1 70 35 Z" fill="${H}" ${st}/><rect x="27" y="33" width="46" height="5" rx="2.5" fill="${H}" ${st}/><rect x="46" y="14" width="8" height="19" rx="3" fill="${H}" ${st}/>`,
+   `<path d="M30 36 A20 21 0 0 1 70 36 Z" fill="${H}" ${st}/><rect x="29" y="31" width="42" height="7" rx="3" fill="${H}" ${st}/><circle cx="50" cy="14" r="5.5" fill="${H}" ${st}/>`,
+   `<path d="M30 36 A20 20 0 0 1 70 36 Z" fill="${H}" ${st}/><path d="M50 36 H80 Q82 40 76 40 H50 Z" fill="${H}" ${st}/>`,
+   `<path d="M37 33 Q50 14 63 33 Z" fill="#e8c872" ${st}/><ellipse cx="50" cy="34" rx="30" ry="6" fill="#e8c872" ${st}/><path d="M38 31 H62" stroke="${H}" stroke-width="4"/>`,
+   `<rect x="36" y="9" width="28" height="25" rx="2" fill="#263238" ${st}/><rect x="36" y="25" width="28" height="5" fill="${H}"/><rect x="29" y="33" width="42" height="5" rx="2.5" fill="#263238" ${st}/>`,
+   `<g fill="${H}" ${st}><circle cx="39" cy="24" r="8"/><circle cx="61" cy="24" r="8"/><circle cx="50" cy="18" r="9"/><rect x="34" y="28" width="32" height="9" rx="2"/></g>`,
+   `<path d="M36 33 Q36 17 50 19 Q64 17 64 33 Z" fill="${H}" ${st}/><path d="M22 36 Q30 28 36 33 H64 Q70 28 78 36 Q64 40 50 38 Q36 40 22 36 Z" fill="${H}" ${st}/>`,
+   `<path d="M33 35 L35 16 L42 26 L50 14 L58 26 L65 16 L67 35 Z" fill="#ffd400" ${st} stroke-linejoin="round"/><circle cx="35" cy="16" r="2" fill="${H}"/><circle cx="50" cy="14" r="2" fill="${H}"/><circle cx="65" cy="16" r="2" fill="${H}"/>`,
+   `<path d="M31 38 A19 19 0 0 1 69 38 Q50 30 31 38 Z" fill="${H}" ${st}/><path d="M66 36 L77 30 L75 42 Z" fill="${H}" ${st}/><circle cx="43" cy="30" r="1.4" fill="#fff"/><circle cx="52" cy="28" r="1.4" fill="#fff"/><circle cx="59" cy="31" r="1.4" fill="#fff"/>`,
+   ``][ht];
+  const torso=g===1?`<path d="M33 55 H67 L75 83 H25 Z" fill="${B}" ${st} stroke-linejoin="round"/><rect x="33" y="64" width="34" height="4" fill="#e8eef2" opacity=".92"/>`
+   :g===2?`<rect x="24" y="55" width="52" height="29" rx="15" fill="${B}" ${st}/><rect x="24.5" y="66" width="51" height="4.5" fill="#e8eef2" opacity=".92"/><rect x="24.5" y="74" width="51" height="3" fill="#e8eef2" opacity=".92"/>`
+   :`<rect x="29" y="55" width="42" height="28" rx="9" fill="${B}" ${st}/><rect x="29.5" y="66" width="41" height="4.5" fill="#e8eef2" opacity=".92"/><rect x="29.5" y="74" width="41" height="3" fill="#e8eef2" opacity=".92"/>`;
+  const hx=g===2?20:25.5,hx2=g===2?80:74.5;
+  return `<svg class="sg wk" viewBox="0 0 100 100" role="img" aria-label="Arbeitsmännchen">${hairBack}<rect x="35" y="80" width="12" height="12" rx="3" fill="#37474f"/><rect x="53" y="80" width="12" height="12" rx="3" fill="#37474f"/><ellipse cx="41" cy="93" rx="9" ry="4" fill="#212121"/><ellipse cx="59" cy="93" rx="9" ry="4" fill="#212121"/><rect x="21" y="55" width="9" height="16" rx="4.5" fill="${B}" ${st}/><rect x="70" y="55" width="9" height="16" rx="4.5" fill="${B}" ${st}/>${torso}<circle cx="${hx}" cy="72" r="4.5" fill="${S}" stroke="${K}" stroke-width="1.6"/><circle cx="${hx2}" cy="72" r="4.5" fill="${S}" stroke="${K}" stroke-width="1.6"/>${item}<circle cx="50" cy="42" r="19" fill="${S}" ${st}/>${face}${lash}${hairFront}${hat}</svg>`;
+}
+const rndWk=()=>WK.cnt.map(n=>Math.floor(Math.random()*n)).join('');
 const L='ABCD';
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
 function shufR(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -2589,6 +2657,8 @@ function sim(a,b){const A=wset(a),B=wset(b);let n=0;A.forEach(w=>{if(B.has(w))n+
 const SCN={"W011": ["🚶💦🧽", "Frisch gewischter Boden im Flur"], "W012": ["⚡🔌🧰", "Offener Schaltschrank mit Kabeln"], "W017": ["♨️🍳🖐️", "Heiße Herdplatte in der Kantine"], "W008": ["🧗🏢⬇️", "Offene Dachkante ohne Geländer"], "W014": ["🚜📦🚶", "Gabelstapler fährt durch die Lagerhalle"], "W015": ["🏗️📦⬇️", "Kran hebt eine Palette über den Gang"], "W021": ["🔥🛢️", "Fass mit Benzin im Lager"], "W023": ["🧪🧴🖐️", "Kanister mit Säure und Lauge"], "W016": ["☠️🧪", "Behälter mit Giftstoff"], "W007": ["📦🚶💥", "Kartons liegen im Gang"], "W019": ["🖐️⚙️", "Hand zwischen Pressenteilen"], "W024": ["🔪🖐️", "Messer und scharfe Klingen am Packtisch"], "W029": ["🛢️💨", "Gasflaschen im Lager"], "W035": ["🧱⬇️👷", "Material fällt von der Baustelle"], "W010": ["🧊🥶", "Kühlraum mit minus 20 Grad"], "W004": ["🔴🔦", "Laserstrahl am Messgerät"], "W003": ["☢️", "Strahlenquelle im Prüflabor"], "W009": ["🦠", "Bakterienkultur im Labor"], "W002": ["💥🛢️", "Explosionsfähige Gase im Tank"], "W018": ["⚙️🤖", "Maschine kann ohne Vorwarnung anlaufen"], "W013": ["🐕", "Wachhund auf dem Betriebsgelände"], "W070": ["🪜⬇️🚶", "Treppenstufe im Gang"], "P002": ["🚬⛽", "Anzünden einer Zigarette an der Tankstelle"], "P003": ["🔥🧯🛢️", "Funken und Flammen beim Farblager"], "P004": ["🚶🛣️🚗", "Fußgänger auf der Hofeinfahrt für Lkw"], "P013": ["📱⛽", "Telefonieren am Tankstutzen"], "P021": ["🐕🛒", "Hund im Lebensmittelgeschäft"], "P022": ["🍔🥤🧪", "Brötchen und Cola im Chemielabor"], "P029": ["📷🏭", "Fotos in der Produktionshalle"], "P048": ["🏃💦", "Rennen auf nassen Treppen"], "P010": ["🖐️🎨", "Frisch lackierte Fläche"], "P015": ["🖐️⚙️✂️", "Hand in die laufende Maschine"], "P006": ["🚜🚫", "Stapler im Fußgängerbereich"], "P005": ["🚰🛢️", "Wasserhahn mit Brauchwasser"], "P023": ["📦🚒", "Paletten vor dem Feuerwehrzugang"], "P031": ["🔧⚡", "Schalter während der Wartung"], "M003": ["🔊🏭", "Sehr laute Stanzmaschine"], "M004": ["🥽🔧", "Schleifen mit der Flex"], "M008": ["👢📦", "Schwere Kisten werden gestapelt"], "M009": ["🧤🔪", "Arbeiten mit scharfen Blechkanten"], "M014": ["⛑️🏗️", "Baustelle mit Kran"], "M015": ["🦺🚗", "Arbeiten am fahrenden Verkehr"], "M016": ["😷", "Staub beim Ausfegen der Halle"], "M017": ["😷☠️", "Spritzlackieren mit Lösungsmitteln"], "M018": ["🧗🏢", "Arbeit auf dem Dach"], "M019": ["👨‍🏭🔥", "Schweißen am Stahlträger"], "M011": ["🧼🖐️🍽️", "Vor dem Essen in der Küche"], "M006": ["🔌🔧", "Reparatur am Elektrogerät"], "M013": ["🪚", "Arbeit mit der Kreissäge"], "M010": ["🥼🧪", "Umgang mit Chemikalien"], "M002": ["📖🛠️", "Neue Maschine wird in Betrieb genommen"], "E003": ["🩹🚑", "Verletzte Person am Arbeitsplatz"], "E011": ["👁️💧🧪", "Säurespritzer im Auge"], "E012": ["🚿🧪", "Kleidung mit Chemikalien übergossen"], "E001": ["🚪🏃", "Weg aus dem Gebäude im Alarmfall"], "E007": ["👥🏢🔥", "Alle treffen sich nach der Räumung"], "E010": ["❤️⚡", "Person bricht bewusstlos zusammen"], "E004": ["☎️🆘", "Notruf im Betrieb absetzen"], "E020": ["🛑⚙️", "Maschine muss sofort stoppen"], "F001": ["🔥🧯", "Entstehungsbrand im Büro"], "F002": ["🔥🚒💧", "Großbrand, Wasser aus der Wand"], "F016": ["🍳🔥🧣", "Fettbrand in der Küche"], "F005": ["🔔🔥", "Rauch in der Halle"], "F006": ["☎️🔥", "Feuer melden im Treppenhaus"], "F007": ["🚪🔥", "Tür hält Feuer im Treppenhaus zurück"], "F003": ["🪜🔥", "Zweiter Fluchtweg an der Fassade"]};
 let SC=[];
 const GO='MPWEF';
+const isCat=m=>m==='cat'||m==='catd'||m==='cats';
+const isPace=()=>APP.role==='player'&&APP.cfg&&APP.cfg.pace;
 const lvOf=(i,n,cfg)=>cfg.hard===1?2:cfg.hard===2?(n<2?0:i/(n-1)<0.34?0:i/(n-1)<0.67?1:2):1;
 function distract(c,pool,k,r,lv){
   let cand=shufR(pool.filter(x=>!clash(c,x)),r);
@@ -2606,7 +2676,7 @@ function buildQs(seed,cfg){
   const same=c=>pool.filter(x=>BY[x].k===BY[c].k);
   const mp=shufR(MASS.filter(m=>BY[m[0]]&&cats.includes(BY[m[0]].k)),r);
   let mi=0,used=new Set(),out=[];
-  const pat=cfg.mode==='match'?['match']:cfg.mode==='desc'?['mdesc']:cfg.mode==='scn'?['scn']:cfg.mode==='cat'?['cat']:cfg.mode==='pix'?['pix']:['name','mass','pix','match','tf','mass','odd','grp','est','scn','mass','pix','mdesc','rule','tf','mass','odd','est','scn','match'];
+  const pat=cfg.mode==='match'?['match']:cfg.mode==='desc'?['mdesc']:cfg.mode==='scn'?['scn']:cfg.mode==='cat'?['cat']:cfg.mode==='catd'?['catd']:cfg.mode==='cats'?['cats']:cfg.mode==='pix'?['pix']:['name','mass','pix','match','tf','mass','odd','grp','est','scn','mass','pix','mdesc','rule','tf','mass','odd','est','scn','match'];
   const cnt=k=>scoped.filter(x=>x.k===k).length,REP={M:'M014',P:'P002',W:'W011',E:'E003',F:'F001'};
   const ep=shufR([...EST,...GO.split('').map(k=>({q:'Wie viele '+CATS[k].n+' enthält diese Sammlung?',v:cnt(k),u:'Zeichen',c:REP[k],e:'Es sind '+cnt(k)+' '+CATS[k].n+': '+CATS[k].rule+'.'}))],r);let ei=0;
   const dpool=shufR(pool.filter(x=>BY[x].s),r);let di=0;
@@ -2634,9 +2704,10 @@ function buildQs(seed,cfg){
       const ks=new Set();for(const x of dl){if(cs.length>=4)break;if(cs.every(y=>!clash(x,y))&&(lv!==0||!ks.has(BY[x].k))){cs.push(x);ks.add(BY[x].k);}}
       if(lv!==2)di=(di+7)%Math.max(1,dpool.length);
       if(cs.length===4){out.push({t:'match',d:1,cs,pm:shufR([0,1,2,3],r)});continue;}t='match';}
-    if(t==='cat'){const K=Math.min(lv===0?30:lv===1?40:50,pool.length),byk={};shufR(pool,r).forEach(x=>{(byk[BY[x].k]=byk[BY[x].k]||[]).push(x);});
+    if(t==='cats'){const sp=shufR(pool.filter(x=>SCN[x]),r),cs=[];for(const x of sp){if(cs.length>=Math.min(lv===0?30:lv===1?35:40,sp.length))break;if(cs.every(y=>!clash(x,y)))cs.push(x);}out.push({t:'cat',sc:1,cs});continue;}
+    if(t==='cat'||t==='catd'){const dd=t==='catd',cpool=dd?pool.filter(x=>BY[x].s):pool;const K=Math.min(dd?(lv===0?30:lv===1?35:40):(lv===0?30:lv===1?40:50),cpool.length),byk={};shufR(cpool,r).forEach(x=>{(byk[BY[x].k]=byk[BY[x].k]||[]).push(x);});
       const ks=Object.keys(byk),cs=[];let idx=0,g=0;while(cs.length<K&&g++<4000){const k=ks[idx++%ks.length],lst=byk[k];if(!lst.length){if(ks.every(z=>!byk[z].length))break;continue;}const x=lst.shift();if(cs.every(y=>!clash(x,y)))cs.push(x);}
-      cs.sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));out.push({t:'cat',cs});continue;}
+      cs.sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));out.push(dd?{t:'cat',d:1,cs}:{t:'cat',cs});continue;}
     if(t==='match'){
       const cs=[];let tries=0;
       if(lv===0){const ks=new Set();while(cs.length<4&&tries++<200){const c=take();if(!ks.has(BY[c].k)&&cs.every(y=>!clash(c,y))){cs.push(c);ks.add(BY[c].k);}}}
@@ -2657,7 +2728,7 @@ function buildQs(seed,cfg){
   out.forEach((q,i)=>{q.lv=lvOf(i,out.length,cfg);});
   return out;
 }
-const qDur=(q,cfg)=>(q.px?25:q.big?45:q.sc?30:q.d?70:q.t==='cat'?q.cs.length*6:{name:20,sign:20,mass:35,match:50,tf:15,grp:20,rule:25,odd:25,est:40}[q.t])*(cfg.calm?1.5:1)*(q.lv===0?1.25:q.lv===2?0.8:1);
+const qDur=(q,cfg)=>(q.px?25:q.big?45:q.sc?30:q.t==='cat'?q.cs.length*(q.d?10:6):q.d?70:{name:20,sign:20,mass:35,match:50,tf:15,grp:20,rule:25,odd:25,est:40}[q.t])*(cfg.calm?1.5:1)*(q.lv===0?1.25:q.lv===2?0.8:1);
 function calcPts(q,ok,left,dur,h,pairs,wrong){
   left=Math.max(0,left);
   if(q.t==='cat'){const K=q.cs.length,per=Math.round(800/K);return Math.max(0,pairs*per+(pairs===K?Math.floor(200*left/dur):0)-wrong*Math.max(3,Math.round(per/3))-(h?50:0));}
@@ -2677,36 +2748,38 @@ async function api(a,o){
 async function retry(f,n=3){for(let i=0;i<n;i++){try{return await f();}catch(e){if(i===n-1)throw e;await new Promise(r=>setTimeout(r,700*(i+1)));}}}
 
 /* ============ Zustand ============ */
-let APP={role:null,code:null,pid:null,hk:null,name:'',av:AVS[0],cfg:null,seed:null,qs:null,off:0,S:null,res:{},missed:{},score:0,view:'',busy:false,pollT:null,pollN:0,setup:{n:10,cats:'MPWEF',calm:0,auto:1,mode:'mix',hard:2,scope:'core'}};
+let APP={role:null,code:null,pid:null,hk:null,name:'',av:rndWk(),cfg:null,seed:null,qs:null,off:0,S:null,res:{},missed:{},score:0,view:'',busy:false,pollT:null,pollN:0,setup:{n:10,cats:'MPWEF',calm:0,auto:1,mode:'mix',hard:2,scope:'core',pace:0}};
 let QS=null;
 const srv=()=>Date.now()+APP.off;
 const SKEY='schilderLobby.v1';
 function saveSess(){try{localStorage.setItem(SKEY,JSON.stringify({role:APP.role,code:APP.code,pid:APP.pid,hk:APP.hk,name:APP.name,av:APP.av}));}catch(e){}}
 function clearSess(){try{localStorage.removeItem(SKEY);}catch(e){}}
-function hdr(){const h=$('#hdr');if(!h)return;h.innerHTML=(APP.code||APP.role==='solo')?`${APP.code?`<span class="pill">Raum <b>${APP.code}</b></span>`:''} ${(APP.role==='player'||APP.role==='solo')?`<span class="pill">⭐ <b>${myScore()}</b></span>`:''}<button class="btn sm alt" id="leave">Verlassen</button>`:'';const b=$('#leave');if(b)b.onclick=()=>{if(confirm('Raum wirklich verlassen?'))leave();};}
+function hdr(){const h=$('#hdr');if(!h)return;h.innerHTML=(APP.code||APP.role==='solo')?`${APP.code?`<span class="pill">Raum <b>${APP.code}</b></span>`:''} ${(APP.role==='player'||APP.role==='solo')?`<span class="pill">⭐ <b>${myScore()}</b></span>`:''}${APP.role==='host'?'<button class="btn sm alt" id="leave">← Hauptmenü</button>':'<button class="btn sm alt" id="leave">Verlassen</button>'}`:'';const b=$('#leave');if(b)b.onclick=()=>{if(APP.role==='host'){toMenu();return;}if(confirm('Raum wirklich verlassen?'))leave();};}
+function toMenu(){clearInterval(APP.pollT);APP.pollT=null;QS=null;APP=Object.assign(APP,{role:null,code:null,S:null,view:'',busy:false});hdr();home();}
 function myScore(){const p=(APP.S&&APP.S.players||[]).find(x=>x.id===APP.pid);return Math.max(p?p.s:0,APP.score);}
 function leave(msg){clearInterval(APP.pollT);APP.pollT=null;QS=null;clearSess();APP=Object.assign(APP,{role:null,code:null,pid:null,hk:null,cfg:null,seed:null,qs:null,S:null,res:{},missed:{},score:0,view:'',busy:false});hdr();home(msg);}
 
 /* ============ Startseite ============ */
 function settingsForm(solo){
   const s=APP.setup;
-  const nOpts=s.mode==='cat'?[1,2,3]:[10,15,20];
-  return `<label class="f">${s.mode==='cat'?'Anzahl Kataloge':'Anzahl Fragen'}</label><div class="chips" id="sN">${nOpts.map(n=>`<button class="chip${s.n===n?' on':''}" data-n="${n}">${n}</button>`).join('')}</div>
+  const nOpts=isCat(s.mode)?[1,2,3]:[10,15,20];
+  return `<label class="f">${isCat(s.mode)?'Anzahl Kataloge':'Anzahl Fragen'}</label><div class="chips" id="sN">${nOpts.map(n=>`<button class="chip${s.n===n?' on':''}" data-n="${n}">${n}</button>`).join('')}</div>
   <label class="f">Zeichen</label><div class="chips" id="sS"><button class="chip${s.scope==='all'?'':' on'}" data-s="core">Betrieb (${D.filter(x=>!x.x).length})</button><button class="chip${s.scope==='all'?' on':''}" data-s="all">Alle (${D.length})</button></div>
   <label class="f">Zeichengruppen</label><div class="chips" id="sC">${Object.keys(CATS).map(k=>`<button class="chip${s.cats.includes(k)?' on':''}" data-k="${k}">${CATS[k].n}</button>`).join('')}</div>
   <label class="f">Tempo</label><div class="chips" id="sT"><button class="chip${s.calm?'':' on'}" data-c="0">Normal</button><button class="chip${s.calm?' on':''}" data-c="1">Ruhig (+50 % Zeit)</button></div>
-  <label class="f">Aufgaben</label><div class="chips" id="sM"><button class="chip${['match','pix','desc','cat','scn'].includes(s.mode)?'':' on'}" data-m="mix">Gemischt</button><button class="chip${s.mode==='match'?' on':''}" data-m="match">Nur Zuordnen</button><button class="chip${s.mode==='desc'?' on':''}" data-m="desc">Aufgabe 1: Beschreibungen zuordnen</button><button class="chip${s.mode==='scn'?' on':''}" data-m="scn">Aufgabe 2: Gefahrenbild, Schild aus 20 bis 40 wählen</button><button class="chip${s.mode==='cat'?' on':''}" data-m="cat">Großer Katalog</button><button class="chip${s.mode==='pix'?' on':''}" data-m="pix">Nur Pixel-Schilder</button></div>
+  <label class="f">Aufgaben</label><div class="chips" id="sM"><button class="chip${['match','pix','desc','cat','catd','cats','scn'].includes(s.mode)?'':' on'}" data-m="mix">Gemischt</button><button class="chip${s.mode==='match'?' on':''}" data-m="match">Nur Zuordnen</button><button class="chip${s.mode==='catd'?' on':''}" data-m="catd">Aufgabe 1: Schilder und Beschreibungen zuordnen (30)</button><button class="chip${s.mode==='cats'?' on':''}" data-m="cats">Aufgabe 3: Situationen und Schilder zuordnen (30)</button><button class="chip${s.mode==='desc'?' on':''}" data-m="desc">Beschreibungen in 4er-Gruppen</button><button class="chip${s.mode==='scn'?' on':''}" data-m="scn">Aufgabe 2: Gefahrenbild, Schild aus 20 bis 40 wählen</button><button class="chip${s.mode==='cat'?' on':''}" data-m="cat">Großer Katalog</button><button class="chip${s.mode==='pix'?' on':''}" data-m="pix">Nur Pixel-Schilder</button></div>
   <label class="f">Schwierigkeit</label><div class="chips" id="sH"><button class="chip${s.hard===2?' on':''}" data-h="2">Steigend (einfach, dann schwerer)</button><button class="chip${s.hard===0?' on':''}" data-h="0">Normal</button><button class="chip${s.hard===1?' on':''}" data-h="1">Schwer (ähnliche Zeichen, weniger Zeit)</button></div>
-  ${solo?'':`<label class="f">Ablauf</label><div class="chips" id="sA"><button class="chip${s.auto?' on':''}" data-a="1">Auto-Weiter nach der Auflösung</button><button class="chip${s.auto?'':' on'}" data-a="0">Ich klicke selbst weiter</button></div>`}`;
+  ${solo?'':`<label class="f">Tempo der Klasse</label><div class="chips" id="sP"><button class="chip${s.pace?'':' on'}" data-p="0">Gemeinsam (Lehrkraft schaltet weiter)</button><button class="chip${s.pace?' on':''}" data-p="1">Jeder in eigenem Tempo</button></div><label class="f">Ablauf</label><div class="chips" id="sA"><button class="chip${s.auto?' on':''}" data-a="1">Auto-Weiter nach der Auflösung</button><button class="chip${s.auto?'':' on'}" data-a="0">Ich klicke selbst weiter</button></div>`}`;
 }
 function bindSettings(solo){
   const s=APP.setup;
   document.querySelectorAll('#sN .chip').forEach(b=>b.onclick=()=>{s.n=+b.dataset.n;document.querySelectorAll('#sN .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sC .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let c=s.cats;if(c.includes(k)){if(c.length>1)c=c.replace(k,'');}else c+=k;s.cats=c;b.classList.toggle('on',c.includes(k));});
   document.querySelectorAll('#sT .chip').forEach(b=>b.onclick=()=>{s.calm=+b.dataset.c;document.querySelectorAll('#sT .chip').forEach(x=>x.classList.toggle('on',x===b));});
-  document.querySelectorAll('#sM .chip').forEach(b=>b.onclick=()=>{s.mode=b.dataset.m;if(s.mode==='cat'&&s.n>3)s.n=2;if(s.mode!=='cat'&&s.n<10)s.n=10;const f=$('#sf');if(f){f.innerHTML=settingsForm(false);bindSettings(false);}else document.querySelectorAll('#sM .chip').forEach(x=>x.classList.toggle('on',x===b));});
+  document.querySelectorAll('#sM .chip').forEach(b=>b.onclick=()=>{s.mode=b.dataset.m;s.pace=['match','desc','cat','catd','cats','scn'].includes(s.mode)?1:0;if(isCat(s.mode)&&s.n>3)s.n=2;if(!isCat(s.mode)&&s.n<10)s.n=10;const f=$('#sf');if(f){f.innerHTML=settingsForm(false);bindSettings(false);}else document.querySelectorAll('#sM .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sS .chip').forEach(b=>b.onclick=()=>{s.scope=b.dataset.s;document.querySelectorAll('#sS .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sH .chip').forEach(b=>b.onclick=()=>{s.hard=+b.dataset.h;document.querySelectorAll('#sH .chip').forEach(x=>x.classList.toggle('on',x===b));});
+  document.querySelectorAll('#sP .chip').forEach(b=>b.onclick=()=>{s.pace=+b.dataset.p;document.querySelectorAll('#sP .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sA .chip').forEach(b=>b.onclick=()=>{s.auto=+b.dataset.a;document.querySelectorAll('#sA .chip').forEach(x=>x.classList.toggle('on',x===b));});
 }
 function home(msg){
@@ -2725,7 +2798,7 @@ function home(msg){
    <section class="plate"><h2>🎮 Mitspielen</h2>
     <label class="f">Raumcode</label><input type="text" id="code" maxlength="4" autocomplete="off" autocapitalize="characters" value="${esc(pre)}" placeholder="ABCD">
     <label class="f">Dein Name</label><input type="text" id="nm" maxlength="16" autocomplete="off" placeholder="Name oder Spitzname">
-    <label class="f">Dein Schild</label><div class="av" id="av">${rnd.map(c=>`<button data-c="${c}" class="${c===APP.av?'on':''}" aria-label="${esc(BY[c].n)}">${sg(c)}</button>`).join('')}</div>
+    <label class="f">Dein Arbeitsmännchen</label><div id="wk"></div>
     <div class="row" style="margin-top:12px"><button class="btn big" id="join">Beitreten</button></div><div class="err" id="jerr"></div></section>
    <section class="plate"><h2>🧑‍🏫 Lehrkraft</h2><p style="margin-top:0">Raum eröffnen, Code und QR an die Klasse zeigen, Spiel starten.</p>
     <div id="sf">${settingsForm(false)}</div>
@@ -2735,11 +2808,17 @@ function home(msg){
   </div>`;
   bindSettings(false);
   $('#code').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'');};
-  document.querySelectorAll('#av button').forEach(b=>b.onclick=()=>{APP.av=b.dataset.c;document.querySelectorAll('#av button').forEach(x=>x.classList.toggle('on',x===b));});
+  wkRender();
   $('#join').onclick=doJoin;$('#nm').onkeydown=e=>{if(e.key==='Enter')doJoin();};
   $('#mk').onclick=doCreate;$('#solo').onclick=soloStart;
   const rs=$('#resume');if(rs)rs.onclick=()=>resume(sess);
   hdr();
+}
+function wkRender(){
+  const el=$('#wk');if(!el)return;if(!/^\d{9}$/.test(APP.av))APP.av=rndWk();
+  el.innerHTML=`<div class="wkp"><div class="sgw wkbig">${sg(APP.av)}</div><button class="btn sm alt" id="wkr">🎲 Zufall</button></div>`+WK.lab.map((r,k)=>`<div class="wkrow"><span>${r}</span><div>${Array.from({length:WK.cnt[k]},(_,v)=>{const c=APP.av.slice(0,k)+v+APP.av.slice(k+1);return `<button data-k="${k}" data-v="${v}" class="${+APP.av[k]===v?'on':''}" aria-label="${r} ${v+1}">${sg(c)}</button>`;}).join('')}</div></div>`).join('');
+  $('#wkr').onclick=()=>{APP.av=rndWk();wkRender();};
+  el.querySelectorAll('.wkrow button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;APP.av=APP.av.slice(0,k)+b.dataset.v+APP.av.slice(k+1);wkRender();});
 }
 async function doJoin(){
   const code=$('#code').value.trim().toUpperCase(),name=$('#nm').value.trim();const e=$('#jerr');
@@ -2755,7 +2834,7 @@ async function doJoin(){
 async function doCreate(){
   const e=$('#merr');e.textContent='Erstelle Raum …';
   const s=APP.setup;
-  try{const r=await retry(()=>api('create',{cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:s.auto,mode:s.mode,hard:s.hard,scope:s.scope}}));
+  try{const r=await retry(()=>api('create',{cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:s.auto,mode:s.mode,hard:s.hard,scope:s.scope,pace:s.pace}}));
     if(r.err){e.textContent=r.err;return;}
     Object.assign(APP,{role:'host',code:r.code,hk:r.hk,seed:r.seed,cfg:r.cfg,off:r.now-Date.now(),res:{},missed:{},score:0});
     saveSess();enter();
@@ -2786,14 +2865,16 @@ async function poll(){
 }
 function onState(S){
   APP.S=S;APP.off=S.now-Date.now();
+  if(S.my&&APP.role==='player'){Object.keys(S.my).forEach(k=>{if(!APP.res[k]){const a=S.my[k];APP.res[k]={pts:a[0],ok:a[1],h:a[2],pick:a[3],missed:[]};APP.score+=a[0];}});}
   if(S.kicked&&APP.role==='player'){leave('Du wurdest aus dem Raum entfernt.');return;}
-  const key=S.ph+':'+S.qi;
+  const key=(S.cfg&&S.cfg.pace&&S.ph==='q')?'pace':S.ph+':'+S.qi;
   if(key!==APP.view){APP.view=key;QS=null;render();}else update();
   hdr();
 }
 function render(){
   const S=APP.S,h=APP.role==='host';
   if(S.ph==='lobby')return h?hostLobby():playerLobby();
+  if(S.ph==='q'&&S.cfg&&S.cfg.pace)return h?hostPace():paceStart();
   if(S.ph==='q')return h?hostQ():playerQ();
   if(S.ph==='reveal')return h?hostReveal():playerReveal();
   if(S.ph==='end')return h?hostEnd():playerEnd();
@@ -2801,7 +2882,8 @@ function render(){
 function update(){
   const S=APP.S;
   if(S.ph==='lobby')updLobby();
-  if(S.ph==='q'&&APP.role==='host')updHostQ();
+  if(S.ph==='q'&&APP.role==='host'){if(S.cfg&&S.cfg.pace)updPace();else updHostQ();}
+  if(S.ph==='q'&&APP.role==='player'&&APP.pdone)paceDone();
 }
 
 /* ============ Lobby ============ */
@@ -2816,7 +2898,7 @@ function hostLobby(){
   $('#app').innerHTML=`<section class="plate" style="text-align:center"><div style="font-weight:800">Gehe auf <b>${esc(url.replace(/^https?:\/\//,'').replace(/\?raum=.*/,''))}</b> und gib diesen Code ein:</div>
    <div style="margin:10px 0"><div class="code">${APP.code}</div></div>
    <div class="row" style="justify-content:center;gap:24px"><div class="qrbox">${qrSvg(url)}</div>
-   <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${({match:'nur Zuordnen',desc:'Aufgabe 1: Beschreibungen zuordnen',scn:'Aufgabe 2: Gefahrenbilder',cat:'großer Katalog',pix:'nur Pixel-Schilder'})[c.mode]||'gemischt'} · ${c.hard===2?'steigend':c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
+   <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${({match:'nur Zuordnen',catd:'Aufgabe 1: Schilder und Beschreibungen zuordnen',cats:'Aufgabe 3: Situationen und Schilder zuordnen',desc:'Beschreibungen in 4er-Gruppen',scn:'Aufgabe 2: Gefahrenbilder',cat:'großer Katalog',pix:'nur Pixel-Schilder'})[c.mode]||'gemischt'} · ${c.hard===2?'steigend':c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
    <div class="row"><button class="btn alt" id="cp">🔗 Link kopieren</button></div></div></div></section>
    <section class="plate"><h2>Spieler in der Lobby <small id="pc"></small></h2><div id="pl"></div>
    <div class="row" style="margin-top:12px"><button class="btn big" id="go" disabled>Spiel starten</button></div></section>`;
@@ -2887,11 +2969,11 @@ function pxTick(){const cv=document.querySelector('canvas.pxc');if(!cv||!QS||!QS
 /* ============ Frage (Spieler, Solo) ============ */
 function newQS(q,qi,dur,kind){return {q,qi,dur,kind,locked:false,h:0,hs:'idle',hints:[],struck:[],sel:null,pairs:{},wrong:0,missed:new Set(),left:dur,t:null,active:true};}
 function headQ(qi){return `<div class="qhead"><span class="pill">Frage <b>${qi+1}</b>/${APP.qs.length}</span><span class="pill">⭐ <b id="sc">${myScore()}</b></span></div>
- <div class="tbar" id="tbar"><i id="tb" style="width:100%"></i><span id="tn"></span></div>`;}
+ <div class="tbar" id="tbar" ${isPace()?'style="display:none"':''}><i id="tb" style="width:100%"></i><span id="tn"></span></div>`;}
 function playerQ(){
-  const S=APP.S,qi=S.qi,q=APP.qs[qi],dur=qDur(q,APP.cfg);
+  const S=APP.S,qi=isPace()?APP.pq:S.qi,q=APP.qs[qi],dur=qDur(q,APP.cfg)*(isPace()?2:1);
   if(!q){$('#app').innerHTML='<div class="plate wait">Warte …</div>';return;}
-  QS=newQS(q,qi,dur,'play');
+  QS=newQS(q,qi,dur,'play');QS.t0=Date.now();
   if(APP.res[qi]){showWait();return;}
   let body='';
   if(q.t==='name'&&q.px)body=`<h2>Was bedeutet dieses Schild? <small>Es wird immer schärfer</small></h2><div class="bigsign">${pixHTML(q.c)}</div><div class="opts" id="opts">${q.o.map((c,i)=>`<button class="opt" data-i="${i}">${esc(BY[c].n)}</button>`).join('')}</div>`;
@@ -2909,8 +2991,9 @@ function playerQ(){
   renderHint();bindQ();uiTick();
 }
 function catHTML(q){
+  if(q.sc)return `<h2>${q.cs.length} Situationen und ${q.cs.length} Schilder <small>Situation antippen, dann das passende Schild wählen</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div><div class="scgrid">${q.cs.map((c,i)=>`<button class="ci scb" data-i="${i}"><span class="e">${SCN[c][0]}</span><span class="t">${esc(SCN[c][1])}</span></button>`).join('')}</div>`;
   const gs=[...new Set(q.cs.map(c=>BY[c].k))].sort((a,b)=>GO.indexOf(a)-GO.indexOf(b));
-  return `<h2>Katalog mit ${q.cs.length} Schildern <small>Schild antippen, dann den passenden Namen wählen</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div>`
+  return `<h2>${q.d?q.cs.length+' Schilder und '+q.cs.length+' Beschreibungen':'Katalog mit '+q.cs.length+' Schildern'} <small>Schild antippen, dann ${q.d?'die passende Beschreibung':'den passenden Namen'} wählen</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div>`
    +gs.map(k=>`<div class="cg" style="--gc:${CATS[k].col}"><h4>${CATS[k].n}</h4><div class="cgrid">${q.cs.map((c,i)=>BY[c].k===k?`<button class="ci" data-i="${i}">${sg(c)}</button>`:'').join('')}</div></div>`).join('');
 }
 function closeSheet(){const s=$('#sheet');if(s)s.remove();document.querySelectorAll('.ci.sel').forEach(x=>x.classList.remove('sel'));if(QS){QS.sel=null;renderHint();}}
@@ -2918,8 +3001,11 @@ function openSheet(i){
   if(!QS||QS.locked||QS.pairs[i])return;const q=QS.q;QS.sel=i;
   document.querySelectorAll('.ci').forEach(x=>x.classList.toggle('sel',+x.dataset.i===i));
   let s=$('#sheet');if(!s){s=document.createElement('div');s.id='sheet';s.className='sheet';document.body.appendChild(s);}
-  const names=q.cs.map((c,j)=>j).filter(j=>!QS.pairs[j]).map(j=>q.cs[j]).sort((a,b)=>BY[a].n.localeCompare(BY[b].n,'de'));
-  s.innerHTML=`<div class="shh"><b>Welcher Name passt?</b><button class="btn sm alt" id="shx">Schließen</button></div><div class="shl">${names.map(c=>`<button data-c="${c}">${esc(BY[c].n)}</button>`).join('')}</div>`;
+  const names=q.cs.map((c,j)=>j).filter(j=>!QS.pairs[j]).map(j=>q.cs[j]).sort((a,b)=>mlab(q,a).localeCompare(mlab(q,b),'de'));
+  if(q.sc){const sg2=q.cs.filter((c,j)=>!QS.pairs[j]).sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));
+    s.innerHTML=`<div class="shh"><b>Welches Schild passt zu: ${esc(SCN[q.cs[i]][1])}?</b><button class="btn sm alt" id="shx">Schließen</button></div><div class="shl sgs">${sg2.map(c=>`<button data-c="${c}">${sg(c)}</button>`).join('')}</div>`;
+    $('#shx').onclick=closeSheet;s.querySelectorAll('.shl button').forEach(b=>b.onclick=()=>pickCat(b.dataset.c,b));renderHint();return;}
+  s.innerHTML=`<div class="shh"><b>${q.d?'Welche Beschreibung passt?':'Welcher Name passt?'}</b><button class="btn sm alt" id="shx">Schließen</button></div><div class="shl${q.d?' d':''}">${names.map(c=>`<button data-c="${c}">${esc(mlab(q,c))}</button>`).join('')}</div>`;
   $('#shx').onclick=closeSheet;
   s.querySelectorAll('.shl button').forEach(b=>b.onclick=()=>pickCat(b.dataset.c,b));
   renderHint();
@@ -2982,6 +3068,7 @@ async function submit(res){
   if(!QS||QS.locked)return;QS.locked=true;QS.active=false;clearTimeout(QS.t);
   const qi=QS.qi;APP.res[qi]=res;APP.score+=res.pts;res.missed.forEach(c=>APP.missed[c]=1);
   if(APP.role==='solo'){APP.S={...APP.S,ph:'reveal',ts:Date.now(),players:soloPlayers()};APP.view='reveal:'+qi;QS=null;render();hdr();return;}
+  if(isPace()){api('answer',{code:APP.code,pid:APP.pid,qi,pts:res.pts,ok:res.ok,h:res.h,pick:res.pick}).then(r=>{if(r&&r.dup&&typeof r.pts==='number'){APP.score+=r.pts-res.pts;res.pts=r.pts;}}).catch(()=>{});paceReveal(qi);return;}
   showWait();
   try{const r=await retry(()=>api('answer',{code:APP.code,pid:APP.pid,qi,pts:res.pts,ok:res.ok,h:res.h,pick:res.pick}));
     if(r&&r.dup&&typeof r.pts==='number'){APP.score+=r.pts-res.pts;res.pts=r.pts;}
@@ -2995,12 +3082,12 @@ function showWait(){
 }
 function uiTick(){
   if(!QS||!QS.active)return;
-  const S=APP.S;const el=(srv()-S.ts)/1000;
+  const S=APP.S;const el=isPace()?(Date.now()-QS.t0)/1000:(srv()-S.ts)/1000;
   QS.left=Math.max(0,QS.dur-el);
   pxTick();
   const tb=$('#tb'),tn=$('#tn'),bar=$('#tbar');
   if(tb){tb.style.width=(QS.left/QS.dur*100)+'%';tn.textContent=Math.ceil(QS.left)+' s';bar.classList.toggle('low',QS.left<6);}
-  if(QS.kind==='play'&&QS.left<=0&&!QS.locked){
+  if(QS.kind==='play'&&QS.left<=0&&!QS.locked&&!isPace()){
     if(QS.q.t==='match')finishMatch();else if(QS.q.t==='cat')finishCat();else if(QS.q.t==='est'){if(isFinite(estVal()))submitEst();else submit({pts:0,ok:0,pick:'-',h:QS.h,missed:[]});}else submit({pts:0,ok:0,pick:'-',h:QS.h,missed:[QS.q.c]});
     return;
   }
@@ -3069,7 +3156,7 @@ function answerBlock(q,small){
   if(q.t==='odd')return `<div class="ans"><div class="sgw">${sg(q.c)}</div><div><b>${esc(BY[q.c].n)}</b><div class="expl">Das ist ein ${CATS[BY[q.c].k].n}. Die anderen drei sind ${CATS[q.k].n}.</div></div></div>`;
   if(q.t==='est')return `<div class="ans"><div class="sgw">${sg(q.c)}</div><div><b>${fmtN(q.v)} ${esc(q.u)}</b><div class="expl">${esc(q.e)}</div></div></div>`;
   if(q.t==='mass')return `<div class="ans"><div class="sgw">${sg(q.c)}</div><div><b>✔ ${esc(q.o[q.a])}</b><div class="expl">${esc(q.e)}</div></div></div>`;
-  if(q.t==='cat')return `<div class="catans">${q.cs.map(c=>`<div class="ci2"><div class="sgw">${sg(c)}</div><small>${esc(BY[c].n)}</small></div>`).join('')}</div>`;
+  if(q.t==='cat')return `<div class="catans">${q.cs.map(c=>`<div class="ci2"><div class="sgw">${sg(c)}</div><small>${esc(q.sc?SCN[c][1]:q.d?BY[c].s:BY[c].n)}</small></div>`).join('')}</div>`;
   return q.cs.map(c=>`<div class="ans sm"><div class="sgw">${sg(c)}</div><div><b>${esc(BY[c].n)}</b>${q.d?`<div class="expl">${esc(BY[c].s)}</div>`:''}</div></div>`).join('');
 }
 function lbHTML(ps,meId,n){
@@ -3116,7 +3203,7 @@ function boardPrompt(q,qi){
   if(q.t==='grp')p=`<div class="prompt"><div class="bigsign sgw">${sg(q.c)}</div><div class="qn">Zu welcher Zeichengruppe gehört dieses Schild?</div></div>`;
   if(q.t==='rule')p=`<div class="prompt"><div class="qn">${q.verb?'Welche Zeichengruppe bedeutet:':'Welche Zeichengruppe sieht so aus:'}<br><span style="color:var(--yel)">${esc(q.text)}</span></div></div>`;
   if(q.t==='odd')p=`<div class="prompt"><div class="qn">Welches Schild gehört <u>nicht</u> zu den anderen drei?</div></div>`;
-  if(q.t==='cat')p=`<div class="prompt"><div class="qn">Katalog mit ${q.cs.length} Schildern: Jedem Schild den Namen zuordnen</div></div><div class="signrow">${q.cs.map(c=>`<div class="sgw" style="width:62px;height:62px;animation:none">${sg(c)}</div>`).join('')}</div>`;
+  if(q.t==='cat')p=`<div class="prompt"><div class="qn">${q.sc?q.cs.length+' Situationen den passenden Schildern zuordnen':q.d?q.cs.length+' Schilder und Beschreibungen zuordnen':'Katalog mit '+q.cs.length+' Schildern: Jedem Schild den Namen zuordnen'}</div></div><div class="signrow">${q.cs.map(c=>`<div class="sgw" style="width:62px;height:62px;animation:none">${sg(c)}</div>`).join('')}</div>`;
   if(q.t==='est')p=`<div class="prompt"><div class="qn">${esc(q.q)}<br><span style="color:var(--yel)">Schätze in ${esc(q.u)}!</span></div></div>`;
   if(q.t==='name'&&q.px)p=`<div class="prompt"><div class="bigsign">${pixHTML(q.c)}</div><div class="qn">Was bedeutet dieses Schild? Es wird immer schärfer.</div></div>`;
   else if(q.t==='name')p=`<div class="prompt"><div class="bigsign sgw">${sg(q.c)}</div><div class="qn">Was bedeutet dieses Schild?</div></div>`;
@@ -3137,6 +3224,40 @@ function boardOpts(q,reveal,counts,total){
   return `<div class="bopts">${q.o.map((_,i)=>{const c=counts?counts[i]||0:0,w=total?Math.round(c/total*100):0;
    return `<div class="bo ${reveal&&i===q.a?'right':''}"><span class="L">${L[i]}</span>${optLabel(q,i)}${reveal?`<span class="cnt">${c}×</span><span class="bar" style="width:${w}%"></span>`:''}</div>`;}).join('')}</div>`;
 }
+function paceStart(){
+  APP.pdone=0;let i=0;while(APP.res[i])i++;APP.pq=i;
+  if(i>=APP.qs.length)return paceDone();
+  playerQ();
+}
+function paceReveal(qi){
+  const keep=APP.S;const others=(keep.players||[]).filter(p=>p.id!==APP.pid);APP.S={...keep,qi,players:[...others,{id:APP.pid,n:APP.name,av:APP.av,s:APP.score}]};
+  try{playerReveal();}finally{APP.S=keep;}
+  const a=$('#app');
+  const last=qi+1>=APP.qs.length;
+  const b=document.createElement('div');b.className='row';b.innerHTML=`<button class="btn big" id="nx">${last?'Fertig':'Weiter'}</button>`;a.appendChild(b);
+  $('#nx').onclick=()=>{if(last)paceDone();else{APP.pq=qi+1;QS=null;playerQ();}};
+}
+function paceDone(){
+  APP.pdone=1;const ps=(APP.S&&APP.S.players||[]).filter(p=>p.id!==APP.pid);ps.push({id:APP.pid,n:APP.name,av:APP.av,s:APP.score});const rk=ranked(ps).findIndex(p=>p.id===APP.pid)+1;
+  const nOk=Object.values(APP.res).filter(x=>x.ok).length,miss=Object.keys(APP.missed);
+  $('#app').innerHTML=`<section class="plate res ok"><div class="big">Du bist fertig!</div><div class="pts">${APP.score} Punkte</div><div class="expl"><b>${nOk}</b> von ${APP.qs.length} Aufgaben ohne Fehler</div><div class="expl">Warte auf die Siegerehrung der Lehrkraft.</div></section>
+  <section class="plate"><h3>Rangliste · du bist Platz ${rk} von ${ps.length}</h3>${lbHTML(ps,APP.pid,12)}</section>
+  ${miss.length?`<section class="plate"><h3>Das solltest du noch üben</h3>${miss.map(c=>`<div class="ans sm"><div class="sgw">${sg(c)}</div><div><b>${esc(BY[c].n)}</b></div></div>`).join('')}</section>`:''}`;
+  hdr();
+}
+function hostPace(){
+  const S=APP.S;
+  $('#app').innerHTML=`<div class="qhead"><span class="pill">Eigenes Tempo</span><span class="pill">Fertig <b id="pdn">0</b></span><button class="btn" id="pend">Beenden und Siegerehrung</button></div>
+   <section class="plate"><h2>Fortschritt der Klasse</h2><div id="pbd"></div></section>`;
+  $('#pend').onclick=()=>hostSet('end');updPace();
+}
+function updPace(){
+  const S=APP.S,n=APP.qs.length,ps=ranked(S.players||[]);const el=$('#pbd');if(!el)return;
+  let done=0;
+  el.innerHTML=`<table class="lb">${ps.map(p=>{const a=Object.keys(p.q||{}).length,ok=Object.values(p.q||{}).filter(x=>x[1]).length;if(a>=n)done++;
+   return `<tr><td><div class="sgw">${sg(p.av)}</div></td><td>${esc(p.n)}</td><td style="width:40%"><div class="pbar"><i style="width:${a/n*100}%"></i></div><small>${a} von ${n} · ${ok} ohne Fehler</small></td><td class="s">${p.s}</td></tr>`;}).join('')}</table>`;
+  const d=$('#pdn');if(d)d.textContent=done+' von '+ps.length;
+}
 function hostQ(){
   const S=APP.S,q=APP.qs[S.qi],dur=qDur(q,APP.cfg);
   QS=newQS(q,S.qi,dur,'host');
@@ -3152,7 +3273,7 @@ function updHostQ(){
   const e=$('#ac');if(e)e.textContent=a+' / '+ps.length;
 }
 function hostLogic(){
-  const S=APP.S;if(!S||APP.busy||!APP.qs)return;const now=srv();
+  const S=APP.S;if(!S||APP.busy||!APP.qs)return;if(S.cfg&&S.cfg.pace&&S.ph==='q')return;const now=srv();
   if(S.ph==='q'){
     const q=APP.qs[S.qi];if(!q)return;const dur=qDur(q,APP.cfg),el=(now-S.ts)/1000;
     const act=activePlayers(),ans=act.filter(p=>p.q&&p.q[S.qi]).length;
@@ -3195,7 +3316,7 @@ function hostEnd(){
 function soloPlayers(){return [{id:'me',n:'Du',av:APP.av,s:APP.score,ls:Date.now()}];}
 function soloStart(){
   const s=APP.setup;
-  Object.assign(APP,{role:'solo',code:null,pid:'me',name:'Du',seed:Math.floor(Math.random()*2**31),cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:0,mode:s.mode,hard:s.hard,scope:s.scope},res:{},missed:{},score:0,off:0});
+  Object.assign(APP,{role:'solo',code:null,pid:'me',name:'Du',seed:Math.floor(Math.random()*2**31),cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:0,mode:s.mode,hard:s.hard,scope:s.scope,pace:s.pace},res:{},missed:{},score:0,off:0});
   APP.qs=buildQs(APP.seed,APP.cfg);soloGo(0);
 }
 function soloGo(i){

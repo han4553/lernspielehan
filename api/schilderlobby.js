@@ -48,13 +48,13 @@ const ACTIONS = {
 
   async create(b) {
     const cfg = b.cfg || {};
-    const mode = ['match', 'pix', 'desc', 'cat', 'scn'].includes(cfg.mode) ? cfg.mode : 'mix';
-    const n = (mode === 'cat' ? [1, 2, 3] : [10, 15, 20]).includes(+cfg.n) ? +cfg.n : (mode === 'cat' ? 2 : 10);
+    const mode = ['match', 'pix', 'desc', 'cat', 'catd', 'cats', 'scn'].includes(cfg.mode) ? cfg.mode : 'mix';
+    const n = ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? [1, 2, 3] : [10, 15, 20]).includes(+cfg.n) ? +cfg.n : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? 2 : 10);
     const cats = String(cfg.cats || 'MPWEF').replace(/[^MPWEF]/g, '') || 'MPWEF';
     const m = {
       hk: rnd(12, 'abcdefghijklmnopqrstuvwxyz0123456789'),
       seed: Math.floor(Math.random() * 2 ** 31),
-      cfg: { n, cats, calm: cfg.calm ? 1 : 0, mode, hard: [0, 1, 2].includes(+cfg.hard) ? +cfg.hard : 2, scope: cfg.scope === 'all' ? 'all' : 'core', auto: cfg.auto === 0 || cfg.auto === false ? 0 : 1 },
+      cfg: { n, cats, calm: cfg.calm ? 1 : 0, mode, hard: [0, 1, 2].includes(+cfg.hard) ? +cfg.hard : 2, scope: cfg.scope === 'all' ? 'all' : 'core', pace: cfg.pace ? 1 : 0, auto: cfg.auto === 0 || cfg.auto === false ? 0 : 1 },
       ph: 'lobby', qi: -1, ts: Date.now(), v: 1, created: Date.now(),
     };
     for (let i = 0; i < 12; i++) {
@@ -78,7 +78,7 @@ const ACTIONS = {
     let nm = name, k = 2;
     while (names.includes(nm)) nm = name.slice(0, 13) + ' ' + k++;
     const pid = rnd(10, 'abcdefghijklmnopqrstuvwxyz0123456789');
-    const rec = { n: nm, av: clean(b.av, 4), s: 0, q: {}, ls: Date.now() };
+    const rec = { n: nm, av: clean(b.av, 12), s: 0, q: {}, ls: Date.now() };
     await cmds([['HSET', pk(code), pid, JSON.stringify(rec)], ['EXPIRE', pk(code), TTL]]);
     return { pid, name: nm, seed: m.seed, cfg: m.cfg, now: Date.now() };
   },
@@ -90,7 +90,8 @@ const ACTIONS = {
     if (!m) return { err: 'Raum nicht gefunden', gone: 1 };
     const host = b.hk && b.hk === m.hk;
     const out = { now: Date.now(), ph: m.ph, qi: m.qi, ts: m.ts, v: m.v, seed: m.seed, cfg: m.cfg };
-    const full = host || m.ph === 'lobby' || m.ph === 'reveal' || m.ph === 'end';
+    const paceQ = !!(m.cfg && m.cfg.pace && m.ph === 'q');
+    const full = host || paceQ || m.ph === 'lobby' || m.ph === 'reveal' || m.ph === 'end';
     if (full) {
       const all = flat(await one(['HGETALL', pk(code)]));
       const list = [];
@@ -99,11 +100,13 @@ const ACTIONS = {
         if (!p || p.k) continue;
         const row = { id, n: p.al || p.n, av: p.av, s: p.s, ls: p.ls };
         if (host || m.ph === 'end') row.q = p.q;
+        else if (paceQ) row.c = Object.keys(p.q || {}).length;
         else row.a = p.q && p.q[m.qi] ? 1 : 0;
         list.push(row);
       }
       out.players = list;
       if (b.pid && !all[b.pid]) out.kicked = 1;
+      if (b.pid && all[b.pid] && m.cfg && m.cfg.pace) out.my = (J(all[b.pid]) || {}).q;
     } else if (b.pid) {
       const raw = await one(['HGET', pk(code), b.pid]);
       const p = J(raw);
@@ -122,7 +125,7 @@ const ACTIONS = {
     const code = clean(b.code, 4).toUpperCase();
     const m = await getMeta(code);
     if (!m) return { err: 'Raum nicht gefunden' };
-    if (m.ph !== 'q' || +b.qi !== m.qi) return { late: 1 };
+    if (m.ph !== 'q' || (!(m.cfg && m.cfg.pace) && +b.qi !== m.qi) || !(+b.qi >= 0 && +b.qi < 100)) return { late: 1 };
     const raw = await one(['HGET', pk(code), b.pid]);
     const p = J(raw);
     if (!p || p.k) return { err: 'Spieler nicht gefunden' };
