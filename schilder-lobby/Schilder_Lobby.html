@@ -3034,10 +3034,21 @@ function playerQ(){
   $('#app').innerHTML=headQ(qi)+`<section class="plate" id="stage">${body}<div class="hint" id="hint"></div></section>`;
   renderHint();bindQ();uiTick();
 }
+const catW=q=>[4,6,8][q.lv]||6;
+const catVis=()=>{const q=QS.q;return q.cs.map((c,i)=>i).filter(i=>!QS.pairs[i]).slice(0,catW(q));};
+function catBody(){
+  const el=$('#catbody');if(!el||!QS)return;const q=QS.q,vis=catVis();QS.sel=null;
+  if(q.d){
+    el.innerHTML=`<div class="dcols"><div class="dcol dl">${vis.map(i=>`<button class="ci" data-i="${i}">${sg(q.cs[i])}</button>`).join('')}</div><div class="dcol dr">${q.pm.filter(j=>vis.includes(j)).map(j=>`<button class="dc" data-c="${q.cs[j]}">${esc(BY[q.cs[j]].s)}</button>`).join('')}</div></div>`;
+  }else{
+    el.innerHTML=`<div class="scgrid">${vis.map(i=>{const c=q.cs[i];return `<button class="ci scb" data-i="${i}"><span class="e">${SCN[c][0]}</span><span class="t">${esc(SCN[c][1])}</span></button>`;}).join('')}</div>`;
+  }
+  el.querySelectorAll('.ci').forEach(b=>b.onclick=()=>openSheet(+b.dataset.i));
+  el.querySelectorAll('.dc').forEach(b=>b.onclick=()=>{if(QS.sel==null){toast('Erst links ein Schild antippen');return;}pickCat(b.dataset.c,b);});
+  renderHint();
+}
 function catHTML(q){
-  if(q.d)return `<h2>${q.cs.length} Schilder und ${q.cs.length} Beschreibungen <small>links ein Schild antippen, dann rechts die passende Beschreibung</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div>
-   <div class="dcols"><div class="dcol dl">${q.cs.map((c,i)=>`<button class="ci" data-i="${i}">${sg(c)}</button>`).join('')}</div><div class="dcol dr">${q.pm.map(j=>`<button class="dc" data-c="${q.cs[j]}">${esc(BY[q.cs[j]].s)}</button>`).join('')}</div></div>`;
-  if(q.sc||q.d)return `<h2>${q.cs.length} ${q.sc?'Situationen':'Beschreibungen'} und ${q.cs.length} Schilder <small>${q.sc?'Situation':'Beschreibung'} antippen, dann das passende Schild wählen</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div><div class="scgrid">${q.cs.map((c,i)=>`<button class="ci scb${q.d?' dd':''}" data-i="${i}">${q.sc?`<span class="e">${SCN[c][0]}</span>`:''}<span class="t">${esc(q.sc?SCN[c][1]:BY[c].s)}</span></button>`).join('')}</div>`;
+  if(q.d||q.sc)return `<h2>${q.cs.length} ${q.sc?'Situationen':'Beschreibungen'} und ${q.cs.length} Schilder <small>${q.d?'links ein Schild antippen, dann rechts die passende Beschreibung':'Situation antippen, dann das passende Schild wählen'}. Es kommen nach und nach neue dazu.</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div><div id="catbody"></div>`;
   const gs=[...new Set(q.cs.map(c=>BY[c].k))].sort((a,b)=>GO.indexOf(a)-GO.indexOf(b));
   return `<h2>${q.d?q.cs.length+' Schilder und '+q.cs.length+' Beschreibungen':'Katalog mit '+q.cs.length+' Schildern'} <small>Schild antippen, dann ${q.d?'die passende Beschreibung':'den passenden Namen'} wählen</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div>`
    +gs.map(k=>`<div class="cg" style="--gc:${CATS[k].col}"><h4>${CATS[k].n}</h4><div class="cgrid">${q.cs.map((c,i)=>BY[c].k===k?`<button class="ci" data-i="${i}">${sg(c)}</button>`:'').join('')}</div></div>`).join('');
@@ -3049,7 +3060,7 @@ function openSheet(i){
   if(q.d){renderHint();return;}
   let s=$('#sheet');if(!s){s=document.createElement('div');s.id='sheet';s.className='sheet';document.body.appendChild(s);}
   const names=q.cs.map((c,j)=>j).filter(j=>!QS.pairs[j]).map(j=>q.cs[j]).sort((a,b)=>mlab(q,a).localeCompare(mlab(q,b),'de'));
-  if(q.sc||q.d){const sg2=q.cs.filter((c,j)=>!QS.pairs[j]).sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));
+  if(q.sc||q.d){const vv=catVis();const sg2=vv.map(j=>q.cs[j]).sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));
     s.innerHTML=`<div class="shh"><b>Welches Schild passt zu: ${esc(q.sc?SCN[q.cs[i]][1]:BY[q.cs[i]].s)}?</b><button class="btn sm alt" id="shx">Schließen</button></div><div class="shl sgs">${sg2.map(c=>`<button data-c="${c}">${sg(c)}</button>`).join('')}</div>`;
     $('#shx').onclick=closeSheet;s.querySelectorAll('.shl button').forEach(b=>b.onclick=()=>pickCat(b.dataset.c,b));renderHint();return;}
   s.innerHTML=`<div class="shh"><b>${q.d?'Welche Beschreibung passt?':'Welcher Name passt?'}</b><button class="btn sm alt" id="shx">Schließen</button></div><div class="shl${q.d?' d':''}">${names.map(c=>`<button data-c="${c}">${esc(mlab(q,c))}</button>`).join('')}</div>`;
@@ -3061,10 +3072,10 @@ function pickCat(c,btn){
   if(!QS||QS.locked||QS.sel==null)return;const q=QS.q,i=QS.sel,K=q.cs.length;
   if(q.cs[i]===c){
     QS.pairs[i]=1;const b=document.querySelector(`.ci[data-i="${i}"]`);if(b){b.classList.add('done');b.classList.remove('sel');}
-    const dcb=document.querySelector(`.dc[data-c="${c}"]`);if(dcb)dcb.classList.add('done');
+
     const n=Object.keys(QS.pairs).length;const e=$('#cp');if(e)e.textContent=n;
-    const s=$('#sheet');if(s)s.remove();QS.sel=null;renderHint();
-    if(n===K)finishCat();
+    const s=$('#sheet');if(s)s.remove();QS.sel=null;
+    if(n===K)finishCat();else catBody();
   }else{
     QS.wrong++;QS.missed.add(q.cs[i]);btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),400);flo('−'+Math.max(3,Math.round(Math.round(800/K)/3))+' · passt nicht');
   }
@@ -3075,7 +3086,7 @@ function finishCat(){
 }
 function bindQ(){
   const q=QS.q;
-  if(q.t==='cat'){document.querySelectorAll('#stage .ci').forEach(b=>b.onclick=()=>openSheet(+b.dataset.i));document.querySelectorAll('#stage .dc').forEach(b=>b.onclick=()=>{if(QS.sel==null){toast('Erst links ein Schild antippen');return;}pickCat(b.dataset.c,b);});return;}
+  if(q.t==='cat'){if(q.d||q.sc){catBody();return;}document.querySelectorAll('#stage .ci').forEach(b=>b.onclick=()=>openSheet(+b.dataset.i));return;}
   if(q.t==='est'){const g=$('#eg');$('#eok').onclick=submitEst;g.onkeydown=e=>{if(e.key==='Enter')submitEst();};}
   else if(q.t!=='match')document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.i));
   else{
