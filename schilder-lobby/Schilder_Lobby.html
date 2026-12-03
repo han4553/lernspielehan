@@ -97,6 +97,7 @@ svg.wk .lgA,svg.wk .lgB{transform-box:fill-box;transform-origin:50% 0}
 .wait svg.wk,.wkbig svg.wk{animation:wkidle 2s ease-in-out infinite}
 .wkcats{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.wkarr{display:flex;align-items:center;gap:10px;margin:8px 0}.wkarr .btn{min-width:64px;font-size:26px;padding:6px 0}.wkv{flex:1;text-align:center;line-height:1.25}.wkv b{display:block;font-size:12px;text-transform:uppercase;color:var(--yel)}.wkv span{display:block;font-size:19px;font-weight:800}.wkv small{opacity:.8}
 .mdesc{margin:4px 0 6px;font-size:13px;opacity:.85;line-height:1.3}.ci.scb.dd{grid-column:1/-1;flex-direction:row;text-align:left;padding:8px 10px}.ci.scb.dd .t{font-size:13px}
+.dcols{display:grid;grid-template-columns:76px 1fr;gap:8px}.dcol{max-height:66vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}.dl .ci{height:68px;aspect-ratio:auto;flex:none;width:100%;padding:2px}.dl .ci .sg{width:100%;height:100%}.dc{background:#fff;color:#111;border:3px solid #000;border-radius:10px;padding:7px 9px;font-weight:700;font-size:12.5px;text-align:left;line-height:1.25}.dc.done{opacity:.45;pointer-events:none;background:#bfe8cf}.dc.shake{animation:shake .4s}
 .pxc{width:100%;height:100%;display:block;border-radius:12px;background:#fff;border:3px solid #000}
 .est{display:flex;gap:10px;align-items:center;margin:12px 0}.est input{flex:1;min-width:0;font-size:28px;font-weight:800;padding:12px;border:3px solid #000;border-radius:14px;text-align:center}.est span{font-weight:800;font-size:20px}
 .mrow{display:flex;gap:12px;align-items:center;margin-bottom:8px}
@@ -2723,7 +2724,7 @@ function buildQs(seed,cfg){
     if(t==='cats'){const sp=shufR(pool.filter(x=>SCN[x]),r),cs=[];for(const x of sp){if(cs.length>=Math.min(cfg.mode==='zuord'?30:lv===0?30:lv===1?35:40,sp.length))break;if(cs.every(y=>!clash(x,y)))cs.push(x);}out.push({t:'cat',sc:1,cs});continue;}
     if(t==='cat'||t==='catd'){const dd=t==='catd',cpool=dd?pool.filter(x=>BY[x].s):pool;const K=Math.min(dd?(cfg.mode==='zuord'?20:lv===0?30:lv===1?35:40):(lv===0?30:lv===1?40:50),cpool.length),byk={};shufR(cpool,r).forEach(x=>{(byk[BY[x].k]=byk[BY[x].k]||[]).push(x);});
       const ks=Object.keys(byk),cs=[];let idx=0,g=0;while(cs.length<K&&g++<4000){const k=ks[idx++%ks.length],lst=byk[k];if(!lst.length){if(ks.every(z=>!byk[z].length))break;continue;}const x=lst.shift();if(cs.every(y=>!clash(x,y)))cs.push(x);}
-      if(!dd)cs.sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));out.push(dd?{t:'cat',d:1,cs:shufR(cs,r)}:{t:'cat',cs});continue;}
+      if(!dd)cs.sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));out.push(dd?{t:'cat',d:1,cs:shufR(cs,r),pm:shufR(cs.map((_,i)=>i),r)}:{t:'cat',cs});continue;}
     if(t==='match'){
       const cs=[];let tries=0;
       if(lv===0){const ks=new Set();while(cs.length<4&&tries++<200){const c=take();if(!ks.has(BY[c].k)&&cs.every(y=>!clash(c,y))){cs.push(c);ks.add(BY[c].k);}}}
@@ -2779,7 +2780,7 @@ function leave(msg){clearInterval(APP.pollT);APP.pollT=null;QS=null;clearSess();
 function settingsForm(solo){
   const s=APP.setup,z=s.mode==='zuord';
   return `<label class="f">Spielmodus</label><div class="chips" id="sM"><button class="chip${z?'':' on'}" data-m="mix">Klassisches Quiz nach Zeit</button><button class="chip${z?' on':''}" data-m="zuord">Zuordnungsmodus (eigenes Tempo)</button></div>
-  <p class="mdesc">${z?'Aufgabe 1: 20 Beschreibungen den Schildern zuordnen. Aufgabe 2: fünf Gefahrenbilder, das Schild aus 20 bis 40 wählen. Aufgabe 3: 30 Situationen den Schildern zuordnen. Jeder arbeitet in seinem eigenen Tempo.':'Alle Fragen gleichzeitig, Zeit pro Frage, schneller antworten gibt mehr Punkte. Gemischte Fragetypen.'}</p>
+  <p class="mdesc">${z?'Aufgabe 1: 20 Schilder (links) den 20 Beschreibungen (rechts) zuordnen. Aufgabe 2: fünf Gefahrenbilder, das Schild aus 20 bis 40 wählen. Aufgabe 3: 30 Situationen den Schildern zuordnen. Jeder arbeitet in seinem eigenen Tempo.':'Alle Fragen gleichzeitig, Zeit pro Frage, schneller antworten gibt mehr Punkte. Gemischte Fragetypen.'}</p>
   ${z?'':`<label class="f">Anzahl Fragen</label><div class="chips" id="sN">${[10,15,20].map(n=>`<button class="chip${s.n===n?' on':''}" data-n="${n}">${n}</button>`).join('')}</div>`}
   <label class="f">Zeichen</label><div class="chips" id="sS"><button class="chip${s.scope==='all'?'':' on'}" data-s="core">Betrieb (${D.filter(x=>!x.x).length})</button><button class="chip${s.scope==='all'?' on':''}" data-s="all">Alle (${D.length})</button></div>
   <label class="f">Zeichengruppen</label><div class="chips" id="sC">${Object.keys(CATS).map(k=>`<button class="chip${s.cats.includes(k)?' on':''}" data-k="${k}">${CATS[k].n}</button>`).join('')}</div>
@@ -3034,6 +3035,8 @@ function playerQ(){
   renderHint();bindQ();uiTick();
 }
 function catHTML(q){
+  if(q.d)return `<h2>${q.cs.length} Schilder und ${q.cs.length} Beschreibungen <small>links ein Schild antippen, dann rechts die passende Beschreibung</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div>
+   <div class="dcols"><div class="dcol dl">${q.cs.map((c,i)=>`<button class="ci" data-i="${i}">${sg(c)}</button>`).join('')}</div><div class="dcol dr">${q.pm.map(j=>`<button class="dc" data-c="${q.cs[j]}">${esc(BY[q.cs[j]].s)}</button>`).join('')}</div></div>`;
   if(q.sc||q.d)return `<h2>${q.cs.length} ${q.sc?'Situationen':'Beschreibungen'} und ${q.cs.length} Schilder <small>${q.sc?'Situation':'Beschreibung'} antippen, dann das passende Schild wählen</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div><div class="scgrid">${q.cs.map((c,i)=>`<button class="ci scb${q.d?' dd':''}" data-i="${i}">${q.sc?`<span class="e">${SCN[c][0]}</span>`:''}<span class="t">${esc(q.sc?SCN[c][1]:BY[c].s)}</span></button>`).join('')}</div>`;
   const gs=[...new Set(q.cs.map(c=>BY[c].k))].sort((a,b)=>GO.indexOf(a)-GO.indexOf(b));
   return `<h2>${q.d?q.cs.length+' Schilder und '+q.cs.length+' Beschreibungen':'Katalog mit '+q.cs.length+' Schildern'} <small>Schild antippen, dann ${q.d?'die passende Beschreibung':'den passenden Namen'} wählen</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div>`
@@ -3043,6 +3046,7 @@ function closeSheet(){const s=$('#sheet');if(s)s.remove();document.querySelector
 function openSheet(i){
   if(!QS||QS.locked||QS.pairs[i])return;const q=QS.q;QS.sel=i;
   document.querySelectorAll('.ci').forEach(x=>x.classList.toggle('sel',+x.dataset.i===i));
+  if(q.d){renderHint();return;}
   let s=$('#sheet');if(!s){s=document.createElement('div');s.id='sheet';s.className='sheet';document.body.appendChild(s);}
   const names=q.cs.map((c,j)=>j).filter(j=>!QS.pairs[j]).map(j=>q.cs[j]).sort((a,b)=>mlab(q,a).localeCompare(mlab(q,b),'de'));
   if(q.sc||q.d){const sg2=q.cs.filter((c,j)=>!QS.pairs[j]).sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));
@@ -3057,6 +3061,7 @@ function pickCat(c,btn){
   if(!QS||QS.locked||QS.sel==null)return;const q=QS.q,i=QS.sel,K=q.cs.length;
   if(q.cs[i]===c){
     QS.pairs[i]=1;const b=document.querySelector(`.ci[data-i="${i}"]`);if(b){b.classList.add('done');b.classList.remove('sel');}
+    const dcb=document.querySelector(`.dc[data-c="${c}"]`);if(dcb)dcb.classList.add('done');
     const n=Object.keys(QS.pairs).length;const e=$('#cp');if(e)e.textContent=n;
     const s=$('#sheet');if(s)s.remove();QS.sel=null;renderHint();
     if(n===K)finishCat();
@@ -3070,7 +3075,7 @@ function finishCat(){
 }
 function bindQ(){
   const q=QS.q;
-  if(q.t==='cat'){document.querySelectorAll('#stage .ci').forEach(b=>b.onclick=()=>openSheet(+b.dataset.i));return;}
+  if(q.t==='cat'){document.querySelectorAll('#stage .ci').forEach(b=>b.onclick=()=>openSheet(+b.dataset.i));document.querySelectorAll('#stage .dc').forEach(b=>b.onclick=()=>{if(QS.sel==null){toast('Erst links ein Schild antippen');return;}pickCat(b.dataset.c,b);});return;}
   if(q.t==='est'){const g=$('#eg');$('#eok').onclick=submitEst;g.onkeydown=e=>{if(e.key==='Enter')submitEst();};}
   else if(q.t!=='match')document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>pickOpt(+b.dataset.i));
   else{
