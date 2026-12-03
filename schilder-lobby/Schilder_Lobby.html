@@ -95,6 +95,7 @@ svg.wk .lgA,svg.wk .lgB{transform-box:fill-box;transform-origin:50% 0}
 .rc.run svg.wk{animation:wkbob .3s ease-in-out infinite}
 .rc.run svg.wk .lgA{animation:lgA .15s linear infinite alternate}.rc.run svg.wk .lgB{animation:lgB .15s linear infinite alternate}
 .wait svg.wk,.wkbig svg.wk{animation:wkidle 2s ease-in-out infinite}
+.wkcats{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.wkarr{display:flex;align-items:center;gap:10px;margin:8px 0}.wkarr .btn{min-width:64px;font-size:26px;padding:6px 0}.wkv{flex:1;text-align:center;line-height:1.25}.wkv b{display:block;font-size:12px;text-transform:uppercase;color:var(--yel)}.wkv span{display:block;font-size:19px;font-weight:800}.wkv small{opacity:.8}
 .pxc{width:100%;height:100%;display:block;border-radius:12px;background:#fff;border:3px solid #000}
 .est{display:flex;gap:10px;align-items:center;margin:12px 0}.est input{flex:1;min-width:0;font-size:28px;font-weight:800;padding:12px;border:3px solid #000;border-radius:14px;text-align:center}.est span{font-weight:800;font-size:20px}
 .mrow{display:flex;gap:12px;align-items:center;margin-bottom:8px}
@@ -2827,11 +2828,19 @@ function home(msg){
   const rs=$('#resume');if(rs)rs.onclick=()=>resume(sess);
   hdr();
 }
+let wkCat=0;
 function wkRender(){
   const el=$('#wk');if(!el)return;if(!/^\d{9}$/.test(APP.av))APP.av=rndWk();
-  el.innerHTML=`<div class="wkp"><div class="sgw wkbig">${sg(APP.av)}</div><button class="btn sm alt" id="wkr">🎲 Zufall</button></div>`+WK.lab.map((r,k)=>`<div class="wkrow"><span>${r}</span><div>${Array.from({length:WK.cnt[k]},(_,v)=>{const c=APP.av.slice(0,k)+v+APP.av.slice(k+1);return `<button data-k="${k}" data-v="${v}" class="${+APP.av[k]===v?'on':''}" aria-label="${r} ${v+1}">${sg(c)}</button>`;}).join('')}</div></div>`).join('');
+  const k=wkCat,N=WK.cnt[k],v=+APP.av[k];
+  const NM=[['Mann','Frau','Rund'],null,['Glatze','Kurz','Scheitel','Locken','Zöpfe','Pferdeschwanz','Lang','Dutt','Irokese','Vollbart'],null,['Bauhelm','Mütze','Basecap','Strohhut','Zylinder','Kochmütze','Cowboyhut','Krone','Kopftuch','Kein Hut'],null,['Lächeln','Grinsen','Zunge','Sonnenbrille','Schnurrbart','Staunen','Müde','Zwinkern','Verrückt','Grummelig'],null,['Hammer','Schlüssel','Klemmbrett','Kaffee','Besen','Banane','Bohrer','Leiter','Warndreieck','Zollstock']];
+  const nm=(NM[k]&&NM[k][v])||('Variante '+(v+1));
+  el.innerHTML=`<div class="wkp"><div class="sgw wkbig">${sg(APP.av)}</div><button class="btn sm alt" id="wkr">🎲 Zufall</button></div>
+   <div class="wkcats">${WK.lab.map((r,i)=>`<button data-k="${i}" class="chip${i===k?' on':''}">${r}</button>`).join('')}</div>
+   <div class="wkarr"><button class="btn big alt" id="wkl" aria-label="zurück">◀</button><div class="wkv"><b>${WK.lab[k]}</b><span>${esc(nm)}</span><small>${v+1} von ${N}</small></div><button class="btn big alt" id="wkn" aria-label="weiter">▶</button></div>`;
+  const set=x=>{const i=(x+N)%N;APP.av=APP.av.slice(0,k)+i+APP.av.slice(k+1);wkRender();};
+  $('#wkl').onclick=()=>set(v-1);$('#wkn').onclick=()=>set(v+1);
   $('#wkr').onclick=()=>{APP.av=rndWk();wkRender();};
-  el.querySelectorAll('.wkrow button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;APP.av=APP.av.slice(0,k)+b.dataset.v+APP.av.slice(k+1);wkRender();});
+  el.querySelectorAll('.wkcats .chip').forEach(b=>b.onclick=()=>{wkCat=+b.dataset.k;wkRender();});
 }
 async function doJoin(){
   const code=$('#code').value.trim().toUpperCase(),name=$('#nm').value.trim();const e=$('#jerr');
