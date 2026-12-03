@@ -2720,8 +2720,8 @@ function buildQs(seed,cfg){
       const ks=new Set();for(const x of dl){if(cs.length>=4)break;if(cs.every(y=>!clash(x,y))&&(lv!==0||!ks.has(BY[x].k))){cs.push(x);ks.add(BY[x].k);}}
       if(lv!==2)di=(di+7)%Math.max(1,dpool.length);
       if(cs.length===4){out.push({t:'match',d:1,cs,pm:shufR([0,1,2,3],r)});continue;}t='match';}
-    if(t==='cats'){const sp=shufR(pool.filter(x=>SCN[x]),r),cs=[];for(const x of sp){if(cs.length>=Math.min(lv===0?30:lv===1?35:40,sp.length))break;if(cs.every(y=>!clash(x,y)))cs.push(x);}out.push({t:'cat',sc:1,cs});continue;}
-    if(t==='cat'||t==='catd'){const dd=t==='catd',cpool=dd?pool.filter(x=>BY[x].s):pool;const K=Math.min(dd?(lv===0?30:lv===1?35:40):(lv===0?30:lv===1?40:50),cpool.length),byk={};shufR(cpool,r).forEach(x=>{(byk[BY[x].k]=byk[BY[x].k]||[]).push(x);});
+    if(t==='cats'){const sp=shufR(pool.filter(x=>SCN[x]),r),cs=[];for(const x of sp){if(cs.length>=Math.min(cfg.mode==='zuord'?30:lv===0?30:lv===1?35:40,sp.length))break;if(cs.every(y=>!clash(x,y)))cs.push(x);}out.push({t:'cat',sc:1,cs});continue;}
+    if(t==='cat'||t==='catd'){const dd=t==='catd',cpool=dd?pool.filter(x=>BY[x].s):pool;const K=Math.min(dd?(cfg.mode==='zuord'?20:lv===0?30:lv===1?35:40):(lv===0?30:lv===1?40:50),cpool.length),byk={};shufR(cpool,r).forEach(x=>{(byk[BY[x].k]=byk[BY[x].k]||[]).push(x);});
       const ks=Object.keys(byk),cs=[];let idx=0,g=0;while(cs.length<K&&g++<4000){const k=ks[idx++%ks.length],lst=byk[k];if(!lst.length){if(ks.every(z=>!byk[z].length))break;continue;}const x=lst.shift();if(cs.every(y=>!clash(x,y)))cs.push(x);}
       if(!dd)cs.sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));out.push(dd?{t:'cat',d:1,cs:shufR(cs,r)}:{t:'cat',cs});continue;}
     if(t==='match'){
@@ -2779,7 +2779,7 @@ function leave(msg){clearInterval(APP.pollT);APP.pollT=null;QS=null;clearSess();
 function settingsForm(solo){
   const s=APP.setup,z=s.mode==='zuord';
   return `<label class="f">Spielmodus</label><div class="chips" id="sM"><button class="chip${z?'':' on'}" data-m="mix">Klassisches Quiz nach Zeit</button><button class="chip${z?' on':''}" data-m="zuord">Zuordnungsmodus (eigenes Tempo)</button></div>
-  <p class="mdesc">${z?'Aufgabe 1: 30 Beschreibungen den Schildern zuordnen. Aufgabe 2: fünf Gefahrenbilder, das Schild aus 20 bis 40 wählen. Aufgabe 3: 30 Situationen den Schildern zuordnen. Jeder arbeitet in seinem eigenen Tempo.':'Alle Fragen gleichzeitig, Zeit pro Frage, schneller antworten gibt mehr Punkte. Gemischte Fragetypen.'}</p>
+  <p class="mdesc">${z?'Aufgabe 1: 20 Beschreibungen den Schildern zuordnen. Aufgabe 2: fünf Gefahrenbilder, das Schild aus 20 bis 40 wählen. Aufgabe 3: 30 Situationen den Schildern zuordnen. Jeder arbeitet in seinem eigenen Tempo.':'Alle Fragen gleichzeitig, Zeit pro Frage, schneller antworten gibt mehr Punkte. Gemischte Fragetypen.'}</p>
   ${z?'':`<label class="f">Anzahl Fragen</label><div class="chips" id="sN">${[10,15,20].map(n=>`<button class="chip${s.n===n?' on':''}" data-n="${n}">${n}</button>`).join('')}</div>`}
   <label class="f">Zeichen</label><div class="chips" id="sS"><button class="chip${s.scope==='all'?'':' on'}" data-s="core">Betrieb (${D.filter(x=>!x.x).length})</button><button class="chip${s.scope==='all'?' on':''}" data-s="all">Alle (${D.length})</button></div>
   <label class="f">Zeichengruppen</label><div class="chips" id="sC">${Object.keys(CATS).map(k=>`<button class="chip${s.cats.includes(k)?' on':''}" data-k="${k}">${CATS[k].n}</button>`).join('')}</div>
