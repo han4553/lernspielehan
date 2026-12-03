@@ -97,7 +97,7 @@ svg.wk .lgA,svg.wk .lgB{transform-box:fill-box;transform-origin:50% 0}
 .wait svg.wk,.wkbig svg.wk{animation:wkidle 2s ease-in-out infinite}
 .wkcats{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.wkarr{display:flex;align-items:center;gap:10px;margin:8px 0}.wkarr .btn{min-width:64px;font-size:26px;padding:6px 0}.wkv{flex:1;text-align:center;line-height:1.25}.wkv b{display:block;font-size:12px;text-transform:uppercase;color:var(--yel)}.wkv span{display:block;font-size:19px;font-weight:800}.wkv small{opacity:.8}
 .mdesc{margin:4px 0 6px;font-size:13px;opacity:.85;line-height:1.3}.ci.scb.dd{grid-column:1/-1;flex-direction:row;text-align:left;padding:8px 10px}.ci.scb.dd .t{font-size:13px}
-.dcols{display:grid;grid-template-columns:76px 1fr;gap:8px}.dcol{max-height:66vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}.dl .ci{height:68px;aspect-ratio:auto;flex:none;width:100%;padding:2px}.dl .ci .sg{width:100%;height:100%}.dc{background:#fff;color:#111;border:3px solid #000;border-radius:10px;padding:7px 9px;font-weight:700;font-size:12.5px;text-align:left;line-height:1.25}.htools{margin:8px 0;gap:8px}.pact{white-space:nowrap;text-align:right}.pact .btn{margin-left:4px;padding:4px 8px}.dc.sel{outline:4px solid var(--yel);background:#fff3c4}.dc.done{opacity:.45;pointer-events:none;background:#bfe8cf}.dc.shake{animation:shake .4s}
+.dcols{display:grid;grid-template-columns:76px 1fr;gap:8px}.dcol{max-height:66vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}.dl .ci{height:68px;aspect-ratio:auto;flex:none;width:100%;padding:2px}.dl .ci .sg{width:100%;height:100%}.dc{background:#fff;color:#111;border:3px solid #000;border-radius:10px;padding:7px 9px;font-weight:700;font-size:12.5px;text-align:left;line-height:1.25}.pzov{position:fixed;inset:0;background:#000d;z-index:999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}.btn.danger{background:#d33;color:#fff}select{font:inherit;padding:8px;border-radius:8px;border:2px solid #000}.htools{margin:8px 0;gap:8px}.pact{white-space:nowrap;text-align:right}.pact .btn{margin-left:4px;padding:4px 8px}.dc.sel{outline:4px solid var(--yel);background:#fff3c4}.dc.done{opacity:.45;pointer-events:none;background:#bfe8cf}.dc.shake{animation:shake .4s}
 .setd{margin:6px 0}.setd>summary{cursor:pointer;font-weight:800;padding:8px 10px;background:#0006;border:2px solid #000;border-radius:10px;list-style:none}.setd>summary::-webkit-details-marker{display:none}.setd>summary small{color:var(--yel);font-weight:700}.setd[open]>summary{margin-bottom:6px}
 .tbar{position:sticky;top:6px;z-index:30;box-shadow:0 5px 0 #0007}
 @media (max-width:520px){
@@ -2582,7 +2582,16 @@ const EST=[
  {q:'Wie viele Ersthelfer sind in einem Industriebetrieb mit 200 Beschäftigten mindestens nötig?',v:20,u:'Ersthelfer',c:'E003',e:'In Industrie und sonstigen Betrieben sind es 10 %, in Verwaltung und Handel 5 % der Beschäftigten (DGUV Vorschrift 1).'},
  {q:'Wie viele Brandklassen gibt es in Europa?',v:5,u:'Klassen',c:'F001',e:'A feste Stoffe, B Flüssigkeiten, C Gase, D Metalle, F Speiseöle und Fette.'},
  {q:'Wie weit darf der nächste Feuerlöscher höchstens entfernt sein?',v:20,u:'m',c:'F001',e:'Die Lauflänge zum nächsten Feuerlöscher darf höchstens 20 m betragen (ASR A2.2).'},
- {q:'Ab wie vielen Beschäftigten muss ein Betrieb Sicherheitsbeauftragte bestellen?',v:20,u:'Beschäftigte',c:'M014',e:'Ab 20 Beschäftigten sind Sicherheitsbeauftragte Pflicht (§ 22 SGB VII).'}
+ {q:'Ab wie vielen Beschäftigten muss ein Betrieb Sicherheitsbeauftragte bestellen?',v:20,u:'Beschäftigte',c:'M014',e:'Ab 20 Beschäftigten sind Sicherheitsbeauftragte Pflicht (§ 22 SGB VII).'},
+ {q:'Wie viele meldepflichtige Arbeitsunfälle gab es 2024 in Deutschland (gewerbliche Wirtschaft und öffentliche Hand)?',v:754660,u:'Unfälle',c:'W011',e:'Laut DGUV waren es 754.660 meldepflichtige Arbeitsunfälle, also Unfälle mit mehr als drei Tagen Arbeitsunfähigkeit oder Tod. Im Jahr 2025 sind es vorläufig 730.598.'},
+ {q:'Wie viele meldepflichtige Wegeunfälle (auf dem Weg zur oder von der Arbeit) gab es 2024?',v:173483,u:'Unfälle',c:'W011',e:'Die DGUV zählte 173.483 meldepflichtige Wegeunfälle. Sie sind auch versichert, zum Beispiel auf dem Weg zur Berufsschule.'},
+ {q:'Wie viele Menschen starben 2024 bei Arbeitsunfällen (ohne Wegeunfälle)?',v:345,u:'Todesfälle',c:'W011',e:'Es waren 345 tödliche Arbeitsunfälle, ein Tiefstand. Dazu kamen 215 tödliche Wegeunfälle (DGUV).'},
+ {q:'Wie viele tödliche Wegeunfälle gab es 2024?',v:215,u:'Todesfälle',c:'W011',e:'Die DGUV meldet 215 tödliche Wegeunfälle für 2024.'},
+ {q:'Wie viele schwere Arbeitsunfälle mit Rente oder Sterbegeld gab es 2024?',v:9923,u:'Unfälle',c:'W011',e:'Bei 9.923 Arbeitsunfällen zahlte die Unfallversicherung eine Rente oder ein Sterbegeld (DGUV).'},
+ {q:'Wie viele meldepflichtige Arbeitsunfälle gibt es 2024 je 1.000 Vollzeitbeschäftigte?',v:17.3,u:'Unfälle je 1.000',c:'W011',e:'Die Unfallquote lag bei 17,27 je 1.000 Vollzeitäquivalente (DGUV).'},
+ {q:'Wie viel Produktionsausfall verursacht Arbeitsunfähigkeit (Krankheit und Unfälle zusammen) der deutschen Wirtschaft nach Schätzung der BAuA pro Jahr?',v:118,u:'Milliarden €',c:'W001',e:'Die BAuA schätzt den Produktionsausfall auf rund 118 Mrd. € und den Ausfall an Bruttowertschöpfung auf rund 207 Mrd. € (Lohnkosten und verlorene Arbeitsproduktivität).'},
+ {q:'Wie hoch ist nach BAuA der Ausfall an Bruttowertschöpfung durch Arbeitsunfähigkeit pro Jahr?',v:207,u:'Milliarden €',c:'W001',e:'Rund 207 Mrd. € Bruttowertschöpfung gehen der Wirtschaft durch Arbeitsunfähigkeit verloren (BAuA-Schätzung).'},
+ {q:'Ab wie vielen Tagen Arbeitsunfähigkeit muss ein Arbeitsunfall der Unfallversicherung gemeldet werden?',v:3,u:'Tage',c:'M014',e:'Meldepflichtig sind Unfälle mit mehr als drei Tagen Arbeitsunfähigkeit oder mit Todesfolge (§ 193 SGB VII).'}
 ];
 const MEMES=[
  {c:'P002',t:'Schild: Rauchen verboten',b:'Azubi: „Ist nur E-Zigarette“'},
@@ -2758,7 +2767,7 @@ function buildQs(seed,cfg){
 const qDur=(q,cfg)=>(q.px?25:q.big?45:q.sc?30:q.t==='cat'?q.cs.length*(q.d?10:6):q.d?70:{name:20,sign:20,mass:35,match:50,tf:15,grp:20,rule:25,odd:25,est:40}[q.t])*(cfg.calm?1.5:1)*(q.lv===0?1.25:q.lv===2?0.8:1);
 function calcPts(q,ok,left,dur,h,pairs,wrong){
   left=Math.max(0,left);
-  if(q.t==='cat'){const K=q.cs.length,per=Math.round(800/K);return Math.max(0,pairs*per+(pairs===K&&!wrong?Math.floor(200*left/dur):0)-(h?50:0));}
+  if(q.t==='cat'){const K=q.cs.length,per=Math.round(800/K);if(isPace())return Math.max(0,pairs*per+Math.floor(400*left/dur*pairs/K)-(h?50:0));return Math.max(0,pairs*per+(pairs===K&&!wrong?Math.floor(200*left/dur):0)-(h?50:0));}
   if(q.t==='est'){const e=Math.abs(pairs-q.v)/q.v;return Math.max(0,Math.round(1000*Math.max(0,1-e/0.5))-[0,100,250][h]);}
   if(q.t==='match')return Math.max(0,pairs*125+(pairs===4&&!wrong?Math.floor(200*left/dur):0)-(h?50:0));
   if(!ok)return 0;
@@ -2929,6 +2938,7 @@ function onState(S){
   const key=(S.cfg&&S.cfg.pace&&S.ph==='q')?'pace':S.ph+':'+S.qi;
   if(key!==APP.view){APP.view=key;QS=null;render();}else update();
   raceUpd(S.players||[]);
+  pzUI();
   hdr();
 }
 function render(){
@@ -2960,9 +2970,12 @@ function hostLobby(){
    <div class="row" style="justify-content:center;gap:24px"><div class="qrbox">${qrSvg(url)}</div>
    <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${({zuord:'Zuordnungsmodus (eigenes Tempo)',match:'nur Zuordnen',catd:'Aufgabe 1: Schilder und Beschreibungen zuordnen',cats:'Aufgabe 3: Situationen und Schilder zuordnen',desc:'Beschreibungen in 4er-Gruppen',scn:'Aufgabe 2: Gefahrenbilder',cat:'großer Katalog',pix:'nur Pixel-Schilder'})[c.mode]||'Klassisches Quiz nach Zeit'} · ${c.hard===2?'steigend':c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
    <div class="row"><button class="btn alt" id="cp">🔗 Link kopieren</button></div></div></div></section>
+   <section class="plate"><h3>🤖 Bots zum Testen</h3><p style="margin:0 0 8px">Computerspieler, die selbstständig mitspielen. Dein Fenster muss dafür offen bleiben.</p>
+   <div class="row"><select id="bn"><option>3</option><option>5</option><option>8</option><option>12</option></select><select id="bl"><option value="1">leicht</option><option value="2" selected>mittel</option><option value="3">stark</option></select><button class="btn alt" id="badd">Bots hinzufügen</button></div></section>
    <section class="plate"><h2>Spieler in der Lobby <small id="pc"></small></h2><div id="pl"></div>
    <div class="row" style="margin-top:12px"><button class="btn big" id="go" disabled>Spiel starten</button></div></section>`;
   $('#cp').onclick=()=>copyText(url);
+  $('#badd').onclick=()=>botAdd(+$('#bn').value,+$('#bl').value);
   $('#go').onclick=()=>hostSet('q',0);
   updLobby();
 }
@@ -3028,7 +3041,7 @@ function pxTick(){const cv=document.querySelector('canvas.pxc');if(!cv||!QS||!QS
 
 /* ============ Frage (Spieler, Solo) ============ */
 function newQS(q,qi,dur,kind){return {q,qi,dur,kind,locked:false,h:0,hs:'idle',hints:[],struck:[],sel:null,pairs:{},wrong:0,missed:new Set(),left:dur,t:null,active:true};}
-function headQ(qi){return `<div class="qhead"><span class="pill">Frage <b>${qi+1}</b>/${APP.qs.length}</span><span class="pill">⭐ <b id="sc">${myScore()}</b></span></div>
+function headQ(qi){return `<div class="qhead">${isPace()?'':`<span class="pill">Frage <b>${qi+1}</b>/${APP.qs.length}</span>`}<span class="pill">⭐ <b id="sc">${myScore()}</b></span></div>
  <div class="tbar" id="tbar" ${isPace()?'style="display:none"':''}><i id="tb" style="width:100%"></i><span id="tn"></span></div>`;}
 function playerQ(){
   const S=APP.S,qi=isPace()?APP.pq:S.qi,q=APP.qs[qi],dur=qDur(q,APP.cfg)*(isPace()?2:1);
@@ -3113,7 +3126,7 @@ function bindQ(){
     document.querySelectorAll('#mn .mnm').forEach(b=>b.onclick=()=>pickName(+b.dataset.n,b));
   }
 }
-function estVal(){const e=$('#eg');if(!e)return NaN;const s=String(e.value).trim().replace(',','.');return s===''?NaN:+s;}
+function estVal(){const e=$('#eg');if(!e)return NaN;let s=String(e.value).trim().replace(/\s/g,'');if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');s=s.replace(',','.');return s===''?NaN:+s;}
 function submitEst(){
   if(!QS||QS.locked)return;const q=QS.q,g=estVal();
   if(!isFinite(g)||g<0){toast('Bitte eine Zahl eingeben');return;}
@@ -3158,9 +3171,18 @@ function showWait(){
   const r=APP.res[APP.S.qi]||{pts:0};
   $('#app').innerHTML=`<section class="plate wait"><div class="sgw">${sg(APP.av)}</div><h2>Antwort gesendet ✔</h2><p>Warte auf die anderen und die Auflösung.</p></section>`;
 }
+function pzUI(){
+  const S=APP.S,on=!!(S&&S.pz&&S.ph==='q');let o=document.getElementById('pzov');
+  if(on&&APP.role!=='host'){if(!o){o=document.createElement('div');o.id='pzov';o.className='pzov';o.innerHTML='<div><div style="font-size:54px">⏸</div><h2>Pause</h2><p>Die Lehrkraft hat das Spiel kurz angehalten.</p></div>';document.body.appendChild(o);}}
+  else if(o)o.remove();
+  pzLabel();
+}
 function uiTick(){
   if(!QS||!QS.active)return;
-  const S=APP.S;const el=isPace()?(Date.now()-QS.t0)/1000:(srv()-S.ts)/1000;
+  const S=APP.S;const now=Date.now();
+  if(isPace()){const d=now-(QS.lt||now);QS.lt=now;if(S.pz)QS.t0+=d;}
+  if(S.pz&&S.ph==='q'&&!isPace()){QS.left=QS.left;return;}
+  const el=isPace()?(now-QS.t0)/1000:(srv()-S.ts)/1000;
   QS.left=Math.max(0,QS.dur-el);
   pxTick();
   const tb=$('#tb'),tn=$('#tn'),bar=$('#tbar');
@@ -3225,7 +3247,7 @@ function ranked(ps){return ps.slice().sort((a,b)=>b.s-a.s||String(a.n).localeCom
 const optText=(q,i)=>q.t==='name'?BY[q.o[i]].n:q.o[i];
 const scnHTML=c=>`<div class="scn"><div class="scne">${SCN[c][0]}</div><div class="scnc">${esc(SCN[c][1])}</div></div>`;
 function optLabel(q,i){return q.t==='sign'||q.t==='odd'?`<div class="sgw">${sg(q.o[i])}</div>`:esc(optText(q,i));}
-const fmtN=v=>String(v).replace('.',',');
+const fmtN=v=>{const x=+v;return isFinite(x)?x.toLocaleString('de-DE',{maximumFractionDigits:2}):String(v);};
 function answerBlock(q,small){
   if(q.t==='name'||q.t==='sign')return `${q.sc&&!small?scnHTML(q.c):''}<div class="ans ${small?'sm':''}"><div class="sgw">${sg(q.c)}</div><div><b>${esc(BY[q.c].n)}</b><div class="expl">${CATS[BY[q.c].k].n}: ${CATS[BY[q.c].k].rule}. ${CATS[BY[q.c].k].verb}</div></div></div>`;
   if(q.t==='tf')return `<div class="ans"><div class="sgw">${sg(q.c)}</div><div><b>${q.a===0?'✔ Das stimmt':'✘ Das stimmt nicht'}: ${esc(BY[q.c].n)}</b><div class="expl">${CATS[BY[q.c].k].n}: ${CATS[BY[q.c].k].rule}.</div></div></div>`;
@@ -3324,8 +3346,12 @@ function paceDone(){
   ${miss.length?`<section class="plate"><h3>Das solltest du noch üben</h3>${miss.map(c=>`<div class="ans sm"><div class="sgw">${sg(c)}</div><div><b>${esc(BY[c].n)}</b></div></div>`).join('')}</section>`:''}`;
   raceUpd(ps);hdr();
 }
-function hostTools(){return `<div class="row htools"><button class="btn sm alt" id="tx">⏱ +15 s</button><button class="btn sm alt" id="tskip">⏭ Überspringen</button><button class="btn sm alt" id="tmsg">📢 Nachricht an alle</button></div>`;}
+function hostTools(){return `<div class="row htools"><button class="btn sm alt" id="tx">⏱ +15 s</button><button class="btn sm alt" id="tskip">⏭ Überspringen</button><button class="btn sm alt" id="tmsg">📢 Nachricht an alle</button><button class="btn sm" id="tpz">⏸ Pause</button><button class="btn sm danger" id="tend">⏹ Spiel beenden</button></div>`;}
+function pzLabel(){const b=$('#tpz');if(b)b.textContent=APP.S&&APP.S.pz?'▶ Weiter':'⏸ Pause';}
 function bindTools(){
+  const pz=$('#tpz');if(pz)pz.onclick=()=>api('set',{code:APP.code,hk:APP.hk,pause:!(APP.S&&APP.S.pz)}).then(poll);
+  const te=$('#tend');if(te)te.onclick=()=>{if(confirm('Spiel jetzt beenden und zur Siegerehrung?'))hostSet('end');};
+  pzLabel();
   const x=$('#tx');if(x)x.onclick=()=>api('set',{code:APP.code,hk:APP.hk,ext:15}).then(poll);
   const k=$('#tskip');if(k)k.onclick=hostNext;
   const m=$('#tmsg');if(m)m.onclick=()=>{const t=prompt('Nachricht an alle Spieler (leer = Nachricht löschen):');if(t!=null)api('set',{code:APP.code,hk:APP.hk,msg:t}).then(()=>toast('Nachricht gesendet'));};
@@ -3368,7 +3394,7 @@ function updHostQ(){
   const hp=$('#hpl');if(hp){hp.innerHTML=hostRows(ranked(ps),APP.qs.length,false);bindRows(hp);}
 }
 function hostLogic(){
-  const S=APP.S;if(!S||APP.busy||!APP.qs)return;if(S.cfg&&S.cfg.pace&&S.ph==='q')return;const now=srv();
+  const S=APP.S;if(!S||APP.busy||!APP.qs||S.pz)return;if(S.cfg&&S.cfg.pace&&S.ph==='q')return;const now=srv();
   if(S.ph==='q'){
     const q=APP.qs[S.qi];if(!q)return;const dur=qDur(q,APP.cfg),el=(now-S.ts)/1000;
     const act=activePlayers(),ans=act.filter(p=>p.q&&p.q[S.qi]).length;
@@ -3377,7 +3403,37 @@ function hostLogic(){
     if((now-S.ts)/1000>REVEAL_SEC)hostNext();
   }
 }
-setInterval(()=>{if(APP.role==='host'&&APP.S)hostLogic();},1000);
+setInterval(()=>{if(APP.role==='host'&&APP.S){hostLogic();botTick();}},1000);
+const BOTN=['Robo-Rudi','Bit-Berta','Schraub-Susi','Pixel-Paul','Chip-Chantal','Byte-Bernd','Kabel-Karl','Servo-Sven','Turbo-Tina','Zahnrad-Zoe','Funken-Finn','Alarm-Anna','Helm-Hugo','Warn-Wilma','Not-Nele','Blitz-Ben','Gabel-Gerd','Atem-Ada','Rettungs-Rob','Schutz-Sina'];
+function botAdd(n,lv){
+  const used=new Set((APP.S.players||[]).map(p=>p.n)),bots=[];
+  const pool=BOTN.filter(x=>!used.has('🤖 '+x));
+  for(let i=0;i<n;i++)bots.push({n:'🤖 '+(pool[i]||('Bot '+(i+1))).slice(0,13),av:rndWk(),lv});
+  return api('addbot',{code:APP.code,hk:APP.hk,bots}).then(r=>{if(r&&r.err)toast(r.err);else toast(n+' Bots sind im Raum');poll();});
+}
+const BOT={};
+function botTick(){
+  const S=APP.S;if(!S||S.ph!=='q'||S.pz||!APP.qs)return;
+  const bots=(S.players||[]).filter(p=>p.bot);if(!bots.length)return;const now=Date.now(),pace=S.cfg&&S.cfg.pace,skill=[0,.4,.7,.92];
+  const gen=(p,qi,left,dur)=>{const q=APP.qs[qi],s=skill[p.bot]*(0.85+Math.random()*0.3),ok=Math.random()<s;let pts=0;
+    if(q.t==='cat'){const fr=Math.min(1,Math.max(0,s+(Math.random()-.5)*.25));pts=Math.round(fr*800)+(fr>=.97?Math.floor(200*left/dur):0);return {pts,ok:fr>=.97?1:0};}
+    if(q.t==='match'){const k=Math.round(Math.min(4,s*4+Math.random()));pts=k*125+(k===4?Math.floor(200*left/dur):0);return {pts,ok:k===4?1:0};}
+    if(q.t==='est')return {pts:Math.round(1000*Math.random()*skill[p.bot]),ok:ok?1:0};
+    return {pts:ok?500+Math.floor(500*left/dur):0,ok:ok?1:0};};
+  bots.forEach(p=>{
+    const b=BOT[p.id]||(BOT[p.id]={});
+    if(pace){
+      const n=APP.qs.length;let qi=0;while(qi<n&&((p.q||{})[qi]||b.sent===qi))qi++;if(qi>=n)return;
+      if(b.cur!==qi){b.cur=qi;const dur=qDur(APP.qs[qi],APP.cfg);b.at=now+dur*1000*(0.12+Math.random()*0.18)*(4-p.bot)/2;}
+      if(now>=b.at){const dur=qDur(APP.qs[qi],APP.cfg),r=gen(p,qi,dur*0.4,dur);b.sent=qi;api('answer',{code:APP.code,pid:p.id,qi,pts:r.pts,ok:r.ok,h:0,pick:'bot'}).catch(()=>{});}
+    }else{
+      const qi=S.qi;if((p.q||{})[qi]||b.sent===qi)return;
+      const dur=qDur(APP.qs[qi],APP.cfg),el=(srv()-S.ts)/1000;
+      if(b.cur!==qi){b.cur=qi;b.t=dur*(0.15+Math.random()*0.6);}
+      if(el>=b.t){const r=gen(p,qi,Math.max(0,dur-el),dur);b.sent=qi;api('answer',{code:APP.code,pid:p.id,qi,pts:r.pts,ok:r.ok,h:0,pick:'bot'}).catch(()=>{});}
+    }
+  });
+}
 function hostNext(){const S=APP.S;if(S.qi+1>=APP.qs.length)hostSet('end');else hostSet('q',S.qi+1);}
 function hostReveal(){
   const S=APP.S,q=APP.qs[S.qi],ps=S.players||[];

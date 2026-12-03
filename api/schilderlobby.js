@@ -89,7 +89,7 @@ const ACTIONS = {
     const m = await getMeta(code);
     if (!m) return { err: 'Raum nicht gefunden', gone: 1 };
     const host = b.hk && b.hk === m.hk;
-    const out = { now: Date.now(), ph: m.ph, qi: m.qi, ts: m.ts, v: m.v, seed: m.seed, cfg: m.cfg, msg: m.msg || null };
+    const out = { now: Date.now(), ph: m.ph, qi: m.qi, ts: m.ts, v: m.v, seed: m.seed, cfg: m.cfg, msg: m.msg || null, pz: m.pz || 0 };
     const paceQ = !!(m.cfg && m.cfg.pace && m.ph === 'q');
     const full = host || paceQ || m.ph === 'lobby' || m.ph === 'reveal' || m.ph === 'end';
     if (full) {
@@ -99,6 +99,7 @@ const ACTIONS = {
         const p = J(v);
         if (!p || p.k) continue;
         const row = { id, n: p.al || p.n, av: p.av, s: p.s, ls: p.ls };
+        if (p.bot) row.bot = p.bot;
         if (host || m.ph === 'end') row.q = p.q;
         else if (paceQ) row.c = Object.keys(p.q || {}).length;
         else row.a = p.q && p.q[m.qi] ? 1 : 0;
@@ -131,7 +132,7 @@ const ACTIONS = {
     if (!p || p.k) return { err: 'Spieler nicht gefunden' };
     const qi = String(+b.qi);
     if (p.q[qi]) return { dup: 1, pts: p.q[qi][0] };
-    const pts = Math.max(0, Math.min(1000, Math.floor(+b.pts || 0)));
+    const pts = Math.max(0, Math.min(1500, Math.floor(+b.pts || 0)));
     p.q[qi] = [pts, b.ok ? 1 : 0, Math.min(3, Math.max(0, +b.h || 0)), clean(b.pick, 40)];
     p.s = (p.s || 0) + pts;
     p.ls = Date.now();
@@ -157,7 +158,10 @@ const ACTIONS = {
       if (b.ph === 'end' && m.ph === 'end') return { stale: 1 };
       m.ph = b.ph;
       m.ts = Date.now();
+      m.pz = 0;
     }
+    if (b.pause === true && m.ph === 'q' && !m.pz) m.pz = Date.now();
+    if (b.pause === false && m.pz) { m.ts += Date.now() - m.pz; m.pz = 0; }
     if (b.ext && m.ph === 'q') m.ts = Math.min(Date.now(), m.ts + Math.max(0, Math.min(60, +b.ext)) * 1000);
     if (typeof b.msg === 'string') m.msg = b.msg.trim() ? { t: clean(b.msg, 90), id: Date.now() } : null;
     await putMeta(code, m);
@@ -173,6 +177,28 @@ const ACTIONS = {
     p.al = clean(b.alias, 16);
     await one(['HSET', pk(code), b.pid, JSON.stringify(p)]);
     return { ok: 1 };
+  },
+
+  // Bots (Computerspieler) zum Testen, nur Lehrkraft
+  async addbot(b) {
+    const code = clean(b.code, 4).toUpperCase();
+    const m = await getMeta(code);
+    if (!m || b.hk !== m.hk) return { err: 'Kein Lehrkraft-Schlüssel' };
+    if (m.ph === 'end') return { err: 'Das Spiel ist schon beendet' };
+    const all = flat(await one(['HGETALL', pk(code)]));
+    const names = Object.values(all).map(v => (J(v) || {}).n);
+    if (Object.keys(all).length >= 60) return { err: 'Der Raum ist voll' };
+    const ids = [];
+    for (const bt of (Array.isArray(b.bots) ? b.bots : []).slice(0, 20)) {
+      let nm = clean(bt.n, 16) || 'Bot', k = 2;
+      while (names.includes(nm)) nm = nm.slice(0, 13) + ' ' + k++;
+      names.push(nm);
+      const pid = rnd(10, 'abcdefghijklmnopqrstuvwxyz0123456789');
+      await one(['HSET', pk(code), pid, JSON.stringify({ n: nm, av: clean(bt.av, 12), s: 0, q: {}, ls: Date.now(), bot: Math.min(3, Math.max(1, +bt.lv || 2)) })]);
+      ids.push(pid);
+    }
+    await one(['EXPIRE', pk(code), TTL]);
+    return { ok: 1, ids };
   },
 
   // Bonuspunkte der Lehrkraft (nur Pluspunkte)
