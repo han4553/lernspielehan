@@ -49,7 +49,7 @@ const ACTIONS = {
   async create(b) {
     const cfg = b.cfg || {};
     const mode = ['zuord', 'match', 'pix', 'desc', 'cat', 'catd', 'cats', 'scn'].includes(cfg.mode) ? cfg.mode : 'mix';
-    const n = mode === 'zuord' ? 7 : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? [1, 2, 3] : [10, 15, 20]).includes(+cfg.n) ? +cfg.n : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? 2 : 10);
+    const n = mode === 'zuord' ? 9 : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? [1, 2, 3] : [10, 15, 20]).includes(+cfg.n) ? +cfg.n : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? 2 : 10);
     const cats = String(cfg.cats || 'MPWEF').replace(/[^MPWEF]/g, '') || 'MPWEF';
     const m = {
       hk: rnd(12, 'abcdefghijklmnopqrstuvwxyz0123456789'),
