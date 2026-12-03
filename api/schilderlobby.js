@@ -54,7 +54,7 @@ const ACTIONS = {
     const m = {
       hk: rnd(12, 'abcdefghijklmnopqrstuvwxyz0123456789'),
       seed: Math.floor(Math.random() * 2 ** 31),
-      cfg: { n, cats, calm: cfg.calm ? 1 : 0, mode, hard: [0, 1, 2].includes(+cfg.hard) ? +cfg.hard : 2, scope: cfg.scope === 'all' ? 'all' : 'core', pace: mode === 'zuord' ? 1 : 0, auto: cfg.auto === 0 || cfg.auto === false ? 0 : 1 },
+      cfg: { n, cats, calm: cfg.calm ? 1 : 0, mode, hard: [0, 1, 2].includes(+cfg.hard) ? +cfg.hard : 2, scope: 'core', pace: mode === 'zuord' ? 1 : 0, auto: cfg.auto === 0 || cfg.auto === false ? 0 : 1 },
       ph: 'lobby', qi: -1, ts: Date.now(), v: 1, created: Date.now(),
     };
     for (let i = 0; i < 12; i++) {
