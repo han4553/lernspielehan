@@ -82,6 +82,8 @@ input[type=text]:focus{border-color:var(--yel)}
 .shl.d{grid-template-columns:1fr}.shl.d button{font-weight:600;font-size:12.5px}.pbar{height:12px;background:#0006;border:2px solid #000;border-radius:8px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--yel)}
 .scgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ci.scb{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;color:#111}.ci.scb .e{font-size:30px;line-height:1.1}.ci.scb .t{font-size:11.5px;font-weight:700;line-height:1.15}.shl.sgs{grid-template-columns:repeat(4,1fr)}.shl.sgs button{aspect-ratio:1;background:#fff;padding:3px}.shl.sgs button .sg{width:100%;height:100%;pointer-events:none}
 .wkp{display:flex;align-items:center;gap:12px;margin-bottom:8px}.wkbig{width:96px;height:96px}.wkrow{display:flex;align-items:center;gap:6px;margin:4px 0}.wkrow>span{width:70px;font-size:12px;font-weight:800;text-transform:uppercase}.wkrow>div{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.wkrow button{aspect-ratio:1;background:#fff;border:2px solid #000;border-radius:7px;padding:1px}.wkrow button.on{outline:3px solid var(--yel)}.wkrow button .sg{width:100%;height:100%;pointer-events:none}svg.wk{width:100%;height:100%;display:block}
+.race{position:relative;border:3px solid #000;border-radius:12px;background:repeating-linear-gradient(90deg,#4a4f58 0 38px,#555b66 38px 76px);overflow:hidden;min-height:90px}.race .rfin{position:absolute;right:6px;top:2px;font-size:22px;z-index:1}.race .rstart{position:absolute;left:1.5%;top:0;bottom:0;width:4px;background:#fff;opacity:.7}
+.rc{position:absolute;width:56px;transition:left 1.2s cubic-bezier(.3,.9,.3,1),top .8s;text-align:center;margin-left:-4px}.rc .sgw{width:34px;height:34px;margin:0 auto;animation:none;border-radius:10px;background:#fff}.rc span{display:block;font-size:10px;font-weight:800;line-height:1;background:#000b;border-radius:6px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56px}.rc.me .sgw{outline:3px solid var(--yel)}.rc.lead .sgw{outline:3px solid #ffd400;box-shadow:0 0 12px #ffd400}.rc.nm span{display:none}
 .pxc{width:100%;height:100%;display:block;border-radius:12px;background:#fff;border:3px solid #000}
 .est{display:flex;gap:10px;align-items:center;margin:12px 0}.est input{flex:1;min-width:0;font-size:28px;font-weight:800;padding:12px;border:3px solid #000;border-radius:14px;text-align:center}.est span{font-weight:800;font-size:20px}
 .mrow{display:flex;gap:12px;align-items:center;margin-bottom:8px}
@@ -2863,12 +2865,31 @@ async function poll(){
     onState(S);
   }catch(e){}
 }
+const RACE='<div class="race" id="race"><div class="rstart"></div><div class="rfin">🏁</div></div>';
+function raceUpd(ps){
+  const el=$('#race');if(!el)return;
+  const r=ranked(ps.map(p=>p.id===APP.pid&&APP.role==='player'?{...p,s:Math.max(p.s||0,APP.score||0)}:p));
+  const lead=Math.max(1,r.length?r[0].s:1),lanes=Math.min(8,Math.max(2,r.length)),big=r.length>12;
+  el.style.height=(lanes*44+18)+'px';
+  const seen=new Set();
+  r.forEach((p,i)=>{
+    seen.add(p.id);let n=el.querySelector('[data-id="'+p.id+'"]');
+    if(!n){n=document.createElement('div');n.className='rc';n.dataset.id=p.id;el.appendChild(n);}
+    const sig=p.av+'|'+p.n+'|'+(i===0&&p.s>0?1:0);
+    if(n.dataset.sig!==sig){n.dataset.sig=sig;n.innerHTML=`<div class="sgw">${sg(p.av)}</div><span>${i===0&&p.s>0?'👑 ':''}${esc(p.n)}</span>`;}
+    n.classList.toggle('me',p.id===APP.pid);n.classList.toggle('lead',i===0&&p.s>0);
+    n.classList.toggle('nm',big&&i>4&&p.id!==APP.pid);
+    n.style.left=(2+ (p.s/lead)*84)+'%';n.style.top=((i%lanes)*44+4)+'px';n.style.zIndex=String(200-i);
+  });
+  el.querySelectorAll('.rc').forEach(n=>{if(!seen.has(n.dataset.id))n.remove();});
+}
 function onState(S){
   APP.S=S;APP.off=S.now-Date.now();
   if(S.my&&APP.role==='player'){Object.keys(S.my).forEach(k=>{if(!APP.res[k]){const a=S.my[k];APP.res[k]={pts:a[0],ok:a[1],h:a[2],pick:a[3],missed:[]};APP.score+=a[0];}});}
   if(S.kicked&&APP.role==='player'){leave('Du wurdest aus dem Raum entfernt.');return;}
   const key=(S.cfg&&S.cfg.pace&&S.ph==='q')?'pace':S.ph+':'+S.qi;
   if(key!==APP.view){APP.view=key;QS=null;render();}else update();
+  raceUpd(S.players||[]);
   hdr();
 }
 function render(){
@@ -3179,8 +3200,8 @@ function playerReveal(){
   else if(res&&!res.ok&&q.t!=='match'&&res.pick!=='-'){const i=+res.pick;picked=`<p class="expl">Deine Antwort war: <b>${esc(q.t==='odd'?BY[q.o[i]].n:optText(q,i))}</b></p>`;}
   $('#app').innerHTML=`<section class="plate res ${cls}"><div class="big">${head}</div><div class="pts">+${res?res.pts:0}</div>${res&&res.h?`<div class="expl">Hilfe genutzt (${res.h}×)</div>`:''}${picked}
    ${answerBlock(q)}<div class="expl">Dein Stand: <b>${mine?mine.s:APP.score}</b> Punkte${rk?' · Platz <b>'+rk+'</b> von '+ps.length:''}</div></section>
-   <section class="plate"><h3>Rangliste</h3>${lbHTML(ps,APP.pid,5)}</section>${factHTML(qi)}`;
-  hdr();
+   <section class="plate"><h3>Laufbahn</h3>${RACE}</section><section class="plate"><h3>Rangliste</h3>${lbHTML(ps,APP.pid,5)}</section>${factHTML(qi)}`;
+  raceUpd(ps);hdr();
 }
 function playerEnd(){
   const S=APP.S,ps=S.players||[];const r=ranked(ps);const rk=r.findIndex(p=>p.id===APP.pid)+1;
@@ -3241,14 +3262,15 @@ function paceDone(){
   APP.pdone=1;const ps=(APP.S&&APP.S.players||[]).filter(p=>p.id!==APP.pid);ps.push({id:APP.pid,n:APP.name,av:APP.av,s:APP.score});const rk=ranked(ps).findIndex(p=>p.id===APP.pid)+1;
   const nOk=Object.values(APP.res).filter(x=>x.ok).length,miss=Object.keys(APP.missed);
   $('#app').innerHTML=`<section class="plate res ok"><div class="big">Du bist fertig!</div><div class="pts">${APP.score} Punkte</div><div class="expl"><b>${nOk}</b> von ${APP.qs.length} Aufgaben ohne Fehler</div><div class="expl">Warte auf die Siegerehrung der Lehrkraft.</div></section>
+  <section class="plate"><h3>Laufbahn</h3>${RACE}</section>
   <section class="plate"><h3>Rangliste · du bist Platz ${rk} von ${ps.length}</h3>${lbHTML(ps,APP.pid,12)}</section>
   ${miss.length?`<section class="plate"><h3>Das solltest du noch üben</h3>${miss.map(c=>`<div class="ans sm"><div class="sgw">${sg(c)}</div><div><b>${esc(BY[c].n)}</b></div></div>`).join('')}</section>`:''}`;
-  hdr();
+  raceUpd(ps);hdr();
 }
 function hostPace(){
   const S=APP.S;
   $('#app').innerHTML=`<div class="qhead"><span class="pill">Eigenes Tempo</span><span class="pill">Fertig <b id="pdn">0</b></span><button class="btn" id="pend">Beenden und Siegerehrung</button></div>
-   <section class="plate"><h2>Fortschritt der Klasse</h2><div id="pbd"></div></section>`;
+   <section class="plate"><h3>Laufbahn</h3>${RACE}</section><section class="plate"><h2>Fortschritt der Klasse</h2><div id="pbd"></div></section>`;
   $('#pend').onclick=()=>hostSet('end');updPace();
 }
 function updPace(){
@@ -3263,7 +3285,8 @@ function hostQ(){
   QS=newQS(q,S.qi,dur,'host');
   $('#app').innerHTML=`<div class="qhead"><span class="pill">Frage <b>${S.qi+1}</b>/${APP.qs.length}</span><span class="pill">Antworten <b id="ac">0</b></span><button class="btn sm alt" id="rv">Jetzt auflösen</button></div>
    <div class="tbar" id="tbar"><i id="tb" style="width:100%"></i><span id="tn"></span></div>
-   <section class="plate board">${boardPrompt(q,S.qi)}${boardOpts(q,false)}</section>`;
+   <section class="plate board">${boardPrompt(q,S.qi)}${boardOpts(q,false)}</section>
+   <section class="plate"><h3>Laufbahn</h3>${RACE}</section>`;
   $('#rv').onclick=()=>hostSet('reveal');
   updHostQ();uiTick();
 }
@@ -3291,8 +3314,8 @@ function hostReveal(){
   $('#app').innerHTML=`<div class="qhead"><span class="pill">Auflösung Frage <b>${S.qi+1}</b>/${APP.qs.length}</span><span class="pill">Richtig <b>${ok}</b> von ${ans} Antworten</span>
    <button class="btn" id="nx">${S.qi+1>=APP.qs.length?'Zur Siegerehrung':'Nächste Frage'}</button></div>
    <section class="plate board">${boardPrompt(q,S.qi)}${boardOpts(q,true,counts,ans)}${q.t==='mass'?`<div class="ans"><div><b>Warum?</b><div class="expl" style="font-size:18px">${esc(q.e)}</div></div></div>`:''}${q.t==='match'||q.t==='cat'?answerBlock(q):''}</section>
-   <div class="grid2"><section class="plate"><h3>Top 5</h3>${lbHTML(ps,null,5)}</section><div>${factHTML(S.qi)}</div></div>`;
-  $('#nx').onclick=hostNext;
+   <section class="plate"><h3>Laufbahn</h3>${RACE}</section><div class="grid2"><section class="plate"><h3>Top 5</h3>${lbHTML(ps,null,5)}</section><div>${factHTML(S.qi)}</div></div>`;
+  $('#nx').onclick=hostNext;raceUpd(ps);
 }
 function hostEnd(){
   const S=APP.S,ps=S.players||[],r=ranked(ps),n=APP.qs.length;
