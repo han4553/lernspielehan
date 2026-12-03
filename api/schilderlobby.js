@@ -89,7 +89,7 @@ const ACTIONS = {
     const m = await getMeta(code);
     if (!m) return { err: 'Raum nicht gefunden', gone: 1 };
     const host = b.hk && b.hk === m.hk;
-    const out = { now: Date.now(), ph: m.ph, qi: m.qi, ts: m.ts, v: m.v, seed: m.seed, cfg: m.cfg };
+    const out = { now: Date.now(), ph: m.ph, qi: m.qi, ts: m.ts, v: m.v, seed: m.seed, cfg: m.cfg, msg: m.msg || null };
     const paceQ = !!(m.cfg && m.cfg.pace && m.ph === 'q');
     const full = host || paceQ || m.ph === 'lobby' || m.ph === 'reveal' || m.ph === 'end';
     if (full) {
@@ -158,6 +158,8 @@ const ACTIONS = {
       m.ph = b.ph;
       m.ts = Date.now();
     }
+    if (b.ext && m.ph === 'q') m.ts = Math.min(Date.now(), m.ts + Math.max(0, Math.min(60, +b.ext)) * 1000);
+    if (typeof b.msg === 'string') m.msg = b.msg.trim() ? { t: clean(b.msg, 90), id: Date.now() } : null;
     await putMeta(code, m);
     return { ph: m.ph, qi: m.qi, ts: m.ts, now: Date.now() };
   },
@@ -171,6 +173,18 @@ const ACTIONS = {
     p.al = clean(b.alias, 16);
     await one(['HSET', pk(code), b.pid, JSON.stringify(p)]);
     return { ok: 1 };
+  },
+
+  // Bonuspunkte der Lehrkraft (nur Pluspunkte)
+  async bonus(b) {
+    const code = clean(b.code, 4).toUpperCase();
+    const m = await getMeta(code);
+    if (!m || b.hk !== m.hk) return { err: 'Kein Lehrkraft-Schlüssel' };
+    const p = J(await one(['HGET', pk(code), b.pid]));
+    if (!p) return { err: 'Spieler nicht gefunden' };
+    p.s = (p.s || 0) + Math.max(0, Math.min(500, Math.floor(+b.pts || 0)));
+    await one(['HSET', pk(code), b.pid, JSON.stringify(p)]);
+    return { ok: 1, s: p.s };
   },
 
   async kick(b) {
