@@ -48,12 +48,13 @@ const ACTIONS = {
 
   async create(b) {
     const cfg = b.cfg || {};
-    const n = [10, 15, 20].includes(+cfg.n) ? +cfg.n : 10;
+    const mode = ['match', 'pix', 'desc', 'cat', 'scn'].includes(cfg.mode) ? cfg.mode : 'mix';
+    const n = (mode === 'cat' ? [1, 2, 3] : [10, 15, 20]).includes(+cfg.n) ? +cfg.n : (mode === 'cat' ? 2 : 10);
     const cats = String(cfg.cats || 'MPWEF').replace(/[^MPWEF]/g, '') || 'MPWEF';
     const m = {
       hk: rnd(12, 'abcdefghijklmnopqrstuvwxyz0123456789'),
       seed: Math.floor(Math.random() * 2 ** 31),
-      cfg: { n, cats, calm: cfg.calm ? 1 : 0, mode: cfg.mode === 'match' ? 'match' : cfg.mode === 'pix' ? 'pix' : 'mix', hard: cfg.hard ? 1 : 0, auto: cfg.auto === 0 || cfg.auto === false ? 0 : 1 },
+      cfg: { n, cats, calm: cfg.calm ? 1 : 0, mode, hard: [0, 1, 2].includes(+cfg.hard) ? +cfg.hard : 2, scope: cfg.scope === 'all' ? 'all' : 'core', auto: cfg.auto === 0 || cfg.auto === false ? 0 : 1 },
       ph: 'lobby', qi: -1, ts: Date.now(), v: 1, created: Date.now(),
     };
     for (let i = 0; i < 12; i++) {
