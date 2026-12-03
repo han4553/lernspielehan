@@ -98,6 +98,13 @@ svg.wk .lgA,svg.wk .lgB{transform-box:fill-box;transform-origin:50% 0}
 .wkcats{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.wkarr{display:flex;align-items:center;gap:10px;margin:8px 0}.wkarr .btn{min-width:64px;font-size:26px;padding:6px 0}.wkv{flex:1;text-align:center;line-height:1.25}.wkv b{display:block;font-size:12px;text-transform:uppercase;color:var(--yel)}.wkv span{display:block;font-size:19px;font-weight:800}.wkv small{opacity:.8}
 .mdesc{margin:4px 0 6px;font-size:13px;opacity:.85;line-height:1.3}.ci.scb.dd{grid-column:1/-1;flex-direction:row;text-align:left;padding:8px 10px}.ci.scb.dd .t{font-size:13px}
 .dcols{display:grid;grid-template-columns:76px 1fr;gap:8px}.dcol{max-height:66vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}.dl .ci{height:68px;aspect-ratio:auto;flex:none;width:100%;padding:2px}.dl .ci .sg{width:100%;height:100%}.dc{background:#fff;color:#111;border:3px solid #000;border-radius:10px;padding:7px 9px;font-weight:700;font-size:12.5px;text-align:left;line-height:1.25}.dc.done{opacity:.45;pointer-events:none;background:#bfe8cf}.dc.shake{animation:shake .4s}
+.setd{margin:6px 0}.setd>summary{cursor:pointer;font-weight:800;padding:8px 10px;background:#0006;border:2px solid #000;border-radius:10px;list-style:none}.setd>summary::-webkit-details-marker{display:none}.setd>summary small{color:var(--yel);font-weight:700}.setd[open]>summary{margin-bottom:6px}
+.tbar{position:sticky;top:6px;z-index:30;box-shadow:0 5px 0 #0007}
+@media (max-width:520px){
+ header.top{padding:6px 10px;gap:6px;flex-wrap:nowrap}header.top h1{font-size:15px;white-space:nowrap}
+ #hdr{display:flex;gap:5px;align-items:center;flex-wrap:nowrap}#hdr .pill{padding:3px 8px;font-size:12px}#hdr .btn.sm{padding:4px 8px;font-size:12px}
+ .plate{padding:12px}.hero p{display:none}.hero .signrow{margin-top:4px}
+}
 .pxc{width:100%;height:100%;display:block;border-radius:12px;background:#fff;border:3px solid #000}
 .est{display:flex;gap:10px;align-items:center;margin:12px 0}.est input{flex:1;min-width:0;font-size:28px;font-weight:800;padding:12px;border:3px solid #000;border-radius:14px;text-align:center}.est span{font-weight:800;font-size:20px}
 .mrow{display:flex;gap:12px;align-items:center;margin-bottom:8px}
@@ -2805,7 +2812,7 @@ function home(msg){
   let sess=null;try{sess=JSON.parse(localStorage.getItem(SKEY)||'null');}catch(e){}
   const rnd=AVS.slice(0,12);
   $('#app').innerHTML=`
-  <section class="plate hero"><h1 class="big-h">Schilder <span>zuordnen</span><br>Maßnahmen wählen</h1>
+  <section class="plate hero"><h1 class="big-h">Schilder <span>erkennen</span><br>und zuordnen</h1>
    <p>Ordne Sicherheitszeichen ihrer Bedeutung zu und entscheide, welche <b>Maßnahme</b> in einer Situation richtig ist. Die Lehrkraft eröffnet einen Raum, alle spielen live auf dem Handy.</p>
    <div class="signrow">${['M014','P002','W012','E003','F001','M003','W011','P004'].map(c=>`<div class="sgw">${sg(c)}</div>`).join('')}</div>
    ${msg?`<div class="err">${esc(msg)}</div>`:''}
@@ -2818,12 +2825,14 @@ function home(msg){
     <label class="f">Dein Arbeitsmännchen</label><div id="wk"></div>
     <div class="row" style="margin-top:12px"><button class="btn big" id="join">Beitreten</button></div><div class="err" id="jerr"></div></section>
    <section class="plate"><h2>🧑‍🏫 Lehrkraft</h2><p style="margin-top:0">Raum eröffnen, Code und QR an die Klasse zeigen, Spiel starten.</p>
-    <div id="sf">${settingsForm(false)}</div>
+    <details class="setd" open><summary>⚙ Einstellungen <small id="sfs"></small></summary><div id="sf">${settingsForm(false)}</div></details>
     <div class="row" style="margin-top:12px"><button class="btn big" id="mk">Raum eröffnen</button></div><div class="err" id="merr"></div>
     <hr style="border:0;border-top:2px dashed #59606d;margin:14px 0">
     <h3>Allein üben</h3><p style="margin:0 0 8px;font-size:14px">Ohne Raum, mit den Einstellungen von oben.</p><button class="btn alt" id="solo">Allein spielen</button></section>
   </div>`;
   bindSettings(false);
+  if(innerWidth<700){const d=document.querySelector('.setd');if(d)d.open=false;}
+  const sfs=()=>{const e=$('#sfs');if(e)e.textContent='· '+(APP.setup.mode==='zuord'?'Zuordnungsmodus':'Quiz nach Zeit');};sfs();document.querySelector('.setd').addEventListener('click',()=>setTimeout(sfs,0));
   $('#code').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'');};
   wkRender();
   $('#join').onclick=doJoin;$('#nm').onkeydown=e=>{if(e.key==='Enter')doJoin();};
