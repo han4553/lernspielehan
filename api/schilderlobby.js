@@ -49,12 +49,13 @@ const ACTIONS = {
   async create(b) {
     const cfg = b.cfg || {};
     const mode = ['zuord', 'match', 'pix', 'desc', 'cat', 'catd', 'cats', 'scn'].includes(cfg.mode) ? cfg.mode : 'mix';
-    const n = mode === 'zuord' ? 9 : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? [1, 2, 3] : [10, 15, 20]).includes(+cfg.n) ? +cfg.n : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? 2 : 10);
+    const vr = ['mix', 'desc', 'scene', 'sort'].includes(cfg.var) ? cfg.var : 'mix';
+    const n = mode === 'zuord' ? ({ mix: 9, desc: 3, scene: 6, sort: 4 })[vr] : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? [1, 2, 3] : [10, 15, 20]).includes(+cfg.n) ? +cfg.n : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? 2 : 10);
     const cats = String(cfg.cats || 'MPWEF').replace(/[^MPWEF]/g, '') || 'MPWEF';
     const m = {
       hk: rnd(12, 'abcdefghijklmnopqrstuvwxyz0123456789'),
       seed: Math.floor(Math.random() * 2 ** 31),
-      cfg: { n, cats, calm: cfg.calm ? 1 : 0, mode, hard: [0, 1, 2].includes(+cfg.hard) ? +cfg.hard : 2, scope: 'core', pace: mode === 'zuord' ? 1 : 0, auto: cfg.auto === 0 || cfg.auto === false ? 0 : 1 },
+      cfg: { n, cats, calm: cfg.calm ? 1 : 0, mode, hard: [0, 1, 2].includes(+cfg.hard) ? +cfg.hard : 2, scope: 'core', var: vr, pace: mode === 'zuord' ? 1 : 0, auto: cfg.auto === 0 || cfg.auto === false ? 0 : 1 },
       ph: 'lobby', qi: -1, ts: Date.now(), v: 1, created: Date.now(),
     };
     for (let i = 0; i < 12; i++) {
@@ -177,6 +178,29 @@ const ACTIONS = {
     p.al = clean(b.alias, 16);
     await one(['HSET', pk(code), b.pid, JSON.stringify(p)]);
     return { ok: 1 };
+  },
+
+  // Spielmodus während des Spiels wechseln (Punkte bleiben, Antworten starten neu)
+  async switch(b) {
+    const code = clean(b.code, 4).toUpperCase();
+    const m = await getMeta(code);
+    if (!m || b.hk !== m.hk) return { err: 'Kein Lehrkraft-Schlüssel' };
+    if (m.ph === 'end') return { err: 'Das Spiel ist schon beendet' };
+    const mode = b.mode === 'zuord' ? 'zuord' : 'mix';
+    const vr = ['mix', 'desc', 'scene', 'sort'].includes(b.var) ? b.var : 'mix';
+    m.cfg = { ...m.cfg, mode, var: vr, pace: mode === 'zuord' ? 1 : 0, n: mode === 'zuord' ? ({ mix: 9, desc: 3, scene: 6, sort: 4 })[vr] : 10 };
+    m.seed = Math.floor(Math.random() * 2 ** 31);
+    m.v = (m.v || 1) + 1;
+    m.pz = 0;
+    if (m.ph !== 'lobby') { m.ph = 'q'; m.qi = 0; m.ts = Date.now(); }
+    const all = flat(await one(['HGETALL', pk(code)]));
+    for (const [pid, v] of Object.entries(all)) {
+      const p = J(v); if (!p) continue;
+      p.q = {};
+      await one(['HSET', pk(code), pid, JSON.stringify(p)]);
+    }
+    await putMeta(code, m);
+    return { ok: 1, seed: m.seed, cfg: m.cfg };
   },
 
   // Bots (Computerspieler) zum Testen, nur Lehrkraft

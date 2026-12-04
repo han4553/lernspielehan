@@ -100,7 +100,7 @@ svg.wk .lgA,svg.wk .lgB{transform-box:fill-box;transform-origin:50% 0}
 .dcols{display:grid;grid-template-columns:76px 1fr;gap:8px}.dcol{max-height:66vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}.dl .ci{height:68px;aspect-ratio:auto;flex:none;width:100%;padding:2px}.dl .ci .sg{width:100%;height:100%}.dc{background:#fff;color:#111;border:3px solid #000;border-radius:10px;padding:7px 9px;font-weight:700;font-size:12.5px;text-align:left;line-height:1.25}.hr{display:grid;grid-template-columns:38px 1fr auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff22}.hr .sgw{width:34px;height:34px;padding:0;animation:none}.hr .hm{min-width:0}.hr .hm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hr .hm small{display:block;opacity:.8;font-size:12px}.hr .hs{font-weight:900;color:var(--yel);font-size:18px}.hr .pbar{height:8px}
 .etime{margin-top:10px;padding:8px 10px;background:#0006;border:2px dashed var(--yel);border-radius:10px;font-weight:700}.etime small{display:block;font-weight:400;opacity:.8}.srtgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.si{background:#fff;border:3px solid #000;border-radius:10px;padding:4px;min-height:84px;color:#111;font-weight:700;font-size:12.5px;text-align:left}.si .sg{width:100%;height:84px;display:block;pointer-events:none}.si.sd{font-size:12.5px;line-height:1.25;padding:7px 9px}.si.sel{outline:4px solid var(--yel);background:#fff3c4}
 .srtbins{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;position:sticky;bottom:6px;background:#1c2330;padding:6px;border:2px solid #000;border-radius:14px}.bin{background:var(--gc);color:#fff;border:3px solid #000;border-radius:10px;padding:6px 2px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 0 #000;min-width:0}.bin .sh{font-size:24px;line-height:1}.bin b{font-size:10.5px;line-height:1.1;overflow-wrap:anywhere}.bin.shake{animation:shake .4s}
-.lrkw{background:#0006;border:2px solid #000;border-radius:12px;padding:6px 8px;margin:6px 0}.lrkt{font-size:11px;font-weight:800;text-transform:uppercase;opacity:.7;margin-bottom:4px}.lrk{position:relative}.lr{position:absolute;left:0;right:0;height:34px;display:flex;align-items:center;gap:8px;transition:top .7s cubic-bezier(.3,1.3,.5,1);border-radius:8px;padding:0 6px;background:#fff1}.lr.me{background:#F9A80055;outline:2px solid var(--yel)}.lr .rk{width:18px;text-align:center}.lr .sgw{width:30px;height:30px;flex:none;padding:0;animation:none}.lr .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.lr .sc{font-weight:900;color:var(--yel)}.pzov{position:fixed;inset:0;background:#000d;z-index:999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}.btn.danger{background:#d33;color:#fff}select{font:inherit;padding:8px;border-radius:8px;border:2px solid #000}.htools{margin:8px 0;gap:8px}.pact{white-space:nowrap;text-align:right}.pact .btn{margin-left:4px;padding:4px 8px}.dc.sel{outline:4px solid var(--yel);background:#fff3c4}.dc.done{opacity:.45;pointer-events:none;background:#bfe8cf}.dc.shake{animation:shake .4s}
+.lrkw{background:#0006;border:2px solid #000;border-radius:12px;padding:6px 8px;margin:6px 0}.lrkt{font-size:11px;font-weight:800;text-transform:uppercase;opacity:.7;margin-bottom:4px}.lrk{position:relative}.lr{position:absolute;left:0;right:0;height:34px;display:flex;align-items:center;gap:8px;transition:top .7s cubic-bezier(.3,1.3,.5,1);border-radius:8px;padding:0 6px;background:#fff1}.lr.me{background:#F9A80055;outline:2px solid var(--yel)}.lr .rk{width:18px;text-align:center}.lr .sgw{width:30px;height:30px;flex:none;padding:0;animation:none}.lr .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.lr .sc{font-weight:900;color:var(--yel)}.swbox{background:#222a38;border:3px solid #000;border-radius:16px;padding:16px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:8px;text-align:left}.swbox p{margin:0}.pzov{position:fixed;inset:0;background:#000d;z-index:999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}.btn.danger{background:#d33;color:#fff}select{font:inherit;padding:8px;border-radius:8px;border:2px solid #000}.htools{margin:8px 0;gap:8px}.pact{white-space:nowrap;text-align:right}.pact .btn{margin-left:4px;padding:4px 8px}.dc.sel{outline:4px solid var(--yel);background:#fff3c4}.dc.done{opacity:.45;pointer-events:none;background:#bfe8cf}.dc.shake{animation:shake .4s}
 .setd{margin:6px 0}.setd>summary{cursor:pointer;font-weight:800;padding:8px 10px;background:#0006;border:2px solid #000;border-radius:10px;list-style:none}.setd>summary::-webkit-details-marker{display:none}.setd>summary small{color:var(--yel);font-weight:700}.setd[open]>summary{margin-bottom:6px}
 .tbar{position:sticky;top:6px;z-index:30;box-shadow:0 5px 0 #0007}
 @media (max-width:520px){
@@ -2714,12 +2714,12 @@ function buildQs(seed,cfg){
   const same=c=>pool.filter(x=>BY[x].k===BY[c].k);
   const mp=shufR(MASS.filter(m=>BY[m[0]]&&cats.includes(BY[m[0]].k)),r);
   let mi=0,used=new Set(),out=[];
-  const pat=cfg.mode==='zuord'?['catd','srt','srt2','scn','scn','scn','scn','scn','cats']:cfg.mode==='match'?['match']:cfg.mode==='desc'?['mdesc']:cfg.mode==='scn'?['scn']:cfg.mode==='cat'?['cat']:cfg.mode==='catd'?['catd']:cfg.mode==='cats'?['cats']:cfg.mode==='pix'?['pix']:['name','mass','pix','match','tf','mass','odd','grp','est','scn','mass','pix','mdesc','rule','tf','mass','odd','est','scn','match','srt','srt2'];
+  const pat=cfg.mode==='zuord'?({desc:['catd','catd','catd'],scene:['scn','scn','scn','scn','scn','cats'],sort:['srt','srt2','srt','srt2']}[cfg.var]||['catd','srt','srt2','scn','scn','scn','scn','scn','cats']):cfg.mode==='match'?['match']:cfg.mode==='desc'?['mdesc']:cfg.mode==='scn'?['scn']:cfg.mode==='cat'?['cat']:cfg.mode==='catd'?['catd']:cfg.mode==='cats'?['cats']:cfg.mode==='pix'?['pix']:['name','mass','pix','match','tf','mass','odd','grp','est','scn','mass','pix','mdesc','rule','tf','mass','odd','est','scn','match','srt','srt2'];
   const cnt=k=>scoped.filter(x=>x.k===k).length,REP={M:'M014',P:'P002',W:'W011',E:'E003',F:'F001'};
   const ep=shufR([...EST,...GO.split('').map(k=>({q:'Wie viele '+CATS[k].n+' enthält diese Sammlung?',v:cnt(k),u:'Zeichen',c:REP[k],e:'Es sind '+cnt(k)+' '+CATS[k].n+': '+CATS[k].rule+'.'}))],r);let ei=0;
   const dpool=shufR(pool.filter(x=>BY[x].s),r);let di=0;
   const take=()=>{let av=pool.filter(x=>!used.has(x));if(av.length<4){used=new Set();av=pool.slice();}const c=av[Math.floor(r()*av.length)];used.add(c);return c;};
-  const NQ=cfg.mode==='zuord'?pat.length:cfg.n;
+  const NQ=cfg.mode==='zuord'?pat.length:cfg.n;const usedD=new Set();
   for(let i=0;i<NQ;i++){
     let t=pat[i%pat.length];const lv=lvOf(i,NQ,cfg);
     if(t==='mass'){
@@ -2748,9 +2748,9 @@ function buildQs(seed,cfg){
       while(cs.length<K&&g++<4000){const k=ks[idx++%ks.length],lst=byk[k];if(!lst.length){if(ks.every(z=>!byk[z].length))break;continue;}const x=lst.shift();if(cs.every(y=>!clash(x,y)))cs.push(x);}
       out.push({t:'cat',srt:d2?2:1,cs:shufR(cs,r)});continue;}
     if(t==='cats'){const sp=shufR(pool.filter(x=>SCN[x]),r),cs=[];for(const x of sp){if(cs.length>=Math.min(cfg.mode==='zuord'?30:lv===0?30:lv===1?35:40,sp.length))break;if(cs.every(y=>!clash(x,y)))cs.push(x);}out.push({t:'cat',sc:1,cs});continue;}
-    if(t==='cat'||t==='catd'){const dd=t==='catd',cpool=dd?pool.filter(x=>BY[x].s):pool;const K=Math.min(dd?(cfg.mode==='zuord'?20:lv===0?30:lv===1?35:40):(lv===0?30:lv===1?40:50),cpool.length),byk={};shufR(cpool,r).forEach(x=>{(byk[BY[x].k]=byk[BY[x].k]||[]).push(x);});
+    if(t==='cat'||t==='catd'){const dd=t==='catd';let cp0=dd?pool.filter(x=>BY[x].s):pool;if(dd){const f=cp0.filter(x=>!usedD.has(x));if(f.length>=20)cp0=f;}const cpool=cp0;const K=Math.min(dd?(cfg.mode==='zuord'?20:lv===0?30:lv===1?35:40):(lv===0?30:lv===1?40:50),cpool.length),byk={};shufR(cpool,r).forEach(x=>{(byk[BY[x].k]=byk[BY[x].k]||[]).push(x);});
       const ks=Object.keys(byk),cs=[];let idx=0,g=0;while(cs.length<K&&g++<4000){const k=ks[idx++%ks.length],lst=byk[k];if(!lst.length){if(ks.every(z=>!byk[z].length))break;continue;}const x=lst.shift();if(cs.every(y=>!clash(x,y)))cs.push(x);}
-      if(!dd)cs.sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));out.push(dd?{t:'cat',d:1,cs:shufR(cs,r),pm:shufR(cs.map((_,i)=>i),r)}:{t:'cat',cs});continue;}
+      if(!dd)cs.sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));if(dd)cs.forEach(x=>usedD.add(x));out.push(dd?{t:'cat',d:1,cs:shufR(cs,r),pm:shufR(cs.map((_,i)=>i),r)}:{t:'cat',cs});continue;}
     if(t==='match'){
       const cs=[];let tries=0;
       if(lv===0){const ks=new Set();while(cs.length<4&&tries++<200){const c=take();if(!ks.has(BY[c].k)&&cs.every(y=>!clash(c,y))){cs.push(c);ks.add(BY[c].k);}}}
@@ -2807,6 +2807,7 @@ function settingsForm(solo){
   const s=APP.setup,z=s.mode==='zuord';
   return `<label class="f">Spielmodus</label><div class="chips" id="sM"><button class="chip${z?'':' on'}" data-m="mix">Klassisches Quiz nach Zeit</button><button class="chip${z?' on':''}" data-m="zuord">Zuordnungsmodus (eigenes Tempo)</button></div>
   <p class="mdesc">${z?'Aufgabe 1: 20 Beschreibungen (rechts) den 20 Schildern (links) zuordnen. Aufgabe 2: fünf Gefahrenbilder, das Schild aus 20 bis 40 wählen. Aufgabe 3: 30 Situationen den Schildern zuordnen. Jeder arbeitet in seinem eigenen Tempo.':'Alle Fragen gleichzeitig, Zeit pro Frage, schneller antworten gibt mehr Punkte. Gemischte Fragetypen.'}</p>
+  ${z?`<label class="f">Aufgaben im Zuordnungsmodus</label><div class="chips" id="sV">${[['mix','Gemischt (9)'],['desc','Beschreibungen (3×20)'],['scene','Gefahrenbilder (6)'],['sort','Farbe und Form (4)']].map(([k,l])=>`<button class="chip${(s.var||'mix')===k?' on':''}" data-v="${k}">${l}</button>`).join('')}</div>`:''}
   ${z?'':`<label class="f">Anzahl Fragen</label><div class="chips" id="sN">${[10,15,20].map(n=>`<button class="chip${s.n===n?' on':''}" data-n="${n}">${n}</button>`).join('')}</div>`}
   <label class="f">Zeichen</label><p class="mdesc" style="margin:0 0 6px">Nur Schilder, die im Arbeitsumfeld (Büro, Lager, Produktion, Handel) häufig vorkommen: ${D.filter(x=>!x.x).length} Zeichen.</p>
   <label class="f">Zeichengruppen</label><div class="chips" id="sC">${Object.keys(CATS).map(k=>`<button class="chip${s.cats.includes(k)?' on':''}" data-k="${k}">${CATS[k].n}</button>`).join('')}</div>
@@ -2817,7 +2818,7 @@ function settingsForm(solo){
 }
 function estMin(s){
   try{
-    const cfg={n:s.mode==='zuord'?9:s.n,cats:s.cats,calm:s.calm,mode:s.mode,hard:s.hard,scope:s.scope,auto:s.auto,pace:s.mode==='zuord'?1:0};
+    const cfg={var:s.var,n:s.mode==='zuord'?9:s.n,cats:s.cats,calm:s.calm,mode:s.mode,hard:s.hard,scope:s.scope,auto:s.auto,pace:s.mode==='zuord'?1:0};
     const qs=buildQs(7,cfg);let sum=0;qs.forEach(q=>sum+=qDur(q,cfg));const n=qs.length;
     let lo,hi;
     if(cfg.pace){lo=sum*0.9/60;hi=sum*1.8/60;}
@@ -2838,6 +2839,7 @@ function bindSettings(solo){
   document.querySelectorAll('#sC .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let c=s.cats;if(c.includes(k)){if(c.length>1)c=c.replace(k,'');}else c+=k;s.cats=c;b.classList.toggle('on',c.includes(k));});
   document.querySelectorAll('#sT .chip').forEach(b=>b.onclick=()=>{s.calm=+b.dataset.c;document.querySelectorAll('#sT .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sM .chip').forEach(b=>b.onclick=()=>{s.mode=b.dataset.m;s.pace=s.mode==='zuord'?1:0;if(s.n<10)s.n=10;const f=$('#sf');if(f){f.innerHTML=settingsForm(false);bindSettings(false);}});
+  document.querySelectorAll('#sV .chip').forEach(b=>b.onclick=()=>{s.var=b.dataset.v;document.querySelectorAll('#sV .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sS .chip').forEach(b=>b.onclick=()=>{s.scope=b.dataset.s;document.querySelectorAll('#sS .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sH .chip').forEach(b=>b.onclick=()=>{s.hard=+b.dataset.h;document.querySelectorAll('#sH .chip').forEach(x=>x.classList.toggle('on',x===b));});
   document.querySelectorAll('#sP .chip').forEach(b=>b.onclick=()=>{s.pace=+b.dataset.p;document.querySelectorAll('#sP .chip').forEach(x=>x.classList.toggle('on',x===b));});
@@ -2905,7 +2907,7 @@ async function doJoin(){
 async function doCreate(){
   const e=$('#merr');e.textContent='Erstelle Raum …';
   const s=APP.setup;
-  try{const r=await retry(()=>api('create',{cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:s.auto,mode:s.mode,hard:s.hard,scope:s.scope,pace:s.pace}}));
+  try{const r=await retry(()=>api('create',{cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:s.auto,mode:s.mode,hard:s.hard,scope:s.scope,pace:s.pace,var:s.var}}));
     if(r.err){e.textContent=r.err;return;}
     Object.assign(APP,{role:'host',code:r.code,hk:r.hk,seed:r.seed,cfg:r.cfg,off:r.now-Date.now(),res:{},missed:{},score:0});
     saveSess();enter();
@@ -2952,7 +2954,13 @@ function raceUpd(ps){
   });
   el.querySelectorAll('.rc').forEach(n=>{if(!seen.has(n.dataset.id))n.remove();});
 }
+function adoptCfg(S){
+  APP.seed=S.seed;APP.cfg=S.cfg;APP.qs=buildQs(APP.seed,APP.cfg);APP.res={};APP.missed={};APP.pq=0;APP.view='';QS=null;APP.gstart=null;APP.est=null;
+  for(const k in BOT)delete BOT[k];
+  if(APP.role!=='host')toast('🔀 Die Lehrkraft hat den Spielmodus gewechselt – deine Punkte bleiben');
+}
 function onState(S){
+  if(S.seed&&APP.seed&&S.seed!==APP.seed&&S.cfg&&(APP.role==='player'||APP.role==='host'))adoptCfg(S);
   APP.S=S;APP.off=S.now-Date.now();
   if(S.my&&APP.role==='player'){Object.keys(S.my).forEach(k=>{if(!APP.res[k]){const a=S.my[k];APP.res[k]={pts:a[0],ok:a[1],h:a[2],pick:a[3],missed:[]};APP.score+=a[0];}});}
   if(APP.role==='player'){
@@ -2995,11 +3003,13 @@ function hostLobby(){
    <div class="row" style="justify-content:center;gap:24px"><div class="qrbox">${qrSvg(url)}</div>
    <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${({zuord:'Zuordnungsmodus (eigenes Tempo)',match:'nur Zuordnen',catd:'Aufgabe 1: Schilder und Beschreibungen zuordnen',cats:'Aufgabe 3: Situationen und Schilder zuordnen',desc:'Beschreibungen in 4er-Gruppen',scn:'Aufgabe 2: Gefahrenbilder',cat:'großer Katalog',pix:'nur Pixel-Schilder'})[c.mode]||'Klassisches Quiz nach Zeit'} · ${c.hard===2?'steigend':c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
    <div class="row"><button class="btn alt" id="cp">🔗 Link kopieren</button></div>${(()=>{const r=estMin({...c,cats:[...(c.cats||'')].join('')});return r?`<p class="etime">⏱ Geschätzte Spielzeit: <b>ca. ${r.lo} bis ${r.hi} Minuten</b></p>`:'';})()}</div></div></section>
+   <section class="plate"><h3>🔀 Spielmodus</h3><p style="margin:0 0 8px">Der Modus lässt sich jederzeit ändern, auch während des Spiels.</p><div class="row"><button class="btn alt" id="tsw2">Spielmodus ändern</button></div></section>
    <section class="plate"><h3>🤖 Bots zum Testen</h3><p style="margin:0 0 8px">Computerspieler, die selbstständig mitspielen. Dein Fenster muss dafür offen bleiben.</p>
    <div class="row"><select id="bn"><option>3</option><option>5</option><option>8</option><option>12</option></select><select id="bl"><option value="1">leicht</option><option value="2" selected>mittel</option><option value="3">stark</option></select><button class="btn alt" id="badd">Bots hinzufügen</button></div></section>
    <section class="plate"><h2>Spieler in der Lobby <small id="pc"></small></h2><div id="pl"></div>
    <div class="row" style="margin-top:12px"><button class="btn big" id="go" disabled>Spiel starten</button></div></section>`;
   $('#cp').onclick=()=>copyText(url);
+  $('#tsw2').onclick=openSwitch;
   $('#badd').onclick=()=>botAdd(+$('#bn').value,+$('#bl').value);
   $('#go').onclick=()=>hostSet('q',0);
   updLobby();
@@ -3403,11 +3413,22 @@ function paceDone(){
   ${miss.length?`<section class="plate"><h3>Das solltest du noch üben</h3>${miss.map(c=>`<div class="ans sm"><div class="sgw">${sg(c)}</div><div><b>${esc(BY[c].n)}</b></div></div>`).join('')}</section>`:''}`;
   raceUpd(ps);hdr();
 }
-function hostTools(){return `<div class="row htools"><span class="pill" id="gclk">⏱ 0:00</span><button class="btn sm alt" id="tx">⏱ +15 s</button><button class="btn sm alt" id="tskip">⏭ Überspringen</button><button class="btn sm alt" id="tmsg">📢 Nachricht an alle</button><button class="btn sm" id="tpz">⏸ Pause</button><button class="btn sm danger" id="tend">⏹ Spiel beenden</button></div>`;}
+const SWOPT=[['mix','mix','Klassisches Quiz nach Zeit'],['zuord','mix','Zuordnung: gemischt (9 Aufgaben)'],['zuord','desc','Zuordnung: nur Beschreibungen und Schilder'],['zuord','scene','Zuordnung: nur Gefahrenbilder und Situationen'],['zuord','sort','Zuordnung: nur Farbe und Form sortieren']];
+function openSwitch(){
+  let o=document.getElementById('swov');if(o)o.remove();
+  o=document.createElement('div');o.id='swov';o.className='pzov';
+  const cur=APP.cfg||{};
+  o.innerHTML=`<div class="swbox"><h2>🔀 Spielmodus wechseln</h2><p>Die Punkte aller Spieler bleiben. Die Aufgaben beginnen neu.</p>${SWOPT.map((x,i)=>`<button class="btn ${x[0]===cur.mode&&x[1]===(cur.var||'mix')?'':'alt'}" data-i="${i}">${x[2]}</button>`).join('')}<button class="btn sm" id="swx">Abbrechen</button></div>`;
+  document.body.appendChild(o);
+  o.querySelector('#swx').onclick=()=>o.remove();
+  o.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=SWOPT[+b.dataset.i];o.remove();api('switch',{code:APP.code,hk:APP.hk,mode:x[0],var:x[1]}).then(r=>{if(r&&r.err)toast(r.err);else{toast('Spielmodus gewechselt');poll();}});});
+}
+function hostTools(){return `<div class="row htools"><button class="btn sm alt" id="tsw">🔀 Modus wechseln</button><span class="pill" id="gclk">⏱ 0:00</span><button class="btn sm alt" id="tx">⏱ +15 s</button><button class="btn sm alt" id="tskip">⏭ Überspringen</button><button class="btn sm alt" id="tmsg">📢 Nachricht an alle</button><button class="btn sm" id="tpz">⏸ Pause</button><button class="btn sm danger" id="tend">⏹ Spiel beenden</button></div>`;}
 function pzLabel(){const b=$('#tpz');if(b)b.textContent=APP.S&&APP.S.pz?'▶ Weiter':'⏸ Pause';}
 function gclk(){const e=$('#gclk');if(!e||!APP.gstart)return;const m=Math.floor((Date.now()-APP.gstart)/1000);e.textContent='⏱ '+Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+(APP.est?' von ca. '+APP.est.lo+' bis '+APP.est.hi+' min':'');}
 setInterval(gclk,1000);
 function bindTools(){
+  const sw=$('#tsw');if(sw)sw.onclick=openSwitch;
   if(!APP.gstart)APP.gstart=Date.now();if(!APP.est)APP.est=estMin(APP.cfg&&APP.cfg.mode?{...APP.cfg,cats:[...(APP.cfg.cats||'')].join('')}:APP.setup);gclk();
   const pz=$('#tpz');if(pz)pz.onclick=()=>api('set',{code:APP.code,hk:APP.hk,pause:!(APP.S&&APP.S.pz)}).then(poll);
   const te=$('#tend');if(te)te.onclick=()=>{if(confirm('Spiel jetzt beenden und zur Siegerehrung?'))hostSet('end');};
@@ -3527,7 +3548,7 @@ function hostEnd(){
 function soloPlayers(){return [{id:'me',n:'Du',av:APP.av,s:APP.score,ls:Date.now()}];}
 function soloStart(){
   const s=APP.setup;
-  Object.assign(APP,{role:'solo',code:null,pid:'me',name:'Du',seed:Math.floor(Math.random()*2**31),cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:0,mode:s.mode,hard:s.hard,scope:s.scope,pace:s.pace},res:{},missed:{},score:0,off:0});
+  Object.assign(APP,{role:'solo',code:null,pid:'me',name:'Du',seed:Math.floor(Math.random()*2**31),cfg:{n:s.n,cats:s.cats,calm:s.calm,auto:0,mode:s.mode,hard:s.hard,scope:s.scope,pace:s.pace,var:s.var},res:{},missed:{},score:0,off:0});
   APP.qs=buildQs(APP.seed,APP.cfg);soloGo(0);
 }
 function soloGo(i){
