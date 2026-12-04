@@ -2696,7 +2696,7 @@ const SCN={"W011": ["🚶💦🧽", "Frisch gewischter Boden im Flur"], "W012": 
 let SC=[];
 const GO='MPWEF';
 const isCat=m=>m==='cat'||m==='catd'||m==='cats';
-const isPace=()=>APP.role==='player'&&APP.cfg&&APP.cfg.pace;
+const isPace=()=>(APP.role==='player'||APP.role==='solo')&&APP.cfg&&APP.cfg.pace;
 const lvOf=(i,n,cfg)=>cfg.hard===1?2:cfg.hard===2?(n<2?0:i/(n-1)<0.34?0:i/(n-1)<0.67?1:2):1;
 function distract(c,pool,k,r,lv){
   let cand=shufR(pool.filter(x=>!clash(c,x)),r);
@@ -3081,7 +3081,7 @@ function liveRank(ps){
   Object.values(have).forEach(c=>c.remove());
 }
 function headQ(qi){return `<div class="qhead">${isPace()?'':`<span class="pill">Frage <b>${qi+1}</b>/${APP.qs.length}</span>`}<span class="pill">⭐ <b id="sc">${myScore()}</b></span></div>
- ${isPace()?(setTimeout(()=>liveRank(APP.S.players||[]),0),'<div class="lrkw"><div class="lrkt">Live-Rangliste</div><div id="lrk" class="lrk"></div></div>'):''}
+ ${isPace()&&APP.role!=='solo'?(setTimeout(()=>liveRank(APP.S.players||[]),0),'<div class="lrkw"><div class="lrkt">Live-Rangliste</div><div id="lrk" class="lrk"></div></div>'):''}
  <div class="tbar" id="tbar" ${isPace()?'style="display:none"':''}><i id="tb" style="width:100%"></i><span id="tn"></span></div>`;}
 function playerQ(){
   const S=APP.S,qi=isPace()?APP.pq:S.qi,q=APP.qs[qi],dur=qDur(q,APP.cfg)*(isPace()?2:1);
@@ -3104,7 +3104,7 @@ function playerQ(){
   renderHint();bindQ();uiTick();
 }
 const catW=q=>[4,6,8][q.lv]||6;
-const catVis=()=>{const q=QS.q;return q.cs.map((c,i)=>i).filter(i=>!QS.pairs[i]).slice(0,catW(q));};
+const catVis=()=>{const q=QS.q;if(q.d){const s=(QS.batch||0)*4;return q.cs.map((c,i)=>i).slice(s,s+4);}return q.cs.map((c,i)=>i).filter(i=>!QS.pairs[i]).slice(0,catW(q));};
 function srtBody(el){
   const q=QS.q,vis=catVis(),ks=GO.split('').filter(k=>q.cs.some(c=>BY[c].k===k));
   const shape={M:'●',P:'⦸',W:'▲',E:'■',F:'■'};
@@ -3123,20 +3123,21 @@ function catBody(){
   const el=$('#catbody');if(!el||!QS)return;const q=QS.q,vis=catVis();QS.sel=null;
   if(q.srt)return srtBody(el);
   if(q.d){
-    el.innerHTML=`<div class="dcols"><div class="dcol dl">${vis.map(i=>`<button class="ci" data-i="${i}">${sg(q.cs[i])}</button>`).join('')}</div><div class="dcol dr">${q.pm.filter(j=>vis.includes(j)).map(j=>`<button class="dc" data-c="${q.cs[j]}">${esc(BY[q.cs[j]].s)}</button>`).join('')}</div></div>`;
+    el.innerHTML=`<div class="dcols"><div class="dcol dl">${vis.map(i=>`<button class="ci${QS.pairs[i]?' done':''}" data-i="${i}">${sg(q.cs[i])}</button>`).join('')}</div><div class="dcol dr">${q.pm.filter(j=>vis.includes(j)).map(j=>`<button class="dc${QS.pairs[j]?' done':''}" data-c="${q.cs[j]}">${esc(BY[q.cs[j]].s)}</button>`).join('')}</div></div>`;
   }else{
     el.innerHTML=`<div class="scgrid">${vis.map(i=>{const c=q.cs[i];return `<button class="ci scb" data-i="${i}"><span class="e">${SCN[c][0]}</span><span class="t">${esc(SCN[c][1])}</span></button>`;}).join('')}</div>`;
   }
   QS.selD=null;
   if(q.d){
-    el.querySelectorAll('.dc').forEach(b=>b.onclick=()=>{el.querySelectorAll('.dc.sel').forEach(x=>x.classList.remove('sel'));QS.selD=b.dataset.c;b.classList.add('sel');});
-    el.querySelectorAll('.ci').forEach(b=>b.onclick=()=>{if(QS.selD==null){toast('Erst rechts eine Beschreibung antippen');return;}QS.sel=+b.dataset.i;pickCat(QS.selD,b);});
+    el.querySelectorAll('.dc:not(.done)').forEach(b=>b.onclick=()=>{el.querySelectorAll('.dc.sel').forEach(x=>x.classList.remove('sel'));QS.selD=b.dataset.c;b.classList.add('sel');});
+    el.querySelectorAll('.ci:not(.done)').forEach(b=>b.onclick=()=>{if(QS.selD==null){toast('Erst rechts eine Beschreibung antippen');return;}QS.sel=+b.dataset.i;pickCat(QS.selD,b);});
+    if(vis.every(i=>QS.pairs[i])&&Object.keys(QS.pairs).length<q.cs.length){QS.locked=true;flo('✔ Alle 4 richtig!');setTimeout(()=>{if(QS&&QS.q===q){QS.locked=false;QS.batch=(QS.batch||0)+1;catBody();}},900);}
   }else el.querySelectorAll('.ci').forEach(b=>b.onclick=()=>openSheet(+b.dataset.i));
   renderHint();
 }
 function catHTML(q){
   if(q.srt)return `<h2>${q.srt===2?q.cs.length+' Beschreibungen den Gruppen zuordnen':q.cs.length+' Schilder nach Farbe und Form sortieren'} <small>${q.srt===2?'Text antippen, dann die passende Zeichengruppe wählen':'Schild antippen, dann die Gruppe mit passender Farbe und Form wählen'}. Es kommen nach und nach neue dazu.</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} sortiert</div><div id="catbody"></div>`;
-  if(q.d||q.sc)return `<h2>${q.cs.length} ${q.sc?'Situationen':'Beschreibungen'} und ${q.cs.length} Schilder <small>${q.d?'rechts eine Beschreibung antippen, dann links das passende Schild':'Situation antippen, dann das passende Schild wählen'}. Es kommen nach und nach neue dazu.</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div><div id="catbody"></div>`;
+  if(q.d||q.sc)return `<h2>${q.cs.length} ${q.sc?'Situationen':'Beschreibungen'} und ${q.cs.length} Schilder <small>${q.d?'rechts eine Beschreibung antippen, dann links das passende Schild':'Situation antippen, dann das passende Schild wählen'}. ${q.d?'Es sind immer 4 Schilder und 4 Beschreibungen zu sehen. Sind alle 4 richtig, kommen die nächsten 4.':'Es kommen nach und nach neue dazu.'}</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div><div id="catbody"></div>`;
   const gs=[...new Set(q.cs.map(c=>BY[c].k))].sort((a,b)=>GO.indexOf(a)-GO.indexOf(b));
   return `<h2>${q.d?q.cs.length+' Schilder und '+q.cs.length+' Beschreibungen':'Katalog mit '+q.cs.length+' Schildern'} <small>Schild antippen, dann ${q.d?'die passende Beschreibung':'den passenden Namen'} wählen</small></h2><div class="catprog"><b id="cp">0</b> von ${q.cs.length} zugeordnet</div>`
    +gs.map(k=>`<div class="cg" style="--gc:${CATS[k].col}"><h4>${CATS[k].n}</h4><div class="cgrid">${q.cs.map((c,i)=>BY[c].k===k?`<button class="ci" data-i="${i}">${sg(c)}</button>`:'').join('')}</div></div>`).join('');
@@ -3148,7 +3149,7 @@ function openSheet(i){
   if(q.d){renderHint();return;}
   let s=$('#sheet');if(!s){s=document.createElement('div');s.id='sheet';s.className='sheet';document.body.appendChild(s);}
   const names=q.cs.map((c,j)=>j).filter(j=>!QS.pairs[j]).map(j=>q.cs[j]).sort((a,b)=>mlab(q,a).localeCompare(mlab(q,b),'de'));
-  if(q.sc||q.d){const vv=catVis();const sg2=vv.map(j=>q.cs[j]).sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));
+  if(q.sc||q.d){const vv=catVis().filter(j=>!QS.pairs[j]);const sg2=vv.map(j=>q.cs[j]).sort((a,b)=>GO.indexOf(BY[a].k)-GO.indexOf(BY[b].k)||(a<b?-1:1));
     s.innerHTML=`<div class="shh"><b>Welches Schild passt zu: ${esc(q.sc?SCN[q.cs[i]][1]:BY[q.cs[i]].s)}?</b><button class="btn sm alt" id="shx">Schließen</button></div><div class="shl sgs">${sg2.map(c=>`<button data-c="${c}">${sg(c)}</button>`).join('')}</div>`;
     $('#shx').onclick=closeSheet;s.querySelectorAll('.shl button').forEach(b=>b.onclick=()=>pickCat(b.dataset.c,b));renderHint();return;}
   s.innerHTML=`<div class="shh"><b>${q.d?'Welche Beschreibung passt?':'Welcher Name passt?'}</b><button class="btn sm alt" id="shx">Schließen</button></div><div class="shl${q.d?' d':''}">${names.map(c=>`<button data-c="${c}">${esc(mlab(q,c))}</button>`).join('')}</div>`;
@@ -3531,7 +3532,7 @@ function soloStart(){
 }
 function soloGo(i){
   if(i>=APP.qs.length){APP.S={ph:'end',qi:i,ts:Date.now(),now:Date.now(),players:soloPlayers(),cfg:APP.cfg};APP.view='end';soloEnd();return;}
-  APP.S={ph:'q',qi:i,ts:Date.now(),now:Date.now(),players:soloPlayers(),cfg:APP.cfg};APP.view='q:'+i;APP.off=0;QS=null;playerQ();
+  APP.S={ph:'q',qi:i,ts:Date.now(),now:Date.now(),players:soloPlayers(),cfg:APP.cfg};APP.view='q:'+i;APP.off=0;APP.pq=i;QS=null;playerQ();
 }
 function soloEnd(){
   const nOk=Object.values(APP.res).filter(x=>x.ok).length,miss=Object.keys(APP.missed);
