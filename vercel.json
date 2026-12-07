@@ -67,6 +67,14 @@
     {
       "source": "/schilder-lobby/",
       "destination": "/schilder-lobby/Schilder_Lobby.html"
+    },
+    {
+      "source": "/marketing",
+      "destination": "/marketing/Kampagnen_Werkstatt_3D.html"
+    },
+    {
+      "source": "/marketing/",
+      "destination": "/marketing/Kampagnen_Werkstatt_3D.html"
     }
   ],
   "redirects": [
