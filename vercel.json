@@ -38,11 +38,11 @@
     },
     {
       "source": "/kampagnen-werkstatt",
-      "destination": "/kampagnen-werkstatt/Kampagnen_Werkstatt.html"
+      "destination": "/marketing/Kampagnen_Werkstatt_3D.html"
     },
     {
       "source": "/kampagnen-werkstatt/",
-      "destination": "/kampagnen-werkstatt/Kampagnen_Werkstatt.html"
+      "destination": "/marketing/Kampagnen_Werkstatt_3D.html"
     },
     {
       "source": "/kaufvertragsstoerungen",
@@ -88,5 +88,11 @@
       "destination": "/kaufvertragsstoerungen/",
       "permanent": false
     }
-  ]
+  ],
+  "functions": {
+    "api/wettbewerb.js": {
+      "includeFiles": "lib/wettbewerb/**",
+      "maxDuration": 15
+    }
+  }
 }

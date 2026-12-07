@@ -6138,7 +6138,7 @@ function lbRender(){
 const lbOhneServer=()=>`<h2>Der Wettbewerb braucht den Server</h2><p>Starte im Ordner „Kampagnen-Wettbewerb“ die Datei <b>Start-Wettbewerb.bat</b> und öffne am Lehrer-PC <b>http://localhost:8080/?leitung</b>.</p>`;
 function lbLink(){
   const ip=LB.info&&(LB.adresse||LB.info.adressen[0]);
-  const basis=ip&&/^(localhost|127\.)/.test(location.hostname)?`http://${ip}:${LB.info.port}/`:location.origin+'/';
+  const basis=ip&&/^(localhost|127\.)/.test(location.hostname)?`http://${ip}:${LB.info.port}/`:location.origin+location.pathname;
   return basis+'?wett='+LB.code;
 }
 function lbRangliste(a){
@@ -7604,6 +7604,34 @@ lbSpiel=function(a){
   const karte=`<section class="lb-karte ch-urteil" data-m="lage"><h3>🔍 Eure letzte Auswertung (Runde ${v.q}: ${v.punkte.gesamt} Punkte)</h3><details><summary>Was war gut, was schlecht?</summary>${v.urteil.map(x=>`<p class="ch-${x.a}">${CH_ZEICHEN[x.a]} <b>${x.b}:</b> ${lbEsc(x.t)}</p>`).join('')}</details></section>`;
   return chNachlese(a).replace('<div class="lb-karten">',karte+'<div class="lb-karten">');
 };
+/* ---------- Online-Betrieb (Vercel): Die Spielleitung meldet sich mit dem Lehrerpasswort an ---------- */
+const OL={pw:''}; try{ OL.pw=sessionStorage.getItem('kwPw')||''; }catch(e){}
+const olZuHause=()=>/^(localhost|127\.)/.test(location.hostname);
+const olApiBasis=lbApi;
+lbApi=function(a,body){ return olApiBasis(a,OL.pw&&(a==='neu'||a==='spiele')?Object.assign({pw:OL.pw},body):body); };
+const olNeuBasis=lbNeu;
+lbNeu=function(){
+  if(!olZuHause()){
+    if(!LB.info){ if(!OL.laedt){ OL.laedt=true; lbInfo().then(()=>{ OL.laedt=false; }); } return '<p>Verbinde …</p>'; }
+    if(LB.info.online&&!OL.pw) return `<h2>👩‍🏫 Anmeldung der Lehrkraft</h2><p>Nur mit dem Lehrerpasswort kann man ein Spiel anlegen oder fortsetzen.</p><p><input type="password" id="olPw" autocomplete="current-password" placeholder="Lehrerpasswort"> <button class="btn" data-ol="an">Anmelden</button></p><p><button class="tbtn" data-ol="schueler">Ich spiele nur mit</button></p>`;
+  }
+  return olNeuBasis();
+};
+const olLeitungBasis=lbLeitung;
+lbLeitung=function(a){ const h=olLeitungBasis(a); return olZuHause()?h:h.replace('Die Geräte müssen im selben Netzwerk wie dieser PC sein.','Die Geräte brauchen nur eine Internetverbindung.'); };
+const olBeitrittBasis=lbBeitritt;
+lbBeitritt=function(){ return olBeitrittBasis()+(olZuHause()?'':'<p><button class="tbtn" data-ol="lehrkraft">👩‍🏫 Ich bin Lehrkraft</button></p>'); };
+async function olAnmelden(){
+  const pw=(document.getElementById('olPw')||{}).value||''; if(!pw) return;
+  try{ await olApiBasis('anmelden',{pw}); OL.pw=pw; try{ sessionStorage.setItem('kwPw',pw); }catch(e){} LB.spiele=null; LB.roh=''; if(document.activeElement) document.activeElement.blur(); lbRender(); }
+  catch(e){ toast(e.message); }
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ol]'); if(!b) return;
+  if(b.dataset.ol==='an') olAnmelden();
+  else { LB.host=b.dataset.ol==='lehrkraft'; Object.assign(LB,{ans:null, roh:'', fehler:''}); if(LB.host){ LB.code=''; LB.pid=''; lbInfo(); } lbMerken(); lbRender(); }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='olPw') olAnmelden(); });
 (function roomInit(){
   const prm=new URLSearchParams(location.search), code=(prm.get('raum')||'').toUpperCase();
   if(prm.has('live')){ liveBoot(prm); return; }
