@@ -6327,7 +6327,7 @@ setTimeout(()=>{
   const code=(p.get('wett')||'').toUpperCase();
   if(code && alt.code!==code) alt={};
   Object.assign(LB,{code:code||alt.code||'', pid:alt.pid||'', hk:alt.hk||'', host:alt.test?!!alt.host:p.has('leitung')||!!alt.host, test:!!alt.test, testPid:alt.testPid||''});
-  if(code||p.has('leitung')){ if(LB.host) lbInfo(); lbOpen(true); }
+  if(code||p.has('leitung')||p.has('wett')){ if(LB.host) lbInfo(); lbOpen(true); }
 },80);
 /* ---------- Verhandlung mit den Parodie-Werbegesichtern (läuft im Browser und auf dem Server) ---------- */
 const VH_STAR={
@@ -7613,7 +7613,7 @@ const olNeuBasis=lbNeu;
 lbNeu=function(){
   if(!olZuHause()){
     if(!LB.info){ if(!OL.laedt){ OL.laedt=true; lbInfo().then(()=>{ OL.laedt=false; }); } return '<p>Verbinde …</p>'; }
-    if(LB.info.online&&!OL.pw) return `<h2>👩‍🏫 Anmeldung der Lehrkraft</h2><p>Nur mit dem Lehrerpasswort kann man ein Spiel anlegen oder fortsetzen.</p><p><input type="password" id="olPw" autocomplete="current-password" placeholder="Lehrerpasswort"> <button class="btn" data-ol="an">Anmelden</button></p><p><button class="tbtn" data-ol="schueler">Ich spiele nur mit</button></p>`;
+    if(LB.info.online&&LB.info.passwort&&!OL.pw) return `<h2>👩‍🏫 Anmeldung der Lehrkraft</h2><p>Nur mit dem Lehrerpasswort kann man ein Spiel anlegen oder fortsetzen.</p><p><input type="password" id="olPw" autocomplete="current-password" placeholder="Lehrerpasswort"> <button class="btn" data-ol="an">Anmelden</button></p><p><button class="tbtn" data-ol="schueler">Ich spiele nur mit</button></p>`;
   }
   return olNeuBasis();
 };
