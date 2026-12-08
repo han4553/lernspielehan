@@ -927,6 +927,38 @@ pre{white-space:pre-wrap;background:#f4f8fc;border-radius:10px;padding:14px;font
 @media (max-width:820px){.ed .wb-grid{grid-template-columns:minmax(0,1fr)}}
 #lbEditor .card.ed{padding:12px}#lbEditor .lb-box{padding:10px}
 </style>
+<style id="handy-und-zuschauen">
+/* Lehrkraft schaut zu */
+.lb-als{border:1px solid #c9d3e6;background:#eef3ff;color:#1d2433;border-radius:999px;padding:4px 10px;margin-left:6px;font:inherit;font-size:.85rem;min-height:32px;cursor:pointer}
+.lb-zs-leiste{position:sticky;top:-10px;z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#fff3c4;color:#1d2433;border:2px solid #f0a500;border-radius:12px;padding:8px 12px;margin:0 0 12px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.lb-zs-leiste .btn{margin:0}
+.ig-seite{max-width:min(1100px,94vw);margin:0 auto;font-size:clamp(1rem,1.9vw,1.6rem);line-height:1.4;color:#fff}
+.ig-seite h2{font-size:clamp(1.4rem,3.4vw,2.8rem);margin:.2em 0 .6em}
+.ig-seite>p:last-child{margin-top:1em;opacity:.92}
+.ig-text{font-size:1.15em;max-width:900px;margin:0 auto}
+.ig-ablauf{text-align:left;max-width:950px;margin:0 auto;padding-left:1.4em}
+.ig-ablauf li{margin:.55em 0;animation:prHoch .5s ease both}
+.ig-ablauf b{color:#ffd166}
+.ig-karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6em;text-align:left}
+.ig-karten>div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:.6em .8em}
+.ig-karten b{display:block;color:#ffd166;font-size:1.05em}
+.ig-karten span{display:block;font-size:.85em;opacity:.92}
+@media (max-width:600px){.ig-seite{font-size:.95rem}.ig-karten{grid-template-columns:1fr}.ig-punkte{grid-template-columns:1fr 1fr}.ig-text{font-size:1.05em}}
+.lb-zs-leiste select{flex:1 1 220px;min-height:40px;border-radius:10px;border:1px solid #c9a227;padding:6px;font:inherit}
+.lb-als-team{margin:0 0 4px;font-size:1rem;background:#fff;border-color:#9fb3d9}
+#lbOverlay.lb-zuschauen .lb-zs-inhalt{pointer-events:none;user-select:none}
+/* Handy */
+@media (max-width:700px),(pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{font-size:16px!important}
+  button,.btn,.tbtn,select{min-height:40px}
+  html,body{-webkit-text-size-adjust:100%}
+  #lbOverlay,#lbEditor,#mgOverlay{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+}
+@media (max-width:480px){
+  .lb-zs-leiste{font-size:.9rem}
+  .lb-zs-leiste .btn{width:100%}
+}
+</style>
 </head>
 <body>
 
@@ -6027,6 +6059,20 @@ function lbCockpit(a){
 }
 
 /* ----- Präsentation wie eine kleine Sendung ----- */
+/* ----- Intro: Aufgabe, Ablauf, Rollen, Punkte ----- */
+function igAblaufSeiten(a){
+  const p=a.produkt;
+  return [
+    `<div class="ig-seite"><p class="pr-klein">Eure Aufgabe</p><h2>Ihr seid das Marketing-Team eines jungen Unternehmens</h2><p class="ig-text">Ihr bringt <b>${lbEsc(p.n)}</b> auf den Markt und kämpft gegen die Platzhirsche und gegen die anderen Teams um Kundschaft. Ihr gestaltet das Produkt, legt den Preis fest, plant Werbung und Verkauf und behaltet dabei die Kosten im Blick. Ziel: nach ${a.quartale} Runden die meisten Punkte haben.</p></div>`,
+    `<div class="ig-seite"><h2>🔁 So läuft jede Runde ab</h2><ol class="ig-ablauf">
+      <li style="animation-delay:.2s"><b>Lage lesen:</b> Was wünschen sich die Leute? Was machen die Konkurrenten? Wie viel Budget habt ihr?</li>
+      <li style="animation-delay:.6s"><b>Missionen erledigen:</b> Jede Runde kommt eine neue Aufgabe dazu (Design, Preis, Werbung, Verkauf …). Jede Rolle kümmert sich um ihren Teil.</li>
+      <li style="animation-delay:1s"><b>Absprechen:</b> Redet miteinander oder schreibt im Team-Chat. Alle müssen zustimmen.</li>
+      <li style="animation-delay:1.4s"><b>Abgeben:</b> Die Teamleitung schreibt die Begründung und gibt ab. Ihr habt ${a.minuten||12} Minuten je Runde.</li>
+      <li style="animation-delay:1.8s"><b>Marktschau:</b> Der Markt reagiert. In der Sendung seht ihr, was bei allen Teams gut und was schlecht lief.</li></ol></div>`,
+    `<div class="ig-seite"><h2>👥 Eure Rollen</h2><div class="ig-karten">${Object.entries(a.rollen).map(([k,n])=>`<div><b>${n}</b><span>${LB_AUFGABE[k]}</span></div>`).join('')}</div><p>Die Rollen werden nach eurer Teamgröße verteilt. Bei 4 Personen übernimmt die Teamleitung auch das Controlling. Nur gemeinsam habt ihr alle Infos.</p></div>`,
+    `<div class="ig-seite"><h2>🏆 So bekommt ihr Punkte</h2><div class="ig-karten ig-punkte"><div><b>Aufgabe</b><span>Wie gut ihr die neue Mission der Runde löst</span></div><div><b>Design</b><span>Trefft ihr den Geschmack der Kundschaft?</span></div><div><b>Markt</b><span>Euer Marktanteil</span></div><div><b>Gewinn</b><span>Was nach allen Kosten übrig bleibt</span></div><div><b>Ruf</b><span>Euer Image bei der Kundschaft</span></div><div><b>Quiz &amp; Team</b><span>Wissen im Quiz und gute Zusammenarbeit</span></div></div><p>Billig allein reicht nicht, teuer allein auch nicht. Gewinnt, wer klug entscheidet und gut begründet.</p></div>`];
+}
 function lbSeiten(a){
   const nr=a.show.nr, b=a.bericht, bild=BL.dreh[a.los-1][0], p=a.produkt, m=a.markt;
   const balken=liste=>`<div class="pr-balken">${liste.map(([n,v,eigen],i)=>`<div style="animation-delay:${i*.25}s"><span>${lbEsc(n)}</span><i class="${eigen?'eigen':''}" style="width:${Math.max(3,v/Math.max(...liste.map(x=>x[1]))*100)}%;animation-delay:${.2+i*.25}s"></i><b>${zahl(v,1)} %</b></div>`).join('')}</div>`;
@@ -6038,7 +6084,7 @@ function lbSeiten(a){
     `<div class="pr-titel"><p class="pr-klein">Die Geschichte dahinter</p><h2>${geschichte(a.los)[0]}</h2><p class="pr-story">${geschichte(a.los)[1]}</p></div>`,
     `<h2>Die neuen Herausforderer</h2><div class="pr-teams">${a.teams.map((t,i)=>`<div style="animation-delay:${i*.35}s"><b>${lbEsc(t.name)}</b><span>${t.mitglieder.map(x=>lbEsc(x.name)).join(', ')}</span></div>`).join('')}</div>`,
     ...(a.wunsch.length?[`<h2>💬 Das wünschen sich die Leute gerade</h2>${stimmen(a.wunsch)}<p>Hört genau hin und passt euer Produkt im 3D-Editor an.</p>`]:[]),
-    `<h2>So funktioniert’s</h2><div class="pr-zahlen"><div><b>1.</b><span>Jede Person übernimmt Rollen</span></div><div><b>2.</b><span>Ihr entscheidet gemeinsam, die Teamleitung gibt ab</span></div><div><b>3.</b><span>Der Markt reagiert, alle sehen die Nachrichten</span></div></div>`,
+    ...igAblaufSeiten(a),
     ...(a.tutorial?[tuNeuSeite(1)]:[]),
     `<div class="pr-titel"><h1>Los geht’s!</h1><p>Quartal 1 beginnt.</p></div>`];
   if(!b) return ['<h2>…</h2>'];
@@ -6060,7 +6106,7 @@ function lbSeiten(a){
 }
 function lbShowRender(){
   const a=LB.ans, o=document.getElementById('lbShow');
-  if(!a||!a.show||!a.show.aktiv||!document.getElementById('lbOverlay')){ if(o) o.remove(); LB.showKey=''; return; }
+  if(!a||LB.als||!a.show||!a.show.aktiv||!document.getElementById('lbOverlay')){ if(o) o.remove(); LB.showKey=''; return; }
   const seiten=lbSeiten(a), i=Math.min(a.show.seite,seiten.length-1), key=a.code+':'+a.show.nr+':'+i+':'+(a.bericht?1:0);
   if(key===LB.showKey&&o) return;
   LB.showKey=key;
@@ -6079,7 +6125,7 @@ async function lbApi(a,body){
 const lbMerken=()=>{ try{ sessionStorage.setItem('kwWett',JSON.stringify({code:LB.code,pid:LB.pid,hk:LB.hk,host:LB.host,test:LB.test,testPid:LB.testPid})); }catch(e){} };
 function lbOpen(auf){
   let o=document.getElementById('lbOverlay');
-  if(!auf){ clearInterval(LB.timer); LB.timer=0; if(o) o.remove(); const c=document.getElementById('lbCountdown'); if(c) c.remove(); const tl=document.getElementById('lbTestLeiste'); if(tl) tl.remove(); const s=document.getElementById('lbShow'); if(s) s.remove(); LB.showKey=''; return; }
+  if(!auf){ LB.als=''; clearInterval(LB.timer); LB.timer=0; if(o) o.remove(); const c=document.getElementById('lbCountdown'); if(c) c.remove(); const tl=document.getElementById('lbTestLeiste'); if(tl) tl.remove(); const s=document.getElementById('lbShow'); if(s) s.remove(); LB.showKey=''; return; }
   if(!o){ o=document.createElement('div'); o.id='lbOverlay'; o.className='noprint'; document.body.appendChild(o); }
   LB.roh=''; lbRender();
   if(!LB.timer) LB.timer=setInterval(lbPoll,2000);
@@ -6088,11 +6134,11 @@ function lbOpen(auf){
 async function lbPoll(){
   lbUhr();
   if(!LB.code||(!LB.pid&&!LB.hk)) return;
-  try{ lbNimm(await lbApi(LB.host?'h_status':'status')); }
+  try{ lbNimm(await lbApi(LB.host?(LB.als?'h_als':'h_status'):'status',LB.host&&LB.als?(LB.als.startsWith('t:')?{team:LB.als.slice(2)}:{name:LB.als.slice(2)}):undefined)); }
   catch(e){ if(LB.fehler!==e.message){ LB.fehler=e.message; LB.roh=''; lbRender(); } }
 }
 function lbNimm(ans){
-  if(LB.host?!ans.lehrer:!ans.ich) return;
+  if(LB.host&&!LB.als?!ans.lehrer:!ans.ich) return;
   const war=LB.fehler; LB.fehler=''; LB.versatz=ans.jetzt-Date.now(); LB.ans=ans;
   const roh=JSON.stringify(Object.assign({},ans,{jetzt:0}));
   if(roh===LB.roh&&!war){ return; }
@@ -6125,15 +6171,26 @@ function lbRender(){
   const y=o.scrollTop, a=LB.ans;
   let h;
   if(!/^https?:/.test(location.protocol)) h=lbOhneServer();
+  else if(LB.host&&LB.als) h=lbZuschau(a);
   else if(LB.host) h=a?lbLeitung(a):lbNeu();
   else if(!LB.pid) h=lbBeitritt();
   else h=a?(a.ich.team?(a.phase==='lobby'?lbWarten(a):a.phase==='spiel'?lbSpiel(a):lbEnde(a)):lbTeamWahl(a)):'<p>Verbinde …</p>';
   o.innerHTML=`<div class="lb-box"><div class="sp-kopf"><b>🏆 Team-Wettbewerb${a?' · Runde '+a.code+' · '+lbEsc(a.produkt.n):''}</b><button class="tbtn" data-lb="zu">✕ Schließen</button></div>${LB.fehler?`<p class="lb-fehler">⚠️ ${lbEsc(LB.fehler)} <button class="tbtn" data-lb="raus">Neu anmelden</button></p>`:''}${h}</div>`;
+  o.classList.toggle('lb-zuschauen',!!(LB.host&&LB.als));
   o.scrollTop=y;
   const q=document.getElementById('lbQR'); if(q) q.appendChild(qrCanvas(q.dataset.link,260));
   tuStufen();
   lbShowRender();
   lbUhr();
+}
+/* Lehrkraft schaut sich die Ansicht einer Schülerin / eines Schülers an (nur ansehen) */
+function lbZuschau(a){
+  const wer=a&&a.ich?(LB.als.startsWith('t:')?'Team '+lbEsc(a.meinTeam?a.meinTeam.name:'')+' ('+lbEsc(a.ich.name)+')':lbEsc(a.ich.name)+(a.meinTeam?' · Team '+lbEsc(a.meinTeam.name):'')):'…';
+  const opt=a?a.teams.map(t=>`<optgroup label="${lbEsc(t.name)}"><option value="t:${t.id}" ${LB.als==='t:'+t.id?'selected':''}>👥 ganzes Team ${lbEsc(t.name)}</option>${t.mitglieder.filter(p=>!/^🤖/.test(p.name)).map(p=>`<option value="p:${lbEsc(p.name)}" ${LB.als==='p:'+p.name?'selected':''}>👤 ${lbEsc(p.name)} – ${p.rollen.map(r=>a.rollen[r]).join(', ')}</option>`).join('')}</optgroup>`).join('')+(a.ohneTeam||[]).map(n=>`<option value="p:${lbEsc(n)}" ${LB.als==='p:'+n?'selected':''}>👤 ${lbEsc(n)} (ohne Team)</option>`).join(''):'';
+  const leiste=`<div class="lb-zs-leiste"><span>👀 Du siehst, was <b>${wer}</b> gerade sieht. Nur ansehen.</span>${opt?`<select id="lbAlsWahl" aria-label="Ansicht wechseln">${opt}</select>`:''}<button class="btn" data-lb="alszu">⬅ Zurück zur Lehreransicht</button></div>`;
+  if(!a||!a.ich) return leiste+'<p>Lade die Ansicht …</p>';
+  const inhalt=a.ich.team?(a.phase==='lobby'?lbWarten(a):a.phase==='spiel'?lbSpiel(a):lbEnde(a)):lbTeamWahl(a);
+  return leiste+`<div class="lb-zs-inhalt">${inhalt}</div>`;
 }
 const lbOhneServer=()=>`<h2>Der Wettbewerb braucht den Server</h2><p>Starte im Ordner „Kampagnen-Wettbewerb“ die Datei <b>Start-Wettbewerb.bat</b> und öffne am Lehrer-PC <b>http://localhost:8080/?leitung</b>.</p>`;
 function lbLink(){
@@ -6178,8 +6235,8 @@ function lbMarkt(a){
     <p class="sp-legende">${namen.map((n,i)=>`<span><i style="background:${farbe(i)}"></i>${lbEsc(n)}</span>`).join('')}</p>`;
 }
 function lbTeamListe(a,wahl){
-  return `<div class="lb-teams">${a.teams.map(t=>`<div class="lb-team"><b>${lbEsc(t.name)}</b>${a.phase==='spiel'?(t.abgegeben?' <span class="auf">✔ abgegeben</span>':' <span>… überlegt</span>'):''}
-    <ul>${t.mitglieder.map(p=>`<li>${lbEsc(p.name)}${LB.host&&a.phase==='lobby'?` <button class="lb-x" data-lb="entf:${lbEsc(p.name)}" title="entfernen">✕</button>`:''}<small>${p.rollen.map(r=>a.rollen[r]).join(', ')}</small></li>`).join('')}</ul>
+  return `<div class="lb-teams">${a.teams.map(t=>`<div class="lb-team">${LB.host&&!LB.als?`<button class="lb-als lb-als-team" data-lb="als:t:${t.id}" title="Ansicht dieses Teams ansehen">👀 <b>${lbEsc(t.name)}</b></button>`:`<b>${lbEsc(t.name)}</b>`}${a.phase==='spiel'?(t.abgegeben?' <span class="auf">✔ abgegeben</span>':' <span>… überlegt</span>'):''}
+    <ul>${t.mitglieder.map(p=>`<li>${LB.host&&!LB.als&&!/^🤖/.test(p.name)?`<button class="lb-als" data-lb="als:p:${lbEsc(p.name)}" title="Ansicht dieser Person ansehen">👀 ${lbEsc(p.name)}</button>`:lbEsc(p.name)}${LB.host&&a.phase==='lobby'?` <button class="lb-x" data-lb="entf:${lbEsc(p.name)}" title="entfernen">✕</button>`:''}<small>${p.rollen.map(r=>a.rollen[r]).join(', ')}</small></li>`).join('')}</ul>
     ${wahl&&(!a.ich.team||a.ich.team!==t.id)?`<button class="tbtn" data-lb="join:${t.id}">Diesem Team beitreten</button>`:''}</div>`).join('')||'<p class="hint">Noch keine Teams.</p>'}</div>`;
 }
 function lbLeitung(a){
@@ -6206,7 +6263,7 @@ function lbTeamWahl(a){
 }
 function lbWarten(a){
   const t=a.teams.find(x=>x.id===a.ich.team);
-  return `<h2>Team ${lbEsc(t.name)}</h2><p>Verteilt eure Rollen. Tippt eine Rolle an, um sie zu übernehmen. Jede Person hat eigene Aufgaben. Ein Team hat höchstens fünf Personen; freie Rollen werden beim Start auf euch verteilt.</p>
+  return `<h2>Team ${lbEsc(t.name)}</h2><p>Die Rollen werden automatisch nach eurer Teamgröße verteilt (bei 4 Personen übernimmt die Teamleitung auch Controlling). Wollt ihr tauschen? Tippt die Rolle an, die ihr haben möchtet: Ihr tauscht dann mit der Person, die sie gerade hat. Ein Team hat höchstens fünf Personen.</p>
     <div class="lb-rollen">${Object.entries(a.rollen).map(([k,n])=>{ const wer=t.mitglieder.filter(p=>p.rollen.includes(k)).map(p=>p.name); return `<button class="${a.ich.rollen.includes(k)?'on':''}" data-lb="rolle:${k}"><b>${n}</b><span>${LB_AUFGABE[k]}</span><em>${wer.length?lbEsc(wer.join(', ')):'noch frei'}</em></button>`; }).join('')}</div>
     <h3>Alle Teams</h3>${lbTeamListe(a,true)}<p class="status">⏳ Warte, bis die Lehrkraft den Wettbewerb startet.</p>`;
 }
@@ -6271,12 +6328,14 @@ function lbEnde(a){
 }
 
 /* ----- Eingaben ----- */
+document.addEventListener('change',e=>{ if(e.target.id==='lbAlsWahl'&&e.target.value){ LB.als=e.target.value; Object.assign(LB,{ans:null,roh:'',fehler:''}); lbRender(); lbPoll(); } });
 document.addEventListener('click',async e=>{
   if(e.target.closest('[data-lbauf]')){ if(typeof blOverlay==='function') blOverlay(false); LB.host=LB.host||(!LB.pid&&/^(localhost|127\.)/.test(location.hostname)); if(LB.host) lbInfo(); lbOpen(true); return; }
   const b=e.target.closest('[data-lb]'); if(!b) return;
   const i=b.dataset.lb.indexOf(':'), cmd=i<0?b.dataset.lb:b.dataset.lb.slice(0,i), x=i<0?'':b.dataset.lb.slice(i+1);
   const wert=id=>(document.getElementById(id)||{}).value||'';
   if(cmd==='zu') lbOpen(false);
+  else if(cmd==='als'||cmd==='alszu'){ LB.als=cmd==='als'?x:''; Object.assign(LB,{ans:null,roh:'',fehler:''}); lbRender(); lbPoll(); }
   else if(cmd==='raus'){ LB.spiele=null; Object.assign(LB,{ans:null,pid:'',hk:'',roh:'',fehler:'',test:false,testPid:''}); if(!LB.host&&/^(localhost|127\.)/.test(location.hostname)) LB.host=true; if(LB.host) LB.code=''; lbMerken(); lbRender(); }
   else if(cmd==='neu'){
     try{ const r=await lbApi('neu',lbNeuDaten()); LB.code=r.code; LB.hk=r.hk; lbMerken(); lbPoll(); }catch(err){ toast(err.message); } }
@@ -7188,7 +7247,7 @@ function stFirma(a){
 const ST_KURZ_QUARTAL=['data-film','Die Nachrichten zu Quartal','data-bh="vorf"','Litfaßsäule','Frisch auf Instagram','Die Analyse','pr-rang','Denkpause','Auswertung in der Klasse','Siegerinterview','pr-sieg','data-urteil','fi-level','class="krise"'];
 const stSeitenBasis=lbSeiten;
 lbSeiten=function(a){
-  if(!a.show.nr) return [fiIntro(a.los,a.gebiet,a.produkt.n,a.markt.c.map(c=>c[0]),a.teams.map(t=>t.name)), stSituation(a), ...stKonk(a).map((k,i)=>stKonkSeite(k,i+1)), stFirma(a), fiLevel(1,a.quartale)];
+  if(!a.show.nr) return [fiIntro(a.los,a.gebiet,a.produkt.n,a.markt.c.map(c=>c[0]),a.teams.map(t=>t.name)), stSituation(a), ...stKonk(a).map((k,i)=>stKonkSeite(k,i+1)), stFirma(a), ...igAblaufSeiten(a), fiLevel(1,a.quartale)];
   const seiten=stSeitenBasis(a); if(a.lang) return seiten;
   const kurz=seiten.filter(s=>ST_KURZ_QUARTAL.some(m=>s.includes(m)));
   return kurz.length?kurz:seiten;
@@ -7527,7 +7586,7 @@ function chWissen(a){
   return bloecke.join('')||'<div class="ch-info"><p>Du bekommst keine Geheiminfos: Frag die anderen, halte die Zeit im Blick und fasse zusammen.</p></div>';
 }
 function chRueckmeldung(v,nr){
-  return `<div class="ch-ergebnis"><h4>Versuch ${nr}: ${chSterne(v.sterne)} <em>${v.punkte} Punkte</em></h4>${v.stimmen.map(s=>`<div class="stimme">${gesicht(s.p)}<div class="blase">${chSterne(s.sterne,3)}<br>${s.text}</div></div>`).join('')}<p class="${v.teile.kosten?'auf':'ab'}">${v.teile.kosten?'✅ Kostengrenze eingehalten':'❌ Zu teuer in der Herstellung'}</p></div>`;
+  return `<div class="ch-ergebnis"><h4>Versuch ${nr}: ${chSterne(v.sterne)} <em>${v.punkte} Punkte</em></h4>${(v.stimmen||[]).map(s=>`<div class="stimme">${gesicht(s.p)}<div class="blase">${chSterne(s.sterne,3)}<br>${s.text}</div></div>`).join('')}<p class="${v.teile&&v.teile.kosten?'auf':'ab'}">${v.teile&&v.teile.kosten?'✅ Kostengrenze eingehalten':'❌ Zu teuer in der Herstellung'}</p></div>`;
 }
 function chKarte(a){
   const c=a.meinTeam.challenge; if(!c) return '';
