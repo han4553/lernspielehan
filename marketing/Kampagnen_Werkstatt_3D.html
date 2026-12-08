@@ -544,7 +544,6 @@ pre{white-space:pre-wrap;background:#f4f8fc;border-radius:10px;padding:14px;font
 .lb-rollen button{text-align:left;border:2px solid #d8dfea;border-radius:14px;background:#fff;color:#1d2433;padding:10px 14px;cursor:pointer;font:inherit}
 .lb-rollen button.on{border-color:#f0a500;background:#fff7e0}
 .lb-rollen span{display:block;font-size:.85rem;color:#5c6679}.lb-rollen em{font-weight:700;font-style:normal}
-.lb-rolle-info{text-align:left;border:2px solid #9fd4ae;border-radius:14px;background:#effaf2;color:#1d2433;padding:10px 14px}
 .lb-fehler{background:#fff4f4;border:2px solid #f3b4b4;border-radius:10px;padding:8px 12px}
 .lb-knapp{color:#b91c1c}
 @media print{#lbOverlay,#lbKnopf{display:none!important}}
@@ -933,29 +932,6 @@ pre{white-space:pre-wrap;background:#f4f8fc;border-radius:10px;padding:14px;font
 .lb-als{border:1px solid #c9d3e6;background:#eef3ff;color:#1d2433;border-radius:999px;padding:4px 10px;margin-left:6px;font:inherit;font-size:.85rem;min-height:32px;cursor:pointer}
 .lb-zs-leiste{position:sticky;top:-10px;z-index:6;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#fff3c4;color:#1d2433;border:2px solid #f0a500;border-radius:12px;padding:8px 12px;margin:0 0 12px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .lb-zs-leiste .btn{margin:0}
-.sz-karte{border-left:6px solid #3a5bd9}.sz-karte.sz-billig{border-left-color:#e08a00}.sz-karte.sz-premium{border-left-color:#7b3fbf}.sz-karte.sz-kopie{border-left-color:#2a8a8a}
-.sz-auftrag{font-style:italic;background:#f6f8ff;border-radius:10px;padding:8px 10px}
-.sz-check{list-style:none;padding:0;margin:6px 0}.sz-check li{padding:3px 0}.sz-check li.nein{color:#8a4b00}
-.sz-chip{display:inline-block;font-size:.8rem;background:#eef2f8;border-radius:999px;padding:2px 8px;margin-left:6px}
-.sz-reflex{background:#fff7d6;border-radius:12px;padding:8px 14px;margin:10px 0}
-.af-teil{border:2px solid #e3e8f0;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}
-.af-teil.mein{border-color:#3a5bd9;background:#f6f8ff}.af-teil.ok{border-color:#2e9e5b;background:#f1fbf4}.af-teil.falsch.mein{border-color:#d9534f}
-.af-kopf{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0 0 4px}.af-kopf span{color:#5c6679;font-size:.9rem}
-.af-frage{margin:0 0 6px;font-weight:600}.af-info{background:#fff7d6;border-radius:8px;padding:6px 8px;margin:6px 0}
-.af-teil textarea,.af-teil select,.af-zahl input{width:100%;box-sizing:border-box;border:1px solid #c9d3e6;border-radius:8px;padding:8px;font:inherit}
-.af-zahl{display:flex;gap:6px;align-items:center}.af-zahl input{max-width:180px}
-.af-tipp{color:#a12a2a;margin:6px 0}.af-antwort{margin:0;color:#1d2433}.af-teil .btn{margin-top:8px}
-.lb-rollen-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.lb-rollen-chips .tbtn{display:flex;flex-direction:column;align-items:flex-start}.lb-rollen-chips small{font-size:.75rem;color:#5c6679}.lb-rollen-chips .on{background:#3a5bd9;color:#fff}.lb-rollen-chips .on small{color:#dfe6ff}
-.sa-daten{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
-.sa-daten>div{background:#f2f5fb;border-radius:10px;padding:8px 10px}.sa-daten b{display:block;font-size:1.15rem}.sa-daten span{font-size:.85rem;color:#5c6679}
-.sa-frage{border-top:1px solid #e3e8f0;padding:8px 0}.sa-frage.ok{background:#f1fbf4}
-.sa-opt{display:flex;flex-wrap:wrap;gap:6px}.sa-opt .on{background:#2e9e5b;color:#fff;border-color:#2e9e5b}.sa-opt .nein{background:#fde8e8;border-color:#d9534f}
-.sa-rm{margin:6px 0 0}
-.ab-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0}
-.ab-entwurf{border:2px solid #d8dfea;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;background:#fff}
-.ab-entwurf img,.ab-leer{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#eef2f8;display:grid;place-items:center;font-size:2rem}
-.ab-entwurf.gewaehlt{border-color:#3a5bd9}.ab-entwurf.sieger{border-color:#f0a500;box-shadow:0 0 0 3px #ffe7a3}
-.ab-entwurf .btn{width:100%;margin:4px 0 0}
 .ig-seite{max-width:min(1100px,94vw);margin:0 auto;font-size:clamp(1rem,1.9vw,1.6rem);line-height:1.4;color:#fff}
 .ig-seite h2{font-size:clamp(1.4rem,3.4vw,2.8rem);margin:.2em 0 .6em}
 .ig-seite>p:last-child{margin-top:1em;opacity:.92}
@@ -5961,7 +5937,7 @@ function lbEditorOpen(){
   if(roh&&S.dev!==LB.dev) S.dev.design=Object.assign(wbLeer(),JSON.parse(JSON.stringify(roh)));
   const o=document.body.appendChild(Object.assign(document.createElement('div'),{id:'lbEditor',className:'noprint'}));
   const darf=a.ich.rollen.includes('produkt')&&!a.meinTeam.abgegeben;
-  o.innerHTML=`<div class="lb-box">${wbBlock().replace(/<button class="ed-use"[^<]*<\/button>/,'')}<div class="ed-fuss">${LB.ans&&LB.ans.meinTeam&&LB.ans.meinTeam.entwuerfe?'<button class="btn" data-edlb="einreichen">✔ Meinen Entwurf einreichen</button>':darf?'<button class="btn" data-edlb="nehmen">✔ Design für unser Team übernehmen</button>':'<p class="hint">Probiere ruhig aus. Übernehmen kann „Produkt & Einkauf“.</p>'}<button class="btn ghost" data-edlb="zu">Schließen</button></div></div>`;
+  o.innerHTML=`<div class="lb-box">${wbBlock().replace(/<button class="ed-use"[^<]*<\/button>/,'')}<div class="ed-fuss">${darf?'<button class="btn" data-edlb="nehmen">✔ Design für unser Team übernehmen</button>':'<p class="hint">Probiere ruhig aus. Übernehmen kann „Produkt & Einkauf“.</p>'}<button class="btn ghost" data-edlb="zu">Schließen</button></div></div>`;
   WB.los=0; WB.tab='bau'; WB.bauplan=false; WB.auto=false; wbInit().then(()=>{ WB.tab=WB.tab==='teile'?'bau':WB.tab; wbPanel(); });
 }
 function lbEditorZu(){
@@ -5973,11 +5949,6 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-edlb]'); if(!b) return;
   if(b.dataset.edlb==='oeffnen') lbEditorOpen();
   else if(b.dataset.edlb==='zu') lbEditorZu();
-  else if(b.dataset.edlb==='einreichen'){
-    if(!WB.modelle[S.los]) return;
-    const w=edPaket();
-    lbEditorZu(); lbTu('entwurf',{design:w}).then(r=>{ if(r){ toast('Entwurf eingereicht. Jetzt abstimmen!'); LB.mission='abstimmen'; (LB.besucht=LB.besucht||{}).abstimmen=true; LB.roh=''; lbRender(); } });
-  }
   else if(b.dataset.edlb==='nehmen'){
     if(!WB.modelle[S.los]) return;
     const w=edPaket();
@@ -5986,21 +5957,21 @@ document.addEventListener('click',e=>{
 });
 /* ---------- Sanfter Einstieg: Funktionen Quartal für Quartal, Aufgabenliste je Person ---------- */
 const TU_NEU={
-  1:['Situationsanalyse',['Wer sind wir, was wollen wir, welches Produkt haben wir?','Wo wollen wir rein, und wer ist die Konkurrenz?','Jede Rolle hat eigene Infos und beantwortet eine Frage']],
-  2:['Marktforschung',['Jede Rolle nutzt ein anderes Werkzeug: Passanten, Konkurrenz, Testkauf, Marktdaten','Die Teamleitung fasst die Erkenntnisse zusammen']],
-  3:['Strategie',['Zielgruppe, Produktversion und Vertriebsweg wählen','Den Verkaufspreis festlegen','Alles muss zu eurem Strategie-Auftrag passen']],
-  4:['Produktdesign',['Jede Person gestaltet einen eigenen Entwurf im 3D-Editor','Das Team stimmt ab, welcher Entwurf euer Produkt wird']],
-  5:['Menge und Preis',['Produktionsmenge bestellen','Preis bei Bedarf nachjustieren']],
-  6:['Werbung',['Werbekanäle wählen','Slogan erfinden']],
-  7:['Instagram',['Einen eigenen Post gestalten','Werbung kennzeichnen']],
-  8:['Vertrieb und Kalkulation',['Verkaufsort und Außendienst wählen','Den Preis durchrechnen']],
-  9:['Werbemittel und Werbegesichter',['Plakat oder Broschüre gestalten','Promi interviewen und verhandeln']]
+  1:['Euer Produkt designen',['3D-Editor: Form, Material und Farbe wählen','Auf den Geschmack der Kundschaft achten','Material kostet unterschiedlich viel']],
+  2:['Marktforschung',['Passanten befragen und Daten kaufen','Neu dazu: die Quizshow bringt Extrapunkte']],
+  3:['Preis und Menge',['Verkaufspreis festlegen und mit der Konkurrenz vergleichen','Produktionsmenge bestellen','Neu dazu: die Chance der Runde']],
+  4:['Werbung',['Zielgruppe und Werbekanäle wählen','Slogan erfinden']],
+  5:['Instagram',['Einen eigenen Post gestalten','Werbung kennzeichnen']],
+  6:['Kalkulieren',['Mindestpreis, Deckungsbeitrag und Break-even selbst ausrechnen','Danach den Preis überprüfen']],
+  7:['Vertrieb',['Verkaufsort bestimmen','Reisende oder Handelsvertreter einsetzen']],
+  8:['Werbemittel gestalten',['Litfaßsäulen-Plakat malen','Werbebroschüre texten']],
+  9:['Werbegesichter',['Promi interviewen und verhandeln','Alles zusammen spielen']]
 };
 const tuNeuSeite=q=>TU_NEU[q]?`<div class="pr-titel"><p class="pr-klein">Neu in Quartal ${q}</p><h2>${TU_NEU[q][0]}</h2><ul class="pr-liste">${TU_NEU[q][1].map((x,i)=>`<li style="animation-delay:${.3+i*.5}s">✨ ${x}</li>`).join('')}</ul></div>`:'';
 
 /* Aufgaben je Rolle: [Rolle, ab Quartal, Text, erledigt-Prüfung] */
 const TU_AUFGABEN=[
-  ['produkt',4,'Jede Person gestaltet im 3D-Editor einen eigenen Entwurf und reicht ihn ein.',(d,a)=>!!(a.meinTeam.entwuerfe&&a.meinTeam.entwuerfe.liste.some(x=>x.meins))],
+  ['produkt',1,'Gestaltet das Produkt im 3D-Editor passend zu Wunsch und Geschmack.',d=>!!d.design],
   ['produkt',1,'Prüft Version und Qualität. Was kostet das je Stück?'],
   ['controlling',1,'Vergleicht eure Herstellkosten mit den Preisen der Konkurrenz.'],
   ['controlling',2,'Befragt Passanten und entscheidet, ob ihr Daten kauft.',d=>d.forschung!=='keine'],
@@ -6022,26 +5993,17 @@ const TU_AUFGABEN=[
 ];
 const TU_ABZUG={disc:.30,fach:.32,markt:.22,shop:.12};
 const tuRest=a=>a.produkt.preis*a.meinTeam.d.preis/(1+a.markt.mw/100)*(1-TU_ABZUG[a.meinTeam.d.kanal])-a.meinTeam.stueckkosten;
-function tuKasten(a){ return '';
-}
-function tuKastenAlt(a){
+function tuKasten(a){
   const meine=TU_AUFGABEN.filter(x=>a.ich.rollen.includes(x[0])&&(!a.tutorial||x[1]<=a.quartal));
   const neu=a.tutorial&&TU_NEU[a.quartal];
   return `<section class="lb-karte meine"><h3>🧭 Deine Aufgaben in diesem Quartal</h3>
     ${neu?`<p class="sp-tipp">✨ Neu: ${TU_NEU[a.quartal][0]} – ${TU_NEU[a.quartal][1].join(' · ')}</p>`:''}
-    <ul class="tu-liste">${meine.map(([r,q,t,ok])=>{ const fertig=ok&&ok(a.meinTeam.d,a); return `<li class="${fertig?'fertig':''}">${fertig?'✅':'⬜'} ${t}</li>`; }).join('')||'<li>Berate dein Team.</li>'}</ul></section>`;
+    <ul class="tu-liste">${meine.map(([r,q,t,ok])=>{ const fertig=ok&&ok(a.meinTeam.d,a); return `<li class="${fertig?'fertig':''}">${fertig?'✅':'⬜'} ${t} <small>${a.rollen[r]}</small></li>`; }).join('')||'<li>Berate dein Team.</li>'}</ul></section>`;
 }
 /* Noch nicht freigeschaltete Felder ausblenden */
 function tuStufen(){
   const a=LB.ans, o=document.getElementById('lbOverlay'); if(!o||!a||!a.tutorial||a.phase!=='spiel'||LB.host) return;
   o.querySelectorAll('[data-lbfeld]').forEach(el=>{ if((a.stufen[el.dataset.lbfeld]||1)>a.quartal){ const l=el.closest('label'); (l||el).style.display='none'; } });
-  /* Was noch gesperrt ist, gar nicht erst zeigen */
-  o.querySelectorAll('.lb-box p.hint').forEach(p=>{ if(/^\s*🔒/.test(p.textContent)) p.style.display='none'; });
-  const sichtbar=el=>el.offsetParent!==null||getComputedStyle(el).display!=='none'&&el.getClientRects().length>0;
-  o.querySelectorAll('.lb-box section.lb-karte').forEach(sec=>{
-    const felder=[...sec.querySelectorAll('[data-lbfeld],button,input,select,textarea')];
-    if(felder.length&&!felder.some(f=>{ const l=f.closest('label')||f; return l.style.display!=='none'; })) sec.style.display='none';
-  });
 }
 /* ---------- Lehrermodus und Phasen-Präsentation ---------- */
 const LB_STAR={keiner:'kein Star', micro:'Mira Wolters', creator:'Julian Bumm', sport:'Manu Neumeier', kult:'Till Baulitz', pop:'Helena Fischmann'};
@@ -6057,15 +6019,15 @@ function lbNeu(){
   const los=LB.los||5;
   return `<h2>Los geht’s</h2>
     <div class="lb-form"><label>Welches Produkt?<select id="lbLos">${PRODUKTE_STANDARD.map((x,i)=>`<option value="${i+1}" ${i+1===los?'selected':''}>${lbEsc(x.n)}</option>`).join('')}</select></label></div>
-    <div class="lb-form"><label>Strategie-Aufträge für die Teams<select id="lbSzen"><option value="gemischt">Gemischt: Nachahmer, Billiganbieter und Premium im Vergleich (empfohlen)</option><option value="kopie">Alle Teams: 🪞 Nachahmer</option><option value="billig">Alle Teams: 💸 Billiganbieter</option><option value="premium">Alle Teams: 💎 Premium-Marke</option></select></label></div>
+    <div class="rd-sortiment">${[los,...LB_DAZU[los-1]].map((n,i)=>`<figure><img src="${BL.dreh[n-1][0]}" alt=""><figcaption>${i?'ab Runde '+(i*3+1):'Runde 1–3'}<br>${lbEsc(PRODUKTE_STANDARD[n-1].n)}</figcaption></figure>`).join('')}</div>
     <div class="rd-wahl"><button data-lb="neu"><span>🏫</span><b>Mit meiner Klasse spielen</b><em>Teams treten mit QR-Code bei</em></button>
       <button data-lb="solo"><span>🎮</span><b>Ich spiele selbst gegen die KI</b><em>Allein am eigenen Gerät</em></button></div>
-    <p class="hint">6 Runden: Situationsanalyse, Marktforschung, Strategie, Produktdesign, Menge, Werbung. Jedes Team bekommt einen Strategie-Auftrag. Am Ende vergleicht ihr, welche Strategie sich gelohnt hat. Ihr könnt jederzeit Runden dranhängen.</p>`;
+    <p class="hint">7 Runden, jede mit einer neuen Aufgabe. Ihr könnt jederzeit Runden dranhängen oder früher aufhören. ${LB_PROMI_HINWEIS}</p>`;
 }
 function lbNeuDaten(){
   const los=+((document.getElementById('lbLos')||{}).value)||LB.los||5, p=PRODUKTE_STANDARD[los-1], m=MARKT[los-1], preis=preisZahl(p);
   const eintrag=n=>{ const x=PRODUKTE_STANDARD[n-1], y=MARKT[n-1]; return {los:n, produkt:{n:x.n, preis:preisZahl(x), kunden:x.kunden.slice(0,3)}, markt:{v:y.v, w:y.w, k:y.k, c:y.c.map(c=>({name:c[0], preis:c[1], anteil:c[2]}))}}; };
-  return Object.assign(eintrag(los),{sortiment:[], quartale:6, szenarien:(document.getElementById('lbSzen')||{}).value||'gemischt'});
+  return Object.assign(eintrag(los),{sortiment:LB_DAZU[los-1].map(eintrag)});
 }
 
 /* ----- Lehrer-Cockpit: alles einsehen und steuern ----- */
@@ -6102,15 +6064,14 @@ function igAblaufSeiten(a){
   const p=a.produkt;
   return [
     `<div class="ig-seite"><p class="pr-klein">Eure Aufgabe</p><h2>Ihr seid das Marketing-Team eines jungen Unternehmens</h2><p class="ig-text">Ihr bringt <b>${lbEsc(p.n)}</b> auf den Markt und kämpft gegen die Platzhirsche und gegen die anderen Teams um Kundschaft. Ihr gestaltet das Produkt, legt den Preis fest, plant Werbung und Verkauf und behaltet dabei die Kosten im Blick. Ziel: nach ${a.quartale} Runden die meisten Punkte haben.</p></div>`,
-    `<div class="ig-seite"><h2>🎯 Euer Strategie-Auftrag</h2><p class="ig-text">Jedes Team bekommt von der Chefin einen Auftrag. Daran messt ihr jede Entscheidung.</p><div class="ig-karten">${Object.entries(SZ_INFO).map(([k,x])=>`<div><b>${x[0]} ${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div><p>Der Strategie-Check zeigt euch jede Runde, ob eure Entscheidungen zum Auftrag passen. Wer konsequent bleibt, gewinnt die passende Kundschaft. Am Ende vergleicht ihr: Welche Strategie hat sich gelohnt?</p></div>`,
     `<div class="ig-seite"><h2>🔁 So läuft jede Runde ab</h2><ol class="ig-ablauf">
       <li style="animation-delay:.2s"><b>Lage lesen:</b> Was wünschen sich die Leute? Was machen die Konkurrenten? Wie viel Budget habt ihr?</li>
-      <li style="animation-delay:.6s"><b>Gemeinsame Aufgabe lösen:</b> Runde 1 Situationsanalyse, Runde 2 Marktforschung, Runde 3 Strategie und Preis, Runde 4 Produktdesign, Runde 5 Menge, Runde 6 Werbung. Jede Rolle liefert ihren Teil.</li>
+      <li style="animation-delay:.6s"><b>Missionen erledigen:</b> Jede Runde kommt eine neue Aufgabe dazu (Design, Preis, Werbung, Verkauf …). Jede Rolle kümmert sich um ihren Teil.</li>
       <li style="animation-delay:1s"><b>Absprechen:</b> Redet miteinander oder schreibt im Team-Chat. Alle müssen zustimmen.</li>
       <li style="animation-delay:1.4s"><b>Abgeben:</b> Die Teamleitung schreibt die Begründung und gibt ab. Ihr habt ${a.minuten||12} Minuten je Runde.</li>
       <li style="animation-delay:1.8s"><b>Marktschau:</b> Der Markt reagiert. In der Sendung seht ihr, was bei allen Teams gut und was schlecht lief.</li></ol></div>`,
-    `<div class="ig-seite"><h2>👥 Eure Rollen</h2><div class="ig-karten">${Object.entries(a.rollen).map(([k,n])=>`<div><b>${n}</b><span>${LB_AUFGABE[k]}</span></div>`).join('')}</div><p>Die Rollen werden nach eurer Teamgröße verteilt (bei 4 Personen übernimmt die Teamleitung auch Controlling). Jede Rolle hat eigene Infos. Nur gemeinsam löst ihr die Aufgabe.</p></div>`,
-    `<div class="ig-seite"><h2>🏆 So bekommt ihr Punkte</h2><div class="ig-karten ig-punkte"><div><b>Aufgabe</b><span>Wie gut ihr die neue Mission der Runde löst</span></div><div><b>Markt</b><span>Euer Marktanteil</span></div><div><b>Gewinn</b><span>Was nach allen Kosten übrig bleibt</span></div><div><b>Ruf</b><span>Euer Image bei der Kundschaft</span></div><div><b>Team</b><span>Jede Rolle liefert ihren Teil</span></div></div><p>Billig allein reicht nicht, teuer allein auch nicht. Gewinnt, wer klug entscheidet und gut begründet.</p></div>`];
+    `<div class="ig-seite"><h2>👥 Eure Rollen</h2><div class="ig-karten">${Object.entries(a.rollen).map(([k,n])=>`<div><b>${n}</b><span>${LB_AUFGABE[k]}</span></div>`).join('')}</div><p>Die Rollen werden nach eurer Teamgröße verteilt (bei 4 Personen übernimmt die Teamleitung auch das Controlling). <b>Jede Runde wechseln die Rollen</b>: So übernimmt jede Person einmal jede Aufgabe.</p></div>`,
+    `<div class="ig-seite"><h2>🏆 So bekommt ihr Punkte</h2><div class="ig-karten ig-punkte"><div><b>Aufgabe</b><span>Wie gut ihr die neue Mission der Runde löst</span></div><div><b>Markt</b><span>Euer Marktanteil</span></div><div><b>Gewinn</b><span>Was nach allen Kosten übrig bleibt</span></div><div><b>Ruf</b><span>Euer Image bei der Kundschaft</span></div><div><b>Quiz &amp; Team</b><span>Wissen im Quiz und gute Zusammenarbeit</span></div></div><p>Billig allein reicht nicht, teuer allein auch nicht. Gewinnt, wer klug entscheidet und gut begründet.</p></div>`];
 }
 function lbSeiten(a){
   const nr=a.show.nr, b=a.bericht, bild=BL.dreh[a.los-1][0], p=a.produkt, m=a.markt;
@@ -6239,8 +6200,8 @@ function lbLink(){
 }
 function lbRangliste(a){
   const r=a.teams.slice().sort((x,y)=>y.punkte.gesamt-x.punkte.gesamt);
-  return `<table class="sp-tab alt"><tr><th>Platz</th><th>Team</th><th>Punkte</th><th>Aufgabe</th><th>Strategie</th><th>Markt</th><th>Gewinn</th><th>Ruf</th><th>Team</th></tr>
-    ${r.map((t,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${t.szen?SZ_INFO[t.szen][0]+' ':''}${lbEsc(t.name)}</td><td><b>${t.punkte.gesamt}</b></td><td>${t.punkte.facette}</td><td>${t.punkte.strategie||0}</td><td>${t.punkte.anteil}</td><td>${t.punkte.gewinn}</td><td>${t.punkte.bild}</td><td>${t.punkte.team}</td></tr>`).join('')}</table>${a.phase==='ende'?szVergleich(a):''}`;
+  return `<table class="sp-tab alt"><tr><th>Platz</th><th>Team</th><th>Punkte</th><th>Aufgabe</th><th>Design</th><th>Markt</th><th>Gewinn</th><th>Ruf</th><th>Quiz</th><th>Team</th></tr>
+    ${r.map((t,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${lbEsc(t.name)}</td><td><b>${t.punkte.gesamt}</b></td><td>${t.punkte.facette}</td><td>${t.punkte.design||0}</td><td>${t.punkte.anteil}</td><td>${t.punkte.gewinn}</td><td>${t.punkte.bild}</td><td>${t.punkte.quiz}</td><td>${t.punkte.team}</td></tr>`).join('')}</table>`;
 }
 function lbCountdown(){
   const a=LB.ans; let el=document.getElementById('lbCountdown');
@@ -6274,7 +6235,7 @@ function lbMarkt(a){
     <p class="sp-legende">${namen.map((n,i)=>`<span><i style="background:${farbe(i)}"></i>${lbEsc(n)}</span>`).join('')}</p>`;
 }
 function lbTeamListe(a,wahl){
-  return `<div class="lb-teams">${a.teams.map(t=>`<div class="lb-team">${LB.host&&!LB.als?`<button class="lb-als lb-als-team" data-lb="als:t:${t.id}" title="Ansicht dieses Teams ansehen">👀 <b>${lbEsc(t.name)}</b></button>`:`<b>${lbEsc(t.name)}</b>`}${t.szen?` <span class="sz-chip">${SZ_INFO[t.szen][0]} ${SZ_INFO[t.szen][1]}</span>`:''}${a.phase==='spiel'?(t.abgegeben?' <span class="auf">✔ abgegeben</span>':' <span>… überlegt</span>'):''}
+  return `<div class="lb-teams">${a.teams.map(t=>`<div class="lb-team">${LB.host&&!LB.als?`<button class="lb-als lb-als-team" data-lb="als:t:${t.id}" title="Ansicht dieses Teams ansehen">👀 <b>${lbEsc(t.name)}</b></button>`:`<b>${lbEsc(t.name)}</b>`}${a.phase==='spiel'?(t.abgegeben?' <span class="auf">✔ abgegeben</span>':' <span>… überlegt</span>'):''}
     <ul>${t.mitglieder.map(p=>`<li>${LB.host&&!LB.als&&!/^🤖/.test(p.name)?`<button class="lb-als" data-lb="als:p:${lbEsc(p.name)}" title="Ansicht dieser Person ansehen">👀 ${lbEsc(p.name)}</button>`:lbEsc(p.name)}${LB.host&&a.phase==='lobby'?` <button class="lb-x" data-lb="entf:${lbEsc(p.name)}" title="entfernen">✕</button>`:''}<small>${p.rollen.map(r=>a.rollen[r]).join(', ')}</small></li>`).join('')}</ul>
     ${wahl&&(!a.ich.team||a.ich.team!==t.id)?`<button class="tbtn" data-lb="join:${t.id}">Diesem Team beitreten</button>`:''}</div>`).join('')||'<p class="hint">Noch keine Teams.</p>'}</div>`;
 }
@@ -6302,13 +6263,10 @@ function lbTeamWahl(a){
 }
 function lbWarten(a){
   const t=a.teams.find(x=>x.id===a.ich.team);
-  return `<h2>Team ${lbEsc(t.name)}</h2><p>Jede Person bekommt automatisch eine Rolle, passend zur Teamgröße (bei 4 Personen übernimmt die Teamleitung auch Controlling). Jede Rolle hat eigene Infos, aber ihr löst jede Runde eine gemeinsame Aufgabe. Ein Team hat höchstens fünf Personen.</p>
-    <p class="sp-tipp">Deine Rolle: <b>${a.ich.rollen.map(r=>a.rollen[r]).join(' + ')||'…'}</b></p>
-    <div class="lb-rollen-chips">${Object.entries(a.rollen).map(([k,n])=>`<button class="tbtn ${a.ich.rollen.includes(k)?'on':''}" data-lb="rolle:${k}" title="${LB_AUFGABE[k]}">${n}<small>${lbEsc(t.mitglieder.filter(p=>p.rollen.includes(k)).map(p=>p.name).join(', '))}</small></button>`).join('')}</div>
-    <p class="hint">Tauschen: Tippt die Rolle an, die ihr haben möchtet. Ihr tauscht dann mit der Person, die sie gerade hat.</p>
+  return `<h2>Team ${lbEsc(t.name)}</h2><p>Die Rollen werden automatisch nach eurer Teamgröße verteilt (bei 4 Personen übernimmt die Teamleitung auch Controlling). <b>Jede Runde wechseln die Rollen</b>, so übernimmt jede Person mit der Zeit jede Rolle. Für Runde 1 könnt ihr noch tauschen: Tippt die Rolle an, die ihr haben möchtet. Ein Team hat höchstens fünf Personen.</p>
+    <div class="lb-rollen">${Object.entries(a.rollen).map(([k,n])=>{ const wer=t.mitglieder.filter(p=>p.rollen.includes(k)).map(p=>p.name); return `<button class="${a.ich.rollen.includes(k)?'on':''}" data-lb="rolle:${k}"><b>${n}</b><span>${LB_AUFGABE[k]}</span><em>${wer.length?lbEsc(wer.join(', ')):'noch frei'}</em></button>`; }).join('')}</div>
     <h3>Alle Teams</h3>${lbTeamListe(a,true)}<p class="status">⏳ Warte, bis die Lehrkraft den Wettbewerb startet.</p>`;
 }
-const LB_THEMA={leitung:'🧭 Strategie & Abgabe', werbung:'📣 Werbung', vertrieb:'💶 Preis & Verkauf', produkt:'🛠️ Produkt', controlling:'📊 Zahlen & Kosten'};
 const LB_AUFGABE={leitung:'entscheidet in Krisen, begründet die Strategie, gibt ab', werbung:'Zielgruppe, Werbekanäle, Werbestar, Slogan', vertrieb:'Preis, Verkaufsort, Außendienst, Rabatt', produkt:'Produktversion, Qualität, Produktionsmenge', controlling:'rechnet nach: Gewinn je Stück, Menge, Budget'};
 
 /* ----- Spielansicht eines Teams ----- */
@@ -6317,19 +6275,19 @@ function lbSpiel(a){
   const darf=r=>ich.includes(r)&&!zu;
   const wahl=(r,feld,opts)=>`<select data-lbfeld="${feld}" ${darf(r)?'':'disabled'}>${opts.map(([v,n])=>`<option value="${v}" ${String(d[feld])===String(v)?'selected':''}>${n}</option>`).join('')}</select>`;
   const zahlfeld=(r,feld,extra,wert)=>`<input type="number" data-lbfeld="${feld}" value="${wert??d[feld]}" ${extra} ${darf(r)?'':'disabled'}>`;
-  const karte=(r,inhalt)=>`<section class="lb-karte" data-rolle="${r}"><h3>${LB_THEMA[r]}</h3>${inhalt}</section>`;
+  const karte=(r,inhalt)=>`<section class="lb-karte ${ich.includes(r)?'meine':''}"><h3>${a.rollen[r]} ${ich.includes(r)?'<small>deine Rolle</small>':`<small>${lbEsc(a.teams.find(x=>x.id===t.id).mitglieder.filter(p=>p.rollen.includes(r)).map(p=>p.name).join(', '))}</small>`}</h3>${inhalt}</section>`;
   const stufen=[[0,'aus'],[1,'leicht'],[2,'mittel'],[3,'stark']];
   const werb={so:['📱 Instagram',[1500,4000,9000]], on:['💻 Online-Anzeigen',[2000,5000,11000]], pl:['📻 Plakat & Radio',[3000,7000,14000]], inf:['🤳 Influencer',[2500,6000,13000]], sa:['🎪 Aktionen vor Ort',[1500,4000,8000]], tv:['📺 Fernsehen',[9000,20000,36000]]};
   const rest=a.budget-t.ausgaben, letzte=t.verlauf[t.verlauf.length-1];
-  const res=letzte?`<details class="sp-daten"><summary>⭐ Runde ${letzte.q}: +${letzte.punkte.gesamt} Punkte · Ergebnis ${euro(letzte.gewinn)}</summary>
-    <div class="rd-punkte">${[['Aufgabe der Runde',letzte.punkte.facette,10],['Strategie-Treue',letzte.punkte.strategie||0,5],['Marktanteil',letzte.punkte.anteil,6],['Gewinn',letzte.punkte.gewinn,10],['Ruf/Image',letzte.punkte.bild,8],['Teamarbeit',letzte.punkte.team,3]].map(([n,v,max])=>`<div><span>${n}</span><i><b style="width:${Math.max(0,v/max*100)}%"></b></i><em>${v} / ${max}</em></div>`).join('')}</div>
+  const res=letzte?`<details class="sp-daten" open><summary>⭐ Runde ${letzte.q}: +${letzte.punkte.gesamt} Punkte · Ergebnis ${euro(letzte.gewinn)}</summary>
+    <div class="rd-punkte">${[['Aufgabe der Runde',letzte.punkte.facette,10],['Marktanteil',letzte.punkte.anteil,10],['Gewinn',letzte.punkte.gewinn,10],['Ruf',letzte.punkte.bild,5],['Quiz',letzte.punkte.quiz,5],['Teamarbeit',letzte.punkte.team,3]].map(([n,v,max])=>`<div><span>${n}</span><i><b style="width:${Math.max(0,v/max*100)}%"></b></i><em>${v} / ${max}</em></div>`).join('')}</div>
     <p class="hint">Neue Runde, neues Glück: Alle Teams starten wieder unter gleichen Bedingungen. Die Punkte bleiben.</p>
     ${letzte.meldungen.map(x=>`<p class="sp-tipp">${lbEsc(x)}</p>`).join('')}
     <div class="sp-spalten gleich"><table class="sp-tab">${[['Umsatz netto',letzte.umsatz],['− Handel',-letzte.handel],['− Wareneinsatz',-letzte.ware],['− Lagerkosten',-letzte.lagerkosten],['− Werbung und Star',-(letzte.werbung+letzte.star)],['− Marktforschung',-letzte.forschung],['− Außendienst',-letzte.personal],['− Fixkosten',-letzte.fix],['− Sonderkosten',-letzte.sonder],['− unverkaufte Ware',-letzte.abschreibung]].filter(x=>Math.abs(x[1])>=1).map(x=>`<tr><td>${x[0]}</td><td>${euro(x[1])}</td></tr>`).join('')}<tr class="summe"><td>Ergebnis</td><td>${euro(letzte.gewinn)}</td></tr></table>
     <table class="sp-tab"><tr><td>Nachfrage</td><td>${zahl(letzte.nachfrage)}</td></tr><tr><td>Verkauft</td><td>${zahl(letzte.absatz)}</td></tr><tr><td>Lager</td><td>${zahl(letzte.lager)}</td></tr><tr><td>Marktanteil</td><td>${zahl(letzte.anteil,1)} %</td></tr><tr><td>Bekanntheit Zielgruppe</td><td>${letzte.bekannt} %</td></tr><tr><td>Image</td><td>${letzte.bild} / 100</td></tr><tr class="summe"><td>Gewinn bisher</td><td>${euro(t.summe)}</td></tr></table></div></details>`:'';
   return `<h2>Runde ${a.quartal} von ${a.quartale} <span id="lbUhr"></span></h2>
     ${a.pause?'<p class="sp-tipp">⏸ Die Lehrkraft hat das Spiel angehalten.</p>':''}${a.meldungen.map(x=>`<p class="sp-tipp">📢 ${lbEsc(x)}</p>`).join('')}
-    <p>Team <b>${lbEsc(t.name)}</b> · deine Rolle: <b>${ich.map(r=>a.rollen[r]).join(' + ')}</b></p>
+    <p>Team <b>${lbEsc(t.name)}</b> · deine Rolle in Runde ${a.quartal}: <b>${ich.map(r=>a.rollen[r]).join(', ')}</b> <small>(wechselt jede Runde)</small></p>
     <div class="sp-budget"><div class="sp-budget-kopf"><span>💰 Quartalsbudget für Werbung, Star, Forschung, Außendienst</span><b class="${rest<0?'ab':''}">noch ${euro(rest)} von ${euro(a.budget)}</b></div><div class="sp-budget-balken"><i class="b1" style="width:${Math.min(100,t.ausgaben/a.budget*100)}%"></i></div></div>
     ${tuKasten(a)}
     ${res}
@@ -6339,7 +6297,7 @@ function lbSpiel(a){
     ${karte('produkt',`<label>Version${wahl('produkt','version',[['basis','Basisversion'],['oeko','Öko-Version'],['funk','Funktions-Version'],['design','Design-Edition'],['spar','Spar-Version']])}</label>
       <label>Qualitätsstufe${wahl('produkt','qualitaet',[[0,'Standard'],[1,'verbessert'],[2,'hoch'],[3,'Spitze']])}</label>
       <label>Produktionsmenge in diesem Quartal${zahlfeld('produkt','menge',`min="0" step="10"`)}</label>
-      ${a.meinTeam.entwuerfe?`<button class="btn" data-edlb="oeffnen">🎨 Meinen Entwurf im 3D-Editor gestalten</button>${a.meinTeam.entwuerfe.liste.some(x=>x.meins)?'<p class="sp-tipp">✔ Dein Entwurf ist eingereicht. Du kannst ihn noch ändern. Weiter geht es mit der Mission „Abstimmen“.</p>':''}`:'<button class="btn" data-edlb="oeffnen">🎨 Produkt im 3D-Editor gestalten</button>'}
+      <button class="btn" data-edlb="oeffnen">🎨 Produkt im 3D-Editor gestalten</button>
       ${d.design&&d.design.bild&&d.design.bild.startsWith('data:image/jpeg;base64,')?`<img class="lb-design" src="${d.design.bild}" alt="euer Design">`:''}
       <p class="hint tu-design">Euer Design: ${a.eigenschaften.length?a.eigenschaften.map(x=>({schlank:'schlank',gross:'groß',kompakt:'kompakt',natur:'natürliche Materialien',edel:'edle Materialien',bunt:'farbenfroh',individuell:'mit Schriftzug'}[x])).join(', '):'wie das Original'}. Größe und Material verändern die Herstellkosten.</p>
       <p class="hint">Herstellkosten je Stück: <b>${euro(t.stueckkosten,2)}</b> · unverkaufte Ware verfällt am Rundenende</p>`)}
@@ -7296,17 +7254,15 @@ lbSeiten=function(a){
 };
 
 /* ----- Missionen: je Runde kommt eine neue dazu, die bekannten bleiben ----- */
-const ST_MISSIONEN=[ /* Schlüssel, Symbol, Name, ab Runde, bis Runde */
-  ['lage','🗺️','Lage',1,99],['raus','🔎','Marktforschung',2,2],['strategie','🧭','Strategie',3,3],['produkt','🛠️','Produkt',4,99],['abstimmen','🗳️','Abstimmen',4,4],
-  ['preis','🏷️','Preis & Menge',5,99],['werbung','📣','Werbung',6,99],['insta','📸','Insta-Post',7,99],['vertrieb','🚚','Vertrieb',8,99],['kalk','🧮','Kalkulation',8,99],
-  ['atelier','🎨','Werbemittel',9,99],['promi','⭐','Promi',9,99],['abgabe','🤝','Abgeben',1,99]
+const ST_MISSIONEN=[ /* Schlüssel, Symbol, Name, ab Runde */
+  ['lage','🗺️','Lage',1],['produkt','🛠️','Produkt designen',1],['raus','🔎','Marktforschung',2],['preis','🏷️','Preis & Menge',3],
+  ['werbung','📣','Werbung',4],['insta','📸','Insta-Post',5],['kalk','🧮','Kalkulation',6],['vertrieb','🚚','Vertrieb',7],
+  ['atelier','🎨','Werbemittel',8],['promi','⭐','Promi',9],['quiz','🎤','Quizshow',2],['abgabe','🤝','Abgeben',1]
 ];
 const ST_TIPP={
-  lage:'Hier seht ihr die Lage und eure gemeinsame Aufgabe. Jede Rolle hat eigene Infos: Löst euren Teil und erzählt den anderen, was ihr wisst.',
-  strategie:'Jetzt entscheidet ihr: Für wen seid ihr da, wie hebt ihr euch ab, was darf Werbung kosten? Jede Rolle trifft eine Entscheidung.',
-  abstimmen:'Schaut euch alle Entwürfe an und stimmt ab. Der Entwurf mit den meisten Stimmen wird euer Produkt.',
-  produkt:'Gestaltet euer Produkt im 3D-Editor. In Runde 4 macht jede Person einen eigenen Entwurf und reicht ihn ein. Achtet auf die Wünsche der Leute und die Materialkosten.',
-  raus:'Jede Rolle forscht mit einem anderen Werkzeug. Tragt eure Ergebnisse ein, die Teamleitung fasst zusammen.',
+  lage:'Lest zuerst euren eigenen Auftrag. Wer ist die Konkurrenz, und was sagen die Leute?',
+  produkt:'Designt euer Produkt. Achtet auf den Geschmack eurer Kundschaft und darauf, was die Materialien kosten.',
+  raus:'Geht raus und fragt nach. Ihr könnt auch Daten kaufen, dann wird eure Absatzschätzung genauer.',
   preis:'Was soll es kosten, und wie viel stellt ihr her? Was nicht verkauft wird, verfällt.',
   werbung:'Wen wollt ihr erreichen? Wählt wenige Kanäle, die zu diesen Menschen passen.',
   insta:'Ein Blickfang, eine klare Botschaft und ehrlich als Werbung gekennzeichnet.',
@@ -7321,7 +7277,7 @@ function stOrdnen(){
   const o=document.getElementById('lbOverlay'), a=LB.ans; if(!o||!a||LB.host||a.phase!=='spiel'||!a.meinTeam) return;
   const box=o.querySelector('.lb-box'), karten=box.querySelector('.lb-karten'); if(!karten||box.querySelector('.st-pfad')) return;
   const titel=el=>(el.querySelector('h3')||{}).textContent||'';
-  const rollenKarte={}; Object.keys(a.rollen).forEach(k=>{ rollenKarte[k]=box.querySelector(`section.lb-karte[data-rolle="${k}"]`); });
+  const rollenKarte={}; Object.entries(a.rollen).forEach(([k,n])=>{ rollenKarte[k]=[...box.querySelectorAll('section.lb-karte')].find(s=>titel(s).startsWith(n)); });
   const nach=(el,m)=>{ if(el) el.dataset.m=m; };
   [...box.children].forEach(el=>{
     if(el.matches('.sp-kopf,.sp-budget,h2,p,.lb-fehler')||el===karten) return;
@@ -7331,12 +7287,11 @@ function stOrdnen(){
   nach([...box.querySelectorAll('section.lb-karte')].find(s=>titel(s).startsWith('🤝 Sprecht')), a.solo?'nie':'abgabe');
   karten.removeAttribute('data-m');
   const runde=a.tutorial?a.quartal:99;
-  const liste=ST_MISSIONEN.filter(x=>x[3]<=runde&&(!a.tutorial||runde<=x[4])&&(x[0]!=='abstimmen'||a.meinTeam.entwuerfe)).map(([k,i,n,ab])=>[k,i,n,ab===a.quartal&&ab>1]);
+  const liste=ST_MISSIONEN.filter(x=>x[3]<=runde).map(([k,i,n,ab])=>[k,i,n,ab===a.quartal&&ab>1]);
   const schluessel=a.code+':'+a.quartal;
   if(LB.missionKey!==schluessel){ LB.missionKey=schluessel; LB.mission='lage'; LB.besucht={lage:true}; }
   const t=a.meinTeam, d=t.d;
-  const afOk=!!(t.aufgabe&&t.aufgabe.teile.every(x=>x.wert!=null));
-  const fertig={abstimmen:!!(t.entwuerfe&&t.entwuerfe.gewinner), strategie:afOk, lage:a.quartal===1?afOk:LB.besucht.lage, produkt:!!d.design, raus:a.quartal===2?afOk:(d.forschung!=='keine'||LB.besucht.raus), preis:LB.besucht.preis, werbung:!!d.slogan, insta:!!d.insta,
+  const fertig={lage:LB.besucht.lage, produkt:!!d.design, raus:d.forschung!=='keine'||LB.besucht.raus, preis:LB.besucht.preis, werbung:!!d.slogan, insta:!!d.insta,
     kalk:!!(t.kalk&&t.kalk.richtig&&t.kalk.richtig.every(Boolean)), vertrieb:LB.besucht.vertrieb, atelier:!!(d.plakat||d.broschuere), promi:d.star!=='keiner', quiz:!!(t.quiz&&t.quiz.status==='fertig'), abgabe:t.abgegeben};
   const pfad=document.createElement('nav'); pfad.className='st-pfad';
   pfad.innerHTML=`<p>Eure Missionen in Runde ${a.quartal}</p><div>${liste.map(([k,i,n,neu])=>`<button data-stm="${k}" class="${LB.mission===k?'jetzt':''} ${fertig[k]?'fertig':''}"><span>${fertig[k]?'✅':i}</span>${n}${neu?'<em>NEU</em>':''}</button>`).join('')}</div>
@@ -7376,109 +7331,11 @@ spRender=function(){
 const stKonkSpiel=lbSpiel;
 lbSpiel=function(a){
   const t=a.teams.find(x=>x.id===a.meinTeam.id);
-  const karten=`<section class="lb-karte"><h3>🕵️ Die Konkurrenzprodukte</h3><div class="st-konk">${stKonk(a).map(k=>`<div><img src="${k.bild}" alt=""><b>${lbEsc(k.name)}</b><span>${euro(k.preis,2)}</span><em>${lbEsc(k.staerke)}</em></div>`).join('')}</div>
-    <p><b>Nachmachen oder besser machen?</b> Womit hebt ihr euch ab: Preis, Qualität, Aussehen, Nachhaltigkeit oder Werbung?</p></section>${saKarte(a)}`;
+  const karten=`<section class="lb-karte"><h3>🏢 Unsere Firma: ${lbEsc(a.meinTeam.name)}</h3><p>${t.mitglieder.map(p=>`<b>${lbEsc(p.name)}</b> (${p.rollen.map(r=>a.rollen[r]).join(', ')})`).join(' · ')}</p><p>Produkt: ${lbEsc(a.produkt.n)} · Budget je Runde: ${euro(a.budget)} · gesammelte Punkte: <b>${a.meinTeam.punkte.gesamt}</b></p></section>
+    <section class="lb-karte"><h3>🕵️ Die Konkurrenzprodukte</h3><div class="st-konk">${stKonk(a).map(k=>`<div><img src="${k.bild}" alt=""><b>${lbEsc(k.name)}</b><span>${euro(k.preis,2)}</span><em>${lbEsc(k.staerke)}</em></div>`).join('')}</div>
+    <p><b>Nachmachen oder besser machen?</b> Womit hebt ihr euch ab: Preis, Qualität, Aussehen, Nachhaltigkeit oder Werbung?</p></section>`;
   return stKonkSpiel(a).replace('<div class="lb-karten">',karten+'<div class="lb-karten">');
 };
-
-/* ----- Runde 1: Situationsanalyse mit Aufgaben ----- */
-LB.sa=(()=>{ try{ return JSON.parse(sessionStorage.getItem('kwSa')||'{}'); }catch(e){ return {}; } })();
-function saFragen(a){
-  const m=a.markt, k=stKonk(a), kunden=a.produkt.kunden;
-  const billig=k.reduce((x,y)=>y.preis<x.preis?y:x,k[0]);
-  const gi=m.g.reduce((b,g,i)=>g[0]>m.g[b][0]?i:b,0);
-  const vol=[m.v,m.v*3,m.v/3].map(v=>`${zahl(Math.round(v*10)/10,1)} Mio. €`);
-  const w=m.w>0?0:m.w<0?1:2;
-  return [
-    {f:'Welches Konkurrenzprodukt ist am günstigsten?', o:k.map(x=>x.name), r:k.indexOf(billig), tipp:'Schaut auf die Preise bei „Die Konkurrenzprodukte“.', warum:`${billig.name} kostet nur ${euro(billig.preis,2)}. Wer billiger sein will, muss sehr günstig herstellen.`},
-    {f:'Welche Kundengruppe ist am größten?', o:kunden.slice(), r:gi, tipp:'Schaut in den Marktdaten auf die Anteile der Kundengruppen.', warum:`${kunden[gi]} machen ${m.g[gi][0]} % des Marktes aus. Diese Gruppe solltet ihr im Blick haben.`},
-    {f:'Wie viel Geld geben die Leute pro Jahr für solche Produkte aus (Marktvolumen)?', o:[vol[1],vol[0],vol[2]], r:1, tipp:'Das steht in den Marktdaten unter „Marktvolumen“.', warum:`Das Marktvolumen beträgt ${vol[0]} pro Jahr. Davon wollt ihr euch einen Anteil sichern.`},
-    {f:'Wie entwickelt sich der Markt?', o:['Er wächst','Er schrumpft','Er bleibt gleich'], r:w, tipp:'Schaut auf das Wachstum in den Marktdaten. Ein Minus heißt: Der Markt wird kleiner.', warum:`Das Wachstum liegt bei ${m.w>=0?'+':''}${zahl(m.w,1)} %. ${m.w>0?'Es kommen neue Kundinnen und Kunden dazu.':'Ihr müsst Kundschaft von der Konkurrenz holen.'}`}
-  ];
-}
-const saSchluessel=()=>LB.ans?LB.ans.code+':'+(LB.pid||LB.als||''):'';
-function saFertig(){ const a=LB.ans; if(!a||!a.markt) return false; const st=LB.sa[saSchluessel()]||{}; return saFragen(a).every((q,i)=>st[i]===q.r); }
-function saKarte(a){
-  if(true||a.quartal!==1||!a.markt||!a.markt.g) return '';
-  const m=a.markt, st=LB.sa[saSchluessel()]||{}, fr=saFragen(a), richtig=fr.filter((q,i)=>st[i]===q.r).length;
-  return `<section class="lb-karte sa-karte" data-m="lage"><h3>🔍 Situationsanalyse: Wo stehen wir?</h3>
-    <div class="sa-daten"><div><b>${zahl(m.v)} Mio. €</b><span>Marktvolumen pro Jahr</span></div><div><b>${m.w>=0?'+':''}${zahl(m.w,1)} %</b><span>Wachstum</span></div>${a.produkt.kunden.map((k,i)=>`<div><b>${m.g[i][0]} %</b><span>${lbEsc(k)}</span></div>`).join('')}</div>
-    <p>Beantwortet die Fragen gemeinsam. Die Antworten helfen euch beim Design. <b>${richtig} von ${fr.length}</b> gelöst.</p>
-    ${fr.map((q,i)=>{ const w=st[i], ok=w===q.r; return `<div class="sa-frage ${ok?'ok':w!=null?'falsch':''}"><p><b>${i+1}. ${q.f}</b></p><div class="sa-opt">${q.o.map((o,j)=>`<button class="tbtn ${w===j?(ok?'on':'nein'):''}" data-sa="${i}:${j}" ${ok?'disabled':''}>${lbEsc(o)}</button>`).join('')}</div>${ok?`<p class="sa-rm">✅ Richtig. ${q.warum}</p>`:w!=null?`<p class="sa-rm">❌ Noch nicht. Tipp: ${q.tipp}</p>`:''}</div>`; }).join('')}
-  </section>`;
-}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-sa]'); if(!b) return;
-  const [i,j]=b.dataset.sa.split(':').map(Number), key=saSchluessel(); (LB.sa[key]=LB.sa[key]||{})[i]=j;
-  try{ sessionStorage.setItem('kwSa',JSON.stringify(LB.sa)); }catch(x){}
-  LB.roh=''; lbRender();
-});
-
-/* ----- Runde 1: Abstimmung über die Entwürfe ----- */
-function abKarte(a){
-  const e=a.meinTeam.entwuerfe; if(!e) return '';
-  return `<section class="lb-karte ab-karte" data-m="abstimmen"><h3>🗳️ Welcher Entwurf wird euer Produkt?</h3>
-    ${e.gewinner?`<p class="sp-tipp">🏆 Entschieden: Der Entwurf von <b>${lbEsc(e.gewinner)}</b> ist euer Produkt. Wer seine Stimme ändert, kann das Ergebnis noch drehen.</p>`:''}
-    <p><b>${e.abgestimmt} von ${e.mitglieder}</b> haben abgestimmt.${e.gewinner?'':' Sobald alle abgestimmt haben, steht euer Produkt fest.'}</p>
-    ${e.liste.length?`<div class="ab-liste">${e.liste.map(x=>`<div class="ab-entwurf ${e.meineWahl===x.id?'gewaehlt':''} ${e.gewinner===x.name?'sieger':''}">${x.bild?`<img src="${x.bild}" alt="Entwurf von ${lbEsc(x.name)}">`:'<div class="ab-leer">🎨</div>'}<b>${lbEsc(x.name)}${x.meins?' (du)':''}</b><span>${x.stimmen?'👍'.repeat(x.stimmen):'noch keine Stimme'}</span><button class="btn ${e.meineWahl===x.id?'':'ghost'}" data-lbw="${x.id}" ${a.meinTeam.abgegeben?'disabled':''}>${e.meineWahl===x.id?'✔ Deine Stimme':'Dafür stimmen'}</button></div>`).join('')}</div>`:'<p class="hint">Noch keine Entwürfe. Jede Person gestaltet zuerst in der Mission „Produkt designen“ einen eigenen Entwurf.</p>'}
-    ${e.liste.some(x=>x.meins)?'':'<button class="btn" data-edlb="oeffnen">🎨 Meinen Entwurf gestalten</button>'}
-  </section>`;
-}
-/* ----- Runden 1 bis 3: gemeinsame Aufgabe, jede Rolle liefert ihren Teil ----- */
-function afKarte(a){
-  const A=a.meinTeam.aufgabe; if(!A) return '';
-  const m={1:'lage',2:'raus',3:'strategie'}[A.q]||'lage', zu=a.meinTeam.abgegeben;
-  const eingabe=x=>{
-    if(x.typ==='text') return `<textarea id="af-${x.rolle}" rows="3" maxlength="400" placeholder="Eure Antwort">${lbEsc(x.wert||'')}</textarea>`;
-    if(x.typ==='zahl'||x.typ==='preis') return `<div class="af-zahl"><input id="af-${x.rolle}" type="text" inputmode="decimal" value="${x.wert!=null?String(x.wert).replace('.',','):''}" placeholder="Zahl"><span>${lbEsc(x.einheit)}</span></div>`;
-    return `<select id="af-${x.rolle}"><option value="">Bitte wählen …</option>${x.o.map((o,i)=>{ const v=Array.isArray(o)?o[0]:i, n=Array.isArray(o)?o[1]:o; return `<option value="${v}" ${x.wert!=null&&String(x.wert)===String(v)?'selected':''}>${lbEsc(n)}</option>`; }).join('')}</select>`;
-  };
-  const anzeige=x=>{ if(x.wert==null) return '<em>⏳ noch offen</em>'; if(x.o){ const o=x.o.find((o,i)=>String(Array.isArray(o)?o[0]:i)===String(x.wert)); return lbEsc(Array.isArray(o)?o[1]:o||''); } return x.typ==='zahl'||x.typ==='preis'?lbEsc(String(x.wert).replace('.',','))+(x.einheit?' '+lbEsc(x.einheit):''):lbEsc(String(x.wert)); };
-  return `<section class="lb-karte af-karte" data-m="${m}"><h3>${A.titel}: eure gemeinsame Aufgabe</h3><p>${A.ziel} <b>${A.teile.filter(x=>x.wert!=null).length} von ${A.teile.length}</b> Teilen erledigt.</p>
-    ${A.teile.slice().sort((x,y)=>(y.mein?1:0)-(x.mein?1:0)).map(x=>`<div class="af-teil ${x.mein?'mein':''} ${x.ok?'ok':x.wert!=null?'falsch':''}"><p class="af-kopf"><b>${a.rollen[x.rolle]}</b> <span>${lbEsc(x.wer.join(', ')||'niemand')}</span>${x.ok?' ✅':''}</p><p class="af-frage">${x.f}</p>
-      ${x.mein&&!zu?`${x.info?`<p class="af-info">📄 Nur für dich: ${lbEsc(x.info)}</p>`:''}${eingabe(x)}${x.tipp?`<p class="af-tipp">❌ Noch nicht richtig. Tipp: ${lbEsc(x.tipp)}</p>`:''}<button class="btn" data-af="${x.rolle}">${x.wert!=null?'Ändern':'Abschicken'}</button>`:`<p class="af-antwort">${anzeige(x)}</p>`}</div>`).join('')}
-  </section>`;
-}
-const SZ_INFO={kopie:['🪞','Nachahmer','Den Marktführer nachmachen, nur etwas günstiger. Spart Entwicklungskosten, aber das Image wächst langsamer.'],
-  billig:['💸','Billiganbieter','Der günstigste Anbieter sein: einfache Ausführung, niedrige Kosten, große Mengen, kleine Marge.'],
-  premium:['💎','Premium-Marke','Die Besten statt die Billigsten: hohe Qualität, Design, hoher Preis, starkes Image, kleinere Mengen.']};
-function szKarte(a){
-  const z=a.meinTeam.szenario; if(!z) return '';
-  const c=z.check, ok=c.filter(x=>x.ok).length;
-  return `<section class="lb-karte sz-karte sz-${z.k}" data-m="lage abgabe"><h3>${z.icon} Euer Auftrag: ${z.n}</h3><p class="sz-auftrag">${lbEsc(z.auftrag)}</p>
-    ${c.length?`<p><b>🎯 Strategie-Check: ${ok} von ${c.length} passen</b></p><ul class="sz-check">${c.map(x=>`<li class="${x.ok?'ok':'nein'}">${x.ok?'✅':x.offen?'⬜':'⚠️'} ${lbEsc(x.t)}${x.offen?' <small>(noch nicht entschieden)</small>':''}</li>`).join('')}</ul>${ok/c.length>=.8?'<p class="hint">Klare Linie! Die passende Kundschaft erkennt euch.</p>':'<p class="hint">Noch nicht stimmig. Eine klare Linie bringt mehr Kundschaft und Strategie-Punkte.</p>'}`
-      :'<p class="hint">Ab Runde 3 prüft der Strategie-Check, ob eure Entscheidungen zum Auftrag passen.</p>'}</section>`;
-}
-function szVergleich(a){
-  const g={}; a.teams.filter(t=>t.szen).forEach(t=>{ (g[t.szen]=g[t.szen]||[]).push(t); });
-  const ks=Object.keys(g); if(!ks.length) return '';
-  const avg=(l,f)=>l.reduce((x,t)=>x+f(t),0)/l.length;
-  return `<h3>🎯 Welche Strategie hat sich gelohnt?</h3><table class="sp-tab alt"><tr><th>Strategie</th><th>Teams</th><th>Ø Gewinn</th><th>Ø Punkte</th><th>Ø Strategie-Treue</th></tr>
-    ${ks.map(k=>`<tr><td>${SZ_INFO[k][0]} ${SZ_INFO[k][1]}</td><td>${g[k].map(t=>lbEsc(t.name)).join(', ')}</td><td>${g[k].some(t=>t.summe!=null)?euro(avg(g[k],t=>t.summe||0)):'–'}</td><td>${zahl(avg(g[k],t=>t.punkte.gesamt),0)}</td><td>${zahl(avg(g[k],t=>t.punkte.strategie||0),0)}</td></tr>`).join('')}</table>
-    <div class="sz-reflex"><h4>💬 Besprecht in der Klasse</h4><ol>
-      <li>Welche Strategie hat in diesem Markt am meisten Gewinn gebracht? Woran lag das?</li>
-      <li>Billig bringt viele Käufer, Premium eine hohe Marge pro Stück. Was ist auf Dauer sicherer?</li>
-      <li>Wo ist euer Team vom Auftrag abgewichen, und was ist dann passiert?</li>
-      <li>Nachahmen ist oft erlaubt. Wo beginnt Produktpiraterie (Marke, Design- und Patentschutz)?</li>
-      <li>Welche Strategie würdet ihr für ${lbEsc(a.produkt.n)} in der Wirklichkeit wählen und warum?</li></ol></div>`;
-}
-const szSpielBasis=lbSpiel;
-lbSpiel=function(a){ return szSpielBasis(a).replace('<div class="lb-karten">',szKarte(a)+'<div class="lb-karten">'); };
-const afSpielBasis=lbSpiel;
-lbSpiel=function(a){ return afSpielBasis(a).replace('<div class="lb-karten">',afKarte(a)+'<div class="lb-karten">'); };
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-af]'); if(!b) return;
-  const r=b.dataset.af, el=document.getElementById('af-'+r); if(!el) return;
-  if(el.value===''){ toast('Bitte zuerst etwas eingeben.'); return; }
-  if(document.activeElement) document.activeElement.blur();
-  lbTu('antwort',{rolle:r, wert:el.value}).then(x=>{ if(!x) return; const t=x.meinTeam&&x.meinTeam.aufgabe&&x.meinTeam.aufgabe.teile.find(y=>y.rolle===r); toast(t&&t.ok?'Richtig, eingetragen!':t&&t.tipp?'Noch nicht richtig. Schaut auf den Tipp.':'Eingetragen.'); });
-});
-const abSpielBasis=lbSpiel;
-lbSpiel=function(a){ return abSpielBasis(a).replace('<div class="lb-karten">',abKarte(a)+'<div class="lb-karten">'); };
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-lbw]'); if(!b||b.disabled) return;
-  lbTu('waehle',{id:b.dataset.lbw}).then(r=>{ if(r) toast('Stimme gezählt.'); });
-});
 /* ---------- Solo gegen KI, Chance der Runde, Marktforschung und Quizshow ---------- */
 
 /* ----- Selbst gegen die KI spielen ----- */
@@ -7541,8 +7398,7 @@ const RD_AUFTRAG={ /* je Runde: Leitung, Werbung, Vertrieb, Produkt, Controlling
 };
 const RD_REIHE=['leitung','werbung','vertrieb','produkt','controlling'];
 const rdAuftragBasis=lbSpiel;
-lbSpiel=function(a){ return rdAuftragBasis(a); };
-const rdAuftragAlt=function(a){
+lbSpiel=function(a){
   const texte=RD_AUFTRAG[a.quartal>9?3+(a.quartal-10)%6:a.quartal]||RD_AUFTRAG[3];
   const karte=`<section class="lb-karte meine rd-auftrag" data-m="lage"><h3>🎯 Dein Auftrag in dieser Runde</h3>${a.ich.rollen.map(r=>`<p><span class="rd-rolle">${a.rollen[r]}</span> ${texte[RD_REIHE.indexOf(r)]}</p>`).join('')||'<p>Unterstütze dein Team.</p>'}</section>`;
   return rdAuftragBasis(a).replace('<div class="lb-karten">',karte+'<div class="lb-karten">');
@@ -7628,7 +7484,7 @@ lbSeiten=function(a){
 const RD_FUER={leitung:'Worauf sollen wir uns als Team einigen?', werbung:'Was braucht die Werbung, und was kann sie versprechen?', vertrieb:'Welcher Preis und Verkaufsweg ist machbar, und warum?', produkt:'Was bauen wir, und was bedeutet das für Preis und Werbung?', controlling:'Was können wir uns leisten, und wo ist das Risiko?'};
 const rdBrettBasis=lbSpiel;
 lbSpiel=function(a){
-  const html=rdBrettBasis(a), L=a.meinTeam.beitraege||[]; if(true||a.solo||L.length<2) return html;
+  const html=rdBrettBasis(a), L=a.meinTeam.beitraege||[]; if(a.solo||L.length<2) return html;
   const ich=L.find(x=>x.ich), fertig=L.filter(x=>x.text).length;
   const karte=`<section class="lb-karte rd-brett" data-m="lage abgabe"><h3>🧩 Teambrett: ${fertig} von ${L.length} Beiträgen</h3><p class="hint">Jede Rolle liefert den anderen eine Information. Erst wenn alle da sind, kann abgegeben werden. Dafür gibt es 3 Teampunkte.</p>
     ${L.map(x=>`<p class="${x.text?'da':''}"><span class="rd-rolle">${x.rollen.map(r=>a.rollen[r]).join(', ')}</span> <b>${lbEsc(x.name)}:</b> ${x.text?lbEsc(x.text):'<em>fehlt noch</em>'}</p>`).join('')}
