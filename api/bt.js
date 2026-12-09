@@ -103,6 +103,7 @@ module.exports = async (req, res) => {
       const o = {
         pts: Number(p.pts) || 0,
         qi: Number(p.qi) || 0,
+        ch: Number(p.ch) || 0,
         best: Number(p.best) || 0,
         hints: Number(p.hints) || 0,
         d: p.d ? 1 : 0,

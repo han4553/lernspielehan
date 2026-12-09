@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/vom-baum-zum-schreibtisch",
+      "destination": "/vom-baum-zum-schreibtisch/Vom_Baum_zum_Schreibtisch.html"
+    },
+    {
+      "source": "/vom-baum-zum-schreibtisch/",
+      "destination": "/vom-baum-zum-schreibtisch/Vom_Baum_zum_Schreibtisch.html"
+    },
+    {
       "source": "/zeitreise-buerotec",
       "destination": "/zeitreise-buerotec/Zeitreise_BueroTec.html"
     },
