@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/zeitreise-buerotec",
+      "destination": "/zeitreise-buerotec/Zeitreise_BueroTec.html"
+    },
+    {
+      "source": "/zeitreise-buerotec/",
+      "destination": "/zeitreise-buerotec/Zeitreise_BueroTec.html"
+    },
+    {
       "source": "/wirtschaftspolitik",
       "destination": "/wirtschaftspolitik/Kabinett_Kaufstadt.html"
     },
