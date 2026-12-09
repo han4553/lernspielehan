@@ -137,6 +137,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:90}
  #bubble{bottom:0;width:100vw;border-radius:18px 18px 0 0;max-height:58vh;border-left:0;border-right:0;border-bottom:0}
  #bBody{font-size:15px}
 }
+.know{background:#fff;border:2px solid #1A3C6E;border-radius:12px;padding:10px 12px;margin:10px 0}.sek{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.sek div{border:1px solid #bbb;border-radius:10px;padding:7px 9px;font-size:14px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -424,6 +425,7 @@ ST.forEach((s,i)=>{const [x,y,w,h]=s.box;const g=E('g',{id:'lock'+i,class:'locko
 const CHS=[
 {t:'Forst & Hof · 1955',ic:'🌲',photo:'ernte',
  case:'1955 auf der Schwäbischen Alb: Opa Heinz ist 19 und arbeitet als Holzfäller im Forstbetrieb. Seine Schwester hilft bei der Gerstenernte auf dem Hof, der Nachbar arbeitet im Sägewerk, die Tante im Dorfladen. Jonas fragt: „Und wer davon war jetzt ‚Wirtschaft‘?“ – „Alle“, lacht Opa Heinz, „nur ganz verschieden.“',
+ wissen:'<div class="know"><b>📘 Erst kurz erklärt: die drei Wirtschaftssektoren</b><div class="sek"><div><b>🌾 Primärer Sektor</b><br>gewinnt <b>Rohstoffe</b> aus der Natur.<br><small>z. B. Ackerbau, Viehzucht, Waldwirtschaft, Fischerei, Bergbau</small></div><div><b>🏭 Sekundärer Sektor</b><br><b>verarbeitet</b> Rohstoffe zu Produkten.<br><small>z. B. Fabrik, Handwerksbetrieb, Baufirma, Brauerei</small></div><div><b>🛒 Tertiärer Sektor</b><br>erbringt <b>Dienstleistungen</b>, stellt also nichts her.<br><small>z. B. Supermarkt, Bahn, Bank, Arztpraxis, Schule</small></div></div><small>Eselsbrücke: erst gewinnen, dann verarbeiten, dann bedienen.</small></div>',
  goal:'Du kannst Betriebe den drei Wirtschaftssektoren zuordnen und erklären, warum der primäre Sektor geschrumpft ist.',
  merke:'<b>Wirtschaftssektoren:</b> Der <b>primäre Sektor</b> stellt Rohstoffe bereit (Land- und Forstwirtschaft, Fischerei). Der <b>sekundäre Sektor</b> verarbeitet sie weiter (Industrie, Handwerk, Bau). Der <b>tertiäre Sektor</b> erbringt Dienstleistungen (Handel, Verkehr, Banken, Versicherungen …).',
  card:['🃏 Jeder Fünfte im Feld','1955 arbeiteten 18,5 % aller Erwerbstätigen in Land- und Forstwirtschaft – 2025 nur noch 1,2 %, also gut jeder Hundertste.'],
@@ -567,7 +569,7 @@ function toast(h,p,btn,auto){const t=$('#toast');t.innerHTML=`<h4>${h}</h4><p>${
 /* ============== ABLAUF ============== */
 function startChapter(c){S.ch=c;S.ti=0;S.stage='intro';if(S.reached<c)S.reached=c;document.getElementById('lock'+c).classList.add('gone');save();tabs();stats();hsL.innerHTML='';focusStation(c,900);walkTo(ST[c].box[0]+40,()=>chapterIntro(c))}
 function chapterIntro(c){const ch=CHS[c];const mix=ch.tasks.map(t=>TYPE[t.type].split(' ')[0]).join(' ');const ph=ch.photo?`<div><img class="photo" src="${IMG[ch.photo]}" alt=""><div class="cred">${PHOTOS[ch.photo].c}<br>${PHOTOS[ch.photo].cr}</div></div>`:`<div style="font-size:56px;text-align:center">${ch.ic}</div>`;
- openBubble(`Station ${c+1}: ${ch.t}`,`<div class="scene">${ph}<div><p><b>📖 Eingangsfall</b></p><p>${ch.case}</p></div></div><div class="goal">🎯 <b>Lernziel:</b> ${ch.goal}</div><p class="mix">Aufgaben dieser Station: ${mix} · max. ${maxCh(c)} Punkte</p><div class="row"><button class="btn org" id="go">Los geht’s ➜</button></div>`);
+ openBubble(`Station ${c+1}: ${ch.t}`,`<div class="scene">${ph}<div><p><b>📖 Eingangsfall</b></p><p>${ch.case}</p></div></div><div class="goal">🎯 <b>Lernziel:</b> ${ch.goal}</div>${ch.wissen||''}<p class="mix">Aufgaben dieser Station: ${mix} · max. ${maxCh(c)} Punkte</p><div class="row"><button class="btn org" id="go">Los geht’s ➜</button></div>`);
  $('#go').onclick=()=>{closeBubble();S.stage='task';save();nextHS()}}
 function nextHS(){const t=CHS[S.ch].tasks[S.ti];focusStation(S.ch,700);showHS(t);walkTo(t.at[0]);hintbar(`❓ Tippe auf das orange Fragezeichen (${S.ti+1}/${CHS[S.ch].tasks.length})`)}
 let TAP=null,curT=null,hintsUsed=0;
