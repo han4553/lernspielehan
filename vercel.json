@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/lagerlotse",
+      "destination": "/lagerlotse/LagerLotse.html"
+    },
+    {
+      "source": "/lagerlotse/",
+      "destination": "/lagerlotse/LagerLotse.html"
+    },
+    {
       "source": "/vom-baum-zum-schreibtisch",
       "destination": "/vom-baum-zum-schreibtisch/Vom_Baum_zum_Schreibtisch.html"
     },
