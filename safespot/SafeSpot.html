@@ -129,7 +129,7 @@ button,.card,.tab{touch-action:manipulation}
 #hintArrow svg{width:40px;height:40px;transition:transform .12s}
 #hintArrow .lbl{margin-top:4px;background:#0b2a5bdd;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px;display:inline-block;white-space:nowrap}
 @media (orientation:landscape) and (max-height:430px){#hintArrow{top:calc(70px + env(safe-area-inset-top));left:auto;right:calc(80px + env(safe-area-inset-right));transform:none}}
-#btnHelp,#btnFs{display:none!important}
+#btnHelp,#btnFs,#start .box,#start .strip{display:none!important}
 </style>
 <script id="mobfix-js">
 (function(){try{
@@ -180,12 +180,16 @@ document.addEventListener("fullscreenchange",function(){try{if(document.fullscre
   <div class="screen" id="tutIntro"><div class="wrap">
     <h1>👋 So spielst du</h1>
     <p class="sub">Eine kurze Einführung – wir üben an der <b>ersten Gefahr</b>: dem Fußweg über die Fahrgasse auf dem Parkplatz.</p>
+    <div class="box"><b>Dein Auftrag:</b> Du bist Sicherheitsbeauftragte/r. In Büro und Lager fehlen Sicherheitszeichen. Erkunde die Räume, erkenne die Gefahren und bringe das <b>passende Schild</b> aus dem Katalog an der richtigen Stelle an. Oben siehst du immer, wie viele Gefahren noch offen sind.</div>
     <div class="box"><ul style="margin:0;padding-left:20px">
       <li><b>Bewegen:</b> Joystick links (PC: W A S D) · <b>Rennen:</b> 🏃 bzw. Shift · <b>Springen:</b> ⤒ bzw. Leertaste</li><li><b>Leitern und Aufzug:</b> davorstellen, dann den Aktionsknopf bzw. R drücken</li>
       <li><b>Umsehen:</b> rechte Bildschirmhälfte wischen (PC: Maus ziehen)</li>
       <li><b>Fadenkreuz in der Mitte:</b> ruhig = nichts Besonderes · <b>weiß pulsierend</b> = du bist im Bereich einer Gefahr · <b>rot pulsierend</b> = du zeigst genau auf sie</li>
       <li><b>Schild anbringen:</b> 📌 tippen, passendes Schild wählen, bestätigen</li>
-      <li><b>Maßnahme:</b> danach die wirksamste Maßnahme ankreuzen</li>
+      <li><b>Maßnahme:</b> danach die wirksamste Maßnahme ankreuzen (Rangfolge: beseitigen › technisch › organisatorisch › Schutzausrüstung)</li>
+      <li><b>Punkte:</b> richtiges Schild +10 (falsches −2), wirksame Maßnahme bis +10, Tipps kosten 2 Punkte</li>
+      <li><b>Hinweis 💡:</b> zeigt Bereich, Richtung und einen Pfeil zur nächsten Gefahr (begrenzt, −3 Punkte)</li>
+      <li><b>Schränke:</b> mit 🔍 öffnen (PC: Taste F) – das Inventar verrät die Gefahr</li>
     </ul></div>
     <div class="row"><button class="big" id="tutGo">▶ Los geht's – erste Gefahr üben</button><button class="sec" id="tutNo">Ohne Hinweise spielen</button></div>
   </div></div>
