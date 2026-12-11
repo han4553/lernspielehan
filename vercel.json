@@ -99,6 +99,14 @@
     {
       "source": "/marketing/",
       "destination": "/marketing/Kampagnen_Werkstatt_3D.html"
+    },
+    {
+      "source": "/safespot",
+      "destination": "/safespot/SafeSpot.html"
+    },
+    {
+      "source": "/safespot/",
+      "destination": "/safespot/SafeSpot.html"
     }
   ],
   "redirects": [
