@@ -129,6 +129,7 @@ button,.card,.tab{touch-action:manipulation}
 #hintArrow svg{width:40px;height:40px;transition:transform .12s}
 #hintArrow .lbl{margin-top:4px;background:#0b2a5bdd;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px;display:inline-block;white-space:nowrap}
 @media (orientation:landscape) and (max-height:430px){#hintArrow{top:calc(70px + env(safe-area-inset-top));left:auto;right:calc(80px + env(safe-area-inset-right));transform:none}}
+#btnHelp,#btnFs{display:none!important}
 </style>
 <script id="mobfix-js">
 (function(){try{
@@ -194,7 +195,7 @@ document.addEventListener("fullscreenchange",function(){try{if(document.fullscre
     <h1>🦺 SafeSpot – Sicherheitsrundgang</h1>
     <p class="sub">Kennzeichnung nach ASR A1.3 · Büro &amp; Lager</p>
     <div class="row" style="margin-bottom:6px"><input id="pname" placeholder="Name oder Kürzel (für die Auswertung)" maxlength="30" style="user-select:text;-webkit-user-select:text;flex:1;min-width:220px;padding:12px 14px;border-radius:12px;border:0;font-size:16px;font-family:inherit"></div>
-    <div class="row"><button class="big" id="btnStart">▶ Spielen</button><button class="sec" id="btnHelp">❓ Tutorial</button><button class="sec" id="btnFs" style="display:none">⛶ Vollbild</button></div>
+    <div class="row"><button class="big" id="btnStart">▶ Spiel starten</button><button class="sec" id="btnHelp">❓ Tutorial</button><button class="sec" id="btnFs" style="display:none">⛶ Vollbild</button></div>
     <div class="box"><b>Dein Auftrag:</b> Du bist Sicherheitsbeauftragte/r. In Büro und Lager fehlen Sicherheitszeichen. Erkunde die Räume, erkenne die Gefahren und bringe das <b>passende Schild</b> aus dem Katalog an der richtigen Stelle an.</div>
     <div class="box"><ul style="margin:0;padding-left:20px">
       <li><b>Bewegen:</b> Joystick links (am PC: WASD / Pfeiltasten) · <b>Rennen:</b> 🏃 / Shift · <b>Springen:</b> ⤒ / Leertaste</li><li><b>Leitern und Aufzug:</b> davorstellen und den Aktionsknopf bzw. R drücken (Feuerleiter, Leiter zur Dachluke, Aufzug im Bürogebäude)</li>
