@@ -50,7 +50,7 @@ const ACTIONS = {
     const cfg = b.cfg || {};
     const mode = ['zuord', 'match', 'pix', 'desc', 'cat', 'catd', 'cats', 'scn'].includes(cfg.mode) ? cfg.mode : 'mix';
     const vr = ['mix', 'desc', 'scene', 'sort'].includes(cfg.var) ? cfg.var : 'mix';
-    const n = mode === 'zuord' ? ({ mix: 9, desc: 3, scene: 6, sort: 4 })[vr] : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? [1, 2, 3] : [10, 15, 20]).includes(+cfg.n) ? +cfg.n : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? 2 : 10);
+    const n = mode === 'zuord' ? ({ mix: 9, desc: 3, scene: 6, sort: 4 })[vr] : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? [1, 2, 3] : [10, 15, 20, 30, 40, 50]).includes(+cfg.n) ? +cfg.n : ((mode === 'cat' || mode === 'catd' || mode === 'cats') ? 2 : 10);
     const cats = String(cfg.cats || 'MPWEF').replace(/[^MPWEF]/g, '') || 'MPWEF';
     const m = {
       hk: rnd(12, 'abcdefghijklmnopqrstuvwxyz0123456789'),
