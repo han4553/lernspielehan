@@ -107,6 +107,14 @@
     {
       "source": "/safespot/",
       "destination": "/safespot/SafeSpot.html"
+    },
+    {
+      "source": "/konjunkturwelle",
+      "destination": "/konjunkturwelle/Konjunkturwelle.html"
+    },
+    {
+      "source": "/konjunkturwelle/",
+      "destination": "/konjunkturwelle/Konjunkturwelle.html"
     }
   ],
   "redirects": [
