@@ -25,7 +25,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:c
 .ib.lock::after{content:"🔒";position:absolute;right:-6px;top:-8px;font-size:11px}
 #badges{font-size:16px;letter-spacing:1px}
 #stage{position:fixed;left:0;right:0;bottom:0;top:46px}
-#map{width:100%;height:100%;display:block;touch-action:none;user-select:none;cursor:grab}
+#map{overflow:visible;width:100%;height:100%;display:block;touch-action:none;user-select:none;cursor:grab}
 #map text{font-family:"Segoe UI",system-ui,Arial,sans-serif;pointer-events:none}
 .el{transition:opacity .7s,transform .7s;transform-box:fill-box;transform-origin:center}
 .el.hid{opacity:0;pointer-events:none;transform:scale(.85)}
@@ -240,6 +240,40 @@ header{padding-top:max(6px,env(safe-area-inset-top));padding-left:max(10px,env(s
 @keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.5)}}
 .flap{transform-box:fill-box;transform-origin:center;animation:flap .5s ease-in-out infinite}
 @keyframes blink{0%,90%,100%{opacity:1}95%{opacity:.2}}
+body.noanim #animL{display:none}body.noanim .sway,body.noanim .bobs,body.noanim #map path[stroke-dasharray]{animation:none}
+
+/* ===== Optik-Politur ===== */
+html,body{background:linear-gradient(180deg,#bfe0f4 0,#e9f3f6 22%,#f6efe3 48%,#ebe0c9 100%) fixed}
+header{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,248,236,.94));box-shadow:0 2px 14px rgba(26,60,110,.12);border-bottom:0}
+header b,header .ttl{letter-spacing:.2px}
+.ib,.chip{box-shadow:0 1px 3px rgba(26,60,110,.12);transition:transform .15s,box-shadow .15s}
+.ib:active,.chip:active{transform:scale(.94)}
+@media(hover:hover){.ib:hover,.chip:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(26,60,110,.2)}}
+#bubble{border:0;border-radius:22px;box-shadow:0 18px 50px rgba(20,30,50,.32),0 0 0 2px var(--navy);overflow:hidden}
+#bubble::before{content:"";display:block;height:6px;flex:none;background:linear-gradient(90deg,#1A3C6E,#3b7dd8 45%,#E07A1F)}
+.badge{background:linear-gradient(135deg,#1A3C6E,#2f64b0);box-shadow:0 1px 4px rgba(26,60,110,.35);padding:3px 11px}
+.q{font-size:17px;line-height:1.4}
+.btn{background:linear-gradient(180deg,#2a5aa3,#1A3C6E);box-shadow:0 3px 0 #10284d,0 5px 10px rgba(26,60,110,.25);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #10284d}
+.btn.org{background:linear-gradient(180deg,#f29a43,#E07A1F);box-shadow:0 3px 0 #a85710,0 5px 10px rgba(224,122,31,.3)}
+.btn.sec{background:#fff;box-shadow:0 2px 0 #c9d4e6}
+.opt{border-width:2px;border-radius:14px;box-shadow:0 2px 0 #e3d3b1;transition:transform .12s,border-color .12s,background .12s;position:relative;padding-left:14px}
+@media(hover:hover){.opt:hover:not(.ok):not(.no){border-color:#E07A1F;background:#fffaf2;transform:translateX(3px)}}
+.opt:active{transform:scale(.99)}
+.opt.ok{box-shadow:0 2px 0 #2e9b5f}.opt.ok::after{content:"✓";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#2e9b5f;font-weight:900;font-size:20px}
+.know.kurz{background:linear-gradient(180deg,#f4f8ff,#fff);border-left:6px solid #1A3C6E;border-radius:14px;box-shadow:0 2px 8px rgba(26,60,110,.1)}
+.fb{border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.photo{border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#intro{background:radial-gradient(circle at 50% 18%,rgba(255,255,255,.97),rgba(233,243,246,.97) 40%,rgba(246,239,227,.97) 75%)}
+#intro .box{background:#fff;border-radius:28px;padding:26px 22px;box-shadow:0 20px 60px rgba(26,60,110,.22);max-width:640px;border:3px solid #fff;outline:2px solid #e0cfae}
+#intro h1{background:linear-gradient(90deg,#1A3C6E,#2f64b0 60%,#E07A1F);-webkit-background-clip:text;background-clip:text;color:transparent}
+#intro .box>div:first-child{animation:heroup 3s ease-in-out infinite alternate}
+@keyframes heroup{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+#startBtn{animation:startp 1.8s ease-in-out infinite}
+@keyframes startp{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes cloudf{from{transform:translateX(-300px)}to{transform:translateX(3400px)}}
+.cloud{animation:cloudf 120s linear infinite}
+body.noanim #startBtn,body.noanim #intro .box>div:first-child{animation:none}
 </style>
 </head>
 <body>
@@ -251,6 +285,7 @@ header{padding-top:max(6px,env(safe-area-inset-top));padding-left:max(10px,env(s
   <span class="chip" id="streak" title="Serie">🔥 0</span>
   <span id="badges" title="Stationsabzeichen"></span>
   <button class="ib" id="bAns" title="Meine Antworten">📝</button>
+  <button class="ib" id="bAnim" title="Animationen an/aus">🎬</button>
   <button class="ib" id="bFs" title="Vollbild">⛶</button>
  </div>
 </header>
@@ -338,6 +373,10 @@ const world=E('g',{id:'world'},svg);
 const bgL=E('g',{class:'dimmable'},world), sceneL=E('g',{class:'dimmable'},world), elL=E('g',{},world), lockL=E('g',{},world), hsL=E('g',{},world), avL=E('g',{},world);
 
 // Himmel & Boden
+// Rand-Erweiterung (Letterbox)
+[[-4000,0,'#e8efe0','#c9dba6'],[W,0,'#d4e6f3','#cfd8d6']].forEach(([x,_,a,b])=>{E('rect',{x,y:-4000,width:4000,height:4350,fill:a},bgL);E('rect',{x,y:350,width:4000,height:4650,fill:b},bgL)});
+E('rect',{x:W,y:735,width:4000,height:265,fill:'url(#water)'},bgL);E('rect',{x:W,y:1000,width:4000,height:3000,fill:'#4f86b8'},bgL);
+E('rect',{x:0,y:-4000,width:W,height:4000,fill:'url(#sky)'},bgL);E('rect',{x:0,y:H,width:W,height:3000,fill:'url(#ground)'},bgL);
 E('rect',{x:0,y:0,width:W,height:H,fill:'url(#sky)'},bgL);
 const paintG=E('g',{filter:'url(#paint)'},bgL);
 E('path',{d:'M0,300 C250,230 420,270 640,250 S1000,200 1250,260 S1700,230 1950,270 S2400,220 2700,260 S2950,240 3100,250 L3100,1000 L0,1000Z',fill:'#cfdcc4',opacity:.8},paintG);
@@ -634,6 +673,8 @@ const EXTRA=[
 ];
 EXTRA.slice().sort((a,b)=>a[0]-b[0]||b[1]-a[1]).forEach(([c,i,t])=>CHS[c].tasks.splice(i,0,t));
 [[0,'pop','feld'],[0,'tap','saege'],[0,'est','ernte'],[1,'multi','cnc'],[1,'build','montage'],[1,'fill','fabrik'],[2,'chain','nbauftrag'],[3,'pop','lkw'],[3,'order','nbauftrag'],[4,'dist','buero'],[4,'est','buero'],[5,'order','hafen'],[5,'pairs','hafen']].forEach(([c,ty,im])=>{const t=CHS[c].tasks.find(x=>x.type===ty&&!x.img);if(t)t.img=im});
+const ERK={"0,1": "Im Memory liegen Begriffe und Erklärungen verdeckt. Decke zwei Karten auf: Passen sie zusammen, bleiben sie offen. Die Wirtschaft wird nach der Art der Arbeit in drei Bereiche (Sektoren) eingeteilt.", "0,2": "<b>Erwerbstätige</b> sind alle Menschen, die arbeiten, um Geld zu verdienen. Zum <b>primären Sektor</b> gehören alle Betriebe, die etwas aus der Natur gewinnen: Landwirtschaft, Forstwirtschaft, Fischerei.", "0,3": "Zum <b>sekundären Sektor</b> gehören Betriebe, die Rohstoffe zu Produkten verarbeiten. Ein <b>Zwischenprodukt</b> wird danach noch weiterverarbeitet, z. B. Bretter aus Baumstämmen.", "0,4": "<b>Primärer Sektor</b>: Hier wird etwas aus der Natur gewonnen (ernten, fällen, fangen). Wer etwas weiterverarbeitet, verkauft oder verwaltet, gehört nicht dazu.", "0,5": "<b>Erwerbstätige</b> sind Menschen mit bezahlter Arbeit. Der <b>Sektoranteil</b> sagt, wie viel Prozent aller Erwerbstätigen in einem Bereich arbeiten. Entscheide nach deinem Gefühl, ob der echte Wert höher oder niedriger ist.", "0,6": "Eine <b>Dienstleistung</b> kann man nicht anfassen: Transport, Beratung, Verkauf, Bankgeschäfte, Pflege. Sie gehört zum <b>tertiären Sektor</b>.", "0,7": "<b>Produktivität</b> bedeutet: Wie viel schafft ein Beschäftigter in derselben Zeit? Mit Maschinen, Dünger und besserem Saatgut erntet ein Landwirt heute viel mehr als früher.", "1,0": "Zum <b>sekundären Sektor</b> gehören Industrie, Handwerk und Bau. Sie verarbeiten Rohstoffe zu Produkten, z. B. Fabriken, Schreinereien und Baufirmen.", "1,2": "<b>Betriebsmittel</b> sind Dinge, die ein Betrieb dauerhaft nutzt, um zu produzieren: Maschinen, Gebäude, Fahrzeuge, Software. Was beim Produzieren verbraucht wird oder ins Produkt eingeht, ist kein Betriebsmittel. Die menschliche Arbeit ist ein eigener Produktionsfaktor.", "1,3": "<b>Fremdbauteil</b>: fertiges Teil von einem anderen Betrieb, das in das eigene Produkt eingebaut wird. <b>Handelsware</b>: wird unverändert weiterverkauft. <b>Rohstoff</b>: Hauptbestandteil des Produkts, z. B. Holz.", "1,4": "<b>Werkstoffe</b> sind alle Materialien, aus denen ein Produkt entsteht. Der <b>Rohstoff</b> ist der Hauptbestandteil, z. B. Holz bei Möbeln.", "1,5": "<b>Werkstoffarten</b>: Rohstoff (Hauptbestandteil), Hilfsstoff (kleiner Bestandteil, z. B. Leim), Betriebsstoff (wird verbraucht, z. B. Öl, Strom), Fremdbauteil (fertiges Teil von außen), Handelsware (wird unverändert weiterverkauft).", "1,6": "<b>Betriebsmittel</b>: werden dauerhaft genutzt. <b>Hilfsstoff</b>: wird Bestandteil des Produkts (Leim, Schrauben). <b>Betriebsstoff</b>: wird verbraucht (Öl, Strom). <b>Ausführende Arbeit</b>: Aufgaben erledigen. <b>Leitende Arbeit</b>: Mitarbeiter führen und Entscheidungen treffen.", "1,7": "Rohstoff = Hauptbestandteil, Hilfsstoff = kleiner Bestandteil (Leim, Schrauben), Betriebsstoff = wird verbraucht (Öl, Strom), Fremdbauteil = fertiges Teil von außen.", "1,9": "<b>Werkstoffarten</b>: Rohstoff (Hauptbestandteil), Hilfsstoff (kleiner Bestandteil, z. B. Leim), Betriebsstoff (wird verbraucht), Fremdbauteil (fertiges Teil von außen), Handelsware (unverändert weiterverkauft).", "2,1": "Zwischen Betrieb und Märkten fließen <b>Güter</b> (Waren, Leistungen), <b>Geld</b> und <b>Informationen</b>. Ein <b>Markt</b> ist der Ort, an dem Anbieter und Käufer zusammenkommen, z. B. Beschaffungsmarkt, Absatzmarkt, Arbeitsmarkt, Finanzmarkt.", "2,2": "Auf dem <b>Absatzmarkt</b> verkauft ein Betrieb seine Produkte. Auf dem <b>Beschaffungsmarkt</b> kauft er Material und Waren ein.", "2,3": "Der <b>Finanzmarkt</b> ist der Markt für Geld (Banken, Kredite). Der <b>Arbeitsmarkt</b> ist der Markt für Arbeitskräfte, der <b>Beschaffungsmarkt</b> der für Material.", "2,4": "Der <b>Mindestlohn</b> ist die gesetzliche Untergrenze für den Stundenlohn. <b>Kalkulieren</b> heißt: die Kosten und den Preis eines Produkts berechnen.", "2,5": "Eine <b>Wirkungskette</b> zeigt, wie ein Ereignis das nächste auslöst. Wähle bei jedem Schritt die Folge, die logisch daraus entsteht. <b>Personalkosten</b> sind Löhne und Gehälter.", "2,6": "Schätze, ob der echte Wert höher oder niedriger liegt als die genannte Zahl. Der <b>tertiäre Sektor</b> umfasst Dienstleistungen, der <b>sekundäre</b> Industrie und Handwerk.", "2,7": "Drehe das Rad. Je nach Feld kommt eine Frage zu den vier Märkten: Beschaffungsmarkt (Einkauf), Absatzmarkt (Verkauf), Arbeitsmarkt (Personal), Finanzmarkt (Geld).", "3,0": "Ein <b>Kundenauftrag</b> läuft immer ähnlich ab: Der Kunde fragt an, der Betrieb prüft und bietet an, der Kunde bestellt, der Betrieb bestätigt, liefert und schreibt die Rechnung.", "3,2": "<b>Güterfluss</b> = Ware wird bewegt. <b>Geldfluss</b> = Zahlung. <b>Informationsfluss</b> = Anfrage, Angebot, Bestellung. Tippe die Wörter an, die nicht stimmen.", "3,3": "Im Betrieb kümmert sich der <b>Einkauf</b> um Material, die <b>Produktion</b> um die Herstellung, der <b>Vertrieb</b> um den Verkauf, die <b>Buchhaltung</b> um Rechnungen und das <b>Lager</b> um die Aufbewahrung.", "3,4": "<b>Güterfluss</b> bedeutet: Waren oder Leistungen wandern von einem zum anderen. Papiere und Geld zählen nicht dazu.", "3,5": "<b>Netto</b> ist der Preis ohne Steuer. Dazu kommen 19 % <b>Umsatzsteuer</b>. Der Rechnungsbetrag mit Steuer (<b>brutto</b>) ist deshalb höher. Du darfst grob schätzen.", "3,6": "<b>Anfrage</b>: Kunde fragt. <b>Angebot</b>: Betrieb nennt Preis und Bedingungen. <b>Auftragsbestätigung</b>: Betrieb sagt zu. <b>Lieferschein</b>: liegt der Ware bei. <b>Rechnung</b>: Aufforderung zu zahlen.", "3,7": "Hier gibt es keine perfekte Lösung. Überlege, was die Entscheidung den Betrieb kostet und was die Kundin davon hat.", "4,0": "Die Wirtschaft verändert sich in Epochen: Zuerst arbeiten die meisten in der Landwirtschaft, dann in Fabriken, dann bei Dienstleistungen, zuletzt mit Daten und Wissen.", "4,2": "Mit Maschinen, Dünger und Züchtung erntet ein Landwirt heute viel mehr als früher. Schätze, wie viele Menschen er mit seiner Arbeit ernährt.", "4,3": "<b>Strukturwandel</b> heißt: Die Beschäftigung verschiebt sich zwischen den Sektoren. Wähle bei jedem Schritt die Folge, die logisch daraus entsteht.", "4,4": "Im <b>Fünf-Sektoren-Modell</b> wird der Dienstleistungsbereich genauer aufgeteilt: tertiär (Handel, Verkehr), quartär (Information und Wissen, z. B. Software, Forschung) und quintär (Gesundheit, Bildung, Pflege, Staat).", "4,5": "Stell dir 100 Erwerbstätige im Jahr 1991 vor: Wie viele arbeiten in der Landwirtschaft, wie viele in Fabriken und Handwerk, wie viele bei Dienstleistungen? Die Summe muss 100 ergeben.", "4,6": "<b>Tertiärer Sektor</b> = Dienstleistungen wie Handel, Verkehr, Pflege, Banken und Bildung.", "4,8": "<b>Sachleistung</b>: Ein Gegenstand wird hergestellt. <b>Dienstleistung</b>: eine Tätigkeit ohne Gegenstand. Das <b>Handwerk</b> fertigt oft einzelne Stücke nach Kundenwunsch.", "4,9": "Ein Dienstleistungsbetrieb erbringt eine Leistung für andere. <b>Transport</b> bringt Menschen oder Waren von A nach B.", "4,10": "Betriebe werden nach vier Merkmalen eingeordnet: Sektor, Art der Leistung (Sach- oder Dienstleistung), Eigentümer (privat oder staatlich) und Ziel (Profit oder Non-Profit).", "4,11": "Der <b>Strukturwandel</b> hat mehrere Ursachen: Technik (höhere Produktivität), wachsender Wohlstand (andere Nachfrage) und Digitalisierung.", "5,0": "Eine <b>Lieferkette</b> ist der Weg eines Produkts vom Rohstoff bis zum Endkunden. Jeder Betrieb liefert an den nächsten.", "5,1": "<b>Beschaffung</b> ist der Einkauf, <b>Absatz</b> der Verkauf. Decke je zwei Karten auf, die zusammengehören.", "5,2": "Das <b>Sägewerk</b> zersägt Baumstämme (Rundholz) zu Brettern. Das <b>Spanplattenwerk</b> stellt Platten her. Überlege, was bei jedem Betrieb hereinkommt und was herausgeht.", "5,3": "Das <b>Lieferkettengesetz</b> verpflichtet große Unternehmen, bei ihren Zulieferern auf Menschenrechte und Umwelt zu achten. Ob ein Unternehmen darunter fällt, hängt von der Zahl der Beschäftigten ab.", "5,4": "Die <b>Möbelindustrie</b> besteht aus Betrieben, die Möbel in Serie herstellen. Beschäftigte sind Menschen mit Arbeitsvertrag im Betrieb. Schätze grob.", "5,5": "<b>Nominal</b> heißt: in Euro gerechnet, ohne Preisänderungen herauszurechnen. Entscheide, ob der Wert höher oder niedriger ausfällt.", "5,6": "<b>Lieferverzug</b> heißt: Die Ware kommt später als vereinbart. Überlege, was im Betrieb davon abhängt.", "5,7": "Ein <b>Sicherheitsbestand</b> ist ein Vorrat im Lager, der Engpässe überbrückt. Lagern bindet Geld (Kapital) und braucht Platz. Eine perfekte Lösung gibt es nicht.", "5,8": "Das <b>gesamtwirtschaftliche Umfeld</b> umfasst alle Einflüsse von außen: Märkte, Löhne, Gesetze und Lieferketten."};Object.keys(ERK).forEach(k=>{const [c,i]=k.split(',').map(Number);const t=CHS[c].tasks[i];if(t&&!t.erk)t.erk=ERK[k]});
+const ZUSATZ=[[0, 4], [0, 5], [1, 4], [1, 6], [1, 9], [2, 5], [2, 6], [2, 7], [3, 4], [3, 6], [3, 7], [4, 5], [4, 9], [4, 10], [5, 3], [5, 4], [5, 5], [5, 7]];ZUSATZ.forEach(([c,i])=>{const t=CHS[c].tasks[i];if(t)t.z=1});
 const TYPE={est:'🎚️ Schätzen',mc:'🔘 Auswahl',num:'🧮 Rechnen',order:'↕️ Reihenfolge',assign:'🧺 Zuordnen',tf:'✅ Stimmt’s?',hl:'⬆️⬇️ Mehr/weniger',decide:'🤔 Entscheiden',tap:'👆 Antippen',open:'💭 Denkfrage',pairs:'🃏 Memory',fill:'✏️ Lückentext',mark:'🔍 Fehler-Detektiv',chain:'🔗 Kette bauen',word:'🔤 Lösungswort',dist:'📊 Verteilen',who:'🕵️ Wer bin ich?',multi:'☑️ Mehrfachwahl',pop:'🫧 Blasen platzen',build:'🏭 Fließband',wheel:'🎡 Glücksrad'};
 
 /* ============== ZUSTAND ============== */
@@ -708,6 +749,7 @@ document.getElementById('sc_forest').classList.add('sway');
 (()=>{const sh=ship;sh.classList.add('bobs');for(let r=0;r<2;r++){const wv=E('path',{d:'M2700,'+(915+r*14)+' '+'q15,-8 30,0 t30,0 '.repeat(18),fill:'none',stroke:'#7fb0d6','stroke-width':3,opacity:.7,class:'wave'},animL);wv.style.animationDelay=(-r*1.1)+'s'}})();
 for(let k=0;k<4;k++){const b=E('g',{class:'bird',transform:'translate(0,'+(262+k*34)+')'},animL);b.style.animationDelay=(-k*13)+'s';b.style.animationDuration=(48+k*9)+'s';const w=E('path',{d:'M-8,0 Q-4,-7 0,0 Q4,-7 8,0',fill:'none',stroke:'#3b3328','stroke-width':2,'stroke-linecap':'round'},b);w.setAttribute('class','flap');w.style.animationDelay=(-k*.2)+'s'}
 
+for(let k=0;k<6;k++){const c=E('g',{class:'cloud',opacity:.85},animL);c.style.animationDelay=(-k*20)+'s';c.style.animationDuration=(100+k*14)+'s';const y=70+(k%3)*38,s=.8+(k%3)*.25;const g=E('g',{transform:`translate(0,${y}) scale(${s})`},c);[[0,0,26],[28,-10,32],[62,0,26],[30,8,30]].forEach(([cx,cy,r])=>E('circle',{cx,cy,r,fill:'#fff'},g))}
 /* ============== UI: Kopf ============== */
 function tabs(){const n=$('#tabs');n.innerHTML='';const mk=(i,s)=>{const b=document.createElement('button');const open=S.teacher||i<=S.reached;b.className='tab'+(open?'':' lock');b.textContent=(open?'':'🔒 ')+s;b.onclick=()=>{if(!open){toast('🔒 Gesperrt','Diese Station spielst du frei, wenn du sie erreichst.',null,2200);return}[...n.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');focusStation(i)};n.appendChild(b)};mk(-1,'🗺️ Übersicht');ST.forEach((s,i)=>mk(i,`${CHS[i].ic} ${i+1}`))}
 function stats(){$('#pts').textContent='⭐ '+S.pts;const st=$('#streak');st.textContent='🔥 '+S.streak;st.classList.toggle('hot',S.streak>=3);$('#badges').textContent=S.badges.join('');$('#bAns').classList.toggle('lock',!(S.teacher||S.reached>=3))}
@@ -857,6 +899,9 @@ function panel(html){$('#pBody').innerHTML=html;$('#panel').classList.add('show'
 $('#pClose').onclick=()=>$('#panel').classList.remove('show');$('#panel').onclick=e=>{if(e.target.id==='panel')$('#panel').classList.remove('show')};
 function showAnswers(){const open=S.teacher||S.reached>=3;const items=Object.values(S.ans);const txt=items.map(a=>`<div class="tf"><b>${a.q}</b><p>${a.a}</p></div>`).join('')||'<p>Noch keine Antworten gespeichert.</p>';panel(`<h3>📝 Meine Antworten</h3>${open?'':'<div class="lockmsg">🔒 Wird an Station 4 freigeschaltet.</div>'}<div class="${open?'':'locked'}">${txt}${items.length&&open?'<div class="row"><button class="btn" id="cp">📋 Als Text kopieren</button></div>':''}</div>`);const cp=$('#cp');if(cp)cp.onclick=()=>{const s=items.map(a=>a.q+'\n'+a.a).join('\n\n');navigator.clipboard&&navigator.clipboard.writeText(s).then(()=>cp.textContent='✔ Kopiert')}}
 $('#bAns').onclick=showAnswers;
+(function(){let off=false;try{off=localStorage.getItem('bt_noanim')==='1'}catch(e){}try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&localStorage.getItem('bt_noanim')===null)off=true}catch(e){}
+const ap=()=>{document.body.classList.toggle('noanim',off);$('#bAnim').style.opacity=off?.45:1;try{const s=document.getElementById('map');off?s.pauseAnimations():s.unpauseAnimations()}catch(e){}};
+$('#bAnim').onclick=()=>{off=!off;try{localStorage.setItem('bt_noanim',off?'1':'0')}catch(e){}ap()};ap()})();
 function teacher(){S.teacher=true;$('#panel').classList.remove('show');CHS.forEach(ch=>ch.tasks.forEach(t=>reveal(t.reveal||[],false)));ST.forEach((_,i)=>document.getElementById('lock'+i).classList.add('gone'));tabs();stats();save();focusBox([0,0,W,H],900);toast('🔑 Lehrermodus','Alle Elemente und Stationen sind sichtbar. Info-Blasen (i) und Postkarten sind antippbar.',null,3000)}
 
 /* ============== KONFETTI ============== */
@@ -3263,6 +3308,7 @@ async function pollStudent(){
   if(r.me===null&&r.meta){ // von Lehrkraft entfernt
     leave('Du wurdest aus dem Raum entfernt.');return;
   }
+  applyMeta(r.meta);
   const ph=r.meta.ph;
   if(ph!==lastPh){onPhase(ph,r)}
   phase=ph;lastPh=ph;
@@ -3308,12 +3354,44 @@ function leave(msg){
   else closeP();
 }
 
+/* ---------- Eigene Aufgaben der Lehrkraft & Kurzversion ---------- */
+const CTYPES={mc:'🔘 Auswahl (eine richtig)',multi:'☑️ Mehrfachwahl',tf:'✅ Stimmt / stimmt nicht',order:'↕️ Reihenfolge',est:'🎚️ Schätzen'};
+function buildCustom(d,k){
+  const L=(d.l||[]).map(x=>String(x));const star=x=>/^\*/.test(x);const clean=x=>esc(x.replace(/^\*\s*/,''));
+  const t={type:d.t,at:[2640+(k%6)*70,520+(k%2)*90],q:esc(d.q||''),reveal:[],info:'',hints:[],cust:1,id:d.id};
+  if(d.e)t.erk=esc(d.e);
+  if(d.t==='mc'){t.opts=L.map(clean);t.c=Math.max(0,L.findIndex(star));t.why=esc(d.w||'')}
+  else if(d.t==='multi'){t.opts=L.map(clean);t.c=L.map((x,i)=>star(x)?i:-1).filter(i=>i>=0);t.why=esc(d.w||'')}
+  else if(d.t==='tf'){t.items=L.map(x=>[clean(x),star(x),esc(d.w||'')])}
+  else if(d.t==='order'){t.items=L.map(clean);t.why=esc(d.w||'')}
+  else if(d.t==='est'){const a=d.a||[0,100,50,10,''];const mn=+a[0],mx=+a[1];t.min=mn;t.max=mx;t.ans=+a[2];t.tol=+a[3];t.unit=a[4]?' '+esc(a[4]):'';const st=(mx-mn)/100;t.step=st>=1?Math.round(st):Math.max(.01,Math.round(st*100)/100);t.more=esc(d.w||'')}
+  return t;
+}
+function validCustom(d){
+  const L=(d.l||[]).filter(x=>x.trim());
+  if(!d.q||d.q.trim().length<5)return'Bitte eine Frage eintragen.';
+  const s=L.filter(x=>/^\*/.test(x)).length;
+  if(d.t==='mc'){if(L.length<2)return'Mindestens 2 Antworten, je eine pro Zeile.';if(s!==1)return'Genau eine richtige Antwort mit * davor markieren.'}
+  if(d.t==='multi'){if(L.length<3)return'Mindestens 3 Antworten.';if(s<1)return'Mindestens eine richtige Antwort mit * markieren.'}
+  if(d.t==='tf'){if(L.length<1)return'Mindestens eine Aussage, richtige mit * davor.'}
+  if(d.t==='order'){if(L.length<3)return'Mindestens 3 Schritte in der richtigen Reihenfolge.'}
+  if(d.t==='est'){const a=d.a;if(a.slice(0,4).some(v=>!isFinite(parseFloat(v))))return'Bitte Minimum, Maximum, richtigen Wert und Toleranz als Zahlen eintragen.';if(!(+a[0]<+a[2]&&+a[2]<+a[1]))return'Der richtige Wert muss zwischen Minimum und Maximum liegen.'}
+  return'';
+}
+let shortDone=false;
+function applyMeta(m){
+  if(!m)return;let ch=false;
+  if(m.short&&!shortDone){shortDone=true;
+    CHS.forEach((c,ci)=>{for(let i=c.tasks.length-1;i>=0;i--){const t=c.tasks[i];if(!t.z)continue;if(ci<S.ch||(ci===S.ch&&i<S.ti))continue;try{reveal(t.reveal||[],false)}catch(e){}c.tasks.splice(i,1)}});ch=true}
+  (m.custom||[]).forEach((d,k)=>{const last=CHS[CHS.length-1];if(last.tasks.some(t=>t.id===d.id))return;last.tasks.push(buildCustom(d,last.tasks.filter(t=>t.cust).length));ch=true});
+  if(ch)recalc();
+}
+
 /* ---------- Spiel anbinden ---------- */
 const wo=document.createElement('div');wo.id='waitOv';document.body.appendChild(wo);
-const NT=CHS.map(c=>c.tasks.length);
-const N=NT.reduce((a,b)=>a+b,0);
-const CUM=NT.map((_,i)=>NT.slice(0,i).reduce((a,b)=>a+b,0));
-const TOT=CHS.reduce((a,_,i)=>a+maxCh(i),0);
+let NT,N,CUM,TOT;
+function recalc(){NT=CHS.map(c=>c.tasks.length);N=NT.reduce((a,b)=>a+b,0);CUM=NT.map((_,i)=>NT.slice(0,i).reduce((a,b)=>a+b,0));TOT=CHS.reduce((a,_,i)=>a+maxCh(i),0)}
+recalc();
 function prog(){
   if(S.stage==='done')return N;
   const c=Math.min(S.ch,NT.length-1);
@@ -3352,6 +3430,7 @@ async function teacher(){
 function qrSvg(url){try{const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';return '<svg viewBox="-2 -2 '+(n+4)+' '+(n+4)+'" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>'}catch(e){return ''}}
 function stopHost(){clearInterval(hostTimer);hostTimer=null}
 let hostData={ph:'read',pl:[]};
+let hostMeta={ph:'read'};
 function hostPanel(){
   const link=GAMEPATH+'?raum='+host.c;
   $c('#clsIn').innerHTML=`<h3>🧑‍🏫 Klassenraum</h3>
@@ -3363,6 +3442,7 @@ function hostPanel(){
     <div class="cmsg" id="hE"></div>
   </div><div class="cqr">${qrSvg(link)}</div></div>
   <div id="hTab"></div>
+  <details id="hCust" style="margin-top:12px"><summary style="font-weight:800;cursor:pointer">➕ Aufgaben anpassen (nur in der Lobby)</summary><div id="hCustIn"></div></details>
   <div class="crow" style="margin-top:12px"><button class="cbtn sec" id="hCsv">⬇️ Ergebnisse als CSV</button><button class="cbtn red" id="hClose">Raum schließen</button></div>`;
   openP();
   $c('#hCopy').onclick=()=>{
@@ -3371,6 +3451,7 @@ function hostPanel(){
     function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok=true}catch(e){}a.remove();$c('#hCopy').textContent=ok?'✅ Kopiert':'Link oben markieren'}
   };
   $c('#hCsv').onclick=csv;
+  custUI();
   $c('#hClose').onclick=async()=>{
     if(!confirm('Raum wirklich schließen? Alle Ergebnisse werden gelöscht.'))return;
     await api('close',{c:host.c,hk:host.hk});host=null;sdel('bt_host');stopHost();closeP();
@@ -3378,9 +3459,43 @@ function hostPanel(){
   const poll=async()=>{
     const r=await api('state',{c:host.c,hk:host.hk});
     if(!r.ok||!r.host){if(r.err&&/nicht gefunden/.test(r.err)){host=null;sdel('bt_host');stopHost();teacher()}return}
-    hostData={ph:r.meta.ph,pl:r.pl||[]};drawHost();
+    hostMeta=r.meta;applyMeta(hostMeta);hostData={ph:r.meta.ph,pl:r.pl||[]};drawHost();
   };
   stopHost();poll();hostTimer=setInterval(poll,3000);
+}
+function custUI(){
+  const box=$c('#hCustIn');if(!box)return;
+  const lobby=()=>hostMeta.ph==='read';
+  const save=async(m,msg)=>{const r=await api('set',{c:host.c,hk:host.hk,meta:m});if(!r.ok){$c('#hE').textContent=r.err||'Fehler';return false}hostMeta=m;applyMeta(m);if(msg)$c('#hE').textContent=msg;return true};
+  const draw=()=>{
+    const cu=hostMeta.custom||[];
+    box.innerHTML=`<div style="margin:8px 0"><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="cuShort" ${hostMeta.short?'checked':''}> Kurzversion: ${ZUSATZ.length} Zusatz-Aufgaben weglassen (${55-ZUSATZ.length} statt 55)</label></div>
+    <div style="border:1px solid #e0cfae;border-radius:12px;padding:10px;background:#fffdf7">
+    <b>Neue Aufgabe</b>
+    <div class="crow"><select class="cin" id="cuT">${Object.keys(CTYPES).map(k=>`<option value="${k}">${CTYPES[k]}</option>`).join('')}</select></div>
+    <textarea class="cin" id="cuQ" rows="2" placeholder="Frage / Aufgabentext" style="width:100%"></textarea>
+    <textarea class="cin" id="cuE" rows="2" placeholder="Kurz erklärt (optional): Begriffe vorab erklären" style="width:100%;margin-top:6px"></textarea>
+    <div id="cuL"><textarea class="cin" id="cuA" rows="4" placeholder="" style="width:100%;margin-top:6px"></textarea></div>
+    <div id="cuN" style="display:none;gap:6px;flex-wrap:wrap;margin-top:6px"><input class="cin" id="cuMin" placeholder="Minimum" style="width:90px"><input class="cin" id="cuMax" placeholder="Maximum" style="width:90px"><input class="cin" id="cuAns" placeholder="Richtiger Wert" style="width:110px"><input class="cin" id="cuTol" placeholder="Toleranz ±" style="width:100px"><input class="cin" id="cuUn" placeholder="Einheit" style="width:80px"></div>
+    <input class="cin" id="cuW" placeholder="Begründung / Auflösung (optional)" style="width:100%;margin-top:6px">
+    <div class="crow"><button class="cbtn org" id="cuAdd">Aufgabe hinzufügen</button></div><div class="cmsg" id="cuMsg"></div></div>
+    <div style="margin-top:8px"><b>Eigene Aufgaben (${cu.length})</b>${cu.length?'':' – noch keine'}<ol style="margin:4px 0 0 18px">${cu.map((d,i)=>`<li>${esc(CTYPES[d.t].split(' ')[0])} ${esc(d.q.slice(0,70))} <button class="cbtn sec" data-del="${i}" style="padding:2px 8px">✕</button></li>`).join('')}</ol></div>
+    <p style="font-size:13px;color:#6b6252;margin-top:6px">Die Aufgaben erscheinen am Ende der Zeitreise (Station 6). Änderungen sind nur in der Lobby möglich.</p>`;
+    const typ=$c('#cuT');
+    const ph={mc:'Antworten, je eine pro Zeile.\n* vor der richtigen Antwort',multi:'Antworten, je eine pro Zeile.\n* vor jeder richtigen Antwort',tf:'Aussagen, je eine pro Zeile.\n* vor Aussagen, die stimmen',order:'Schritte in der RICHTIGEN Reihenfolge, je einer pro Zeile (werden gemischt)'};
+    const sw=()=>{const e=typ.value==='est';$c('#cuL').style.display=e?'none':'block';$c('#cuN').style.display=e?'flex':'none';$c('#cuA').placeholder=ph[typ.value]||''};typ.onchange=sw;sw();
+    $c('#cuShort').onchange=async e=>{if(!lobby()){e.target.checked=!e.target.checked;$c('#hE').textContent='Nur in der Lobby änderbar.';return}const m=Object.assign({},hostMeta);if(e.target.checked)m.short=1;else delete m.short;await save(m,e.target.checked?'Kurzversion aktiv.':'Kurzversion aus (greift erst nach Neuladen der Seiten).')};
+    $c('#cuAdd').onclick=async()=>{
+      if(!lobby()){$c('#cuMsg').textContent='Nur in der Lobby möglich.';return}
+      const d={id:'c'+Date.now().toString(36),t:typ.value,q:$c('#cuQ').value.trim(),e:$c('#cuE').value.trim(),w:$c('#cuW').value.trim(),l:$c('#cuA').value.split('\n').map(x=>x.trim()).filter(Boolean),a:[$c('#cuMin').value.replace(',','.'),$c('#cuMax').value.replace(',','.'),$c('#cuAns').value.replace(',','.'),$c('#cuTol').value.replace(',','.'),$c('#cuUn').value.trim()]};
+      const er=validCustom(d);if(er){$c('#cuMsg').textContent=er;return}
+      const m=Object.assign({},hostMeta);m.custom=(m.custom||[]).concat([d]);
+      if(JSON.stringify(m).length>50000){$c('#cuMsg').textContent='Zu viele Aufgaben.';return}
+      if(await save(m,'Aufgabe hinzugefügt.'))draw();
+    };
+    box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!lobby()){$c('#cuMsg').textContent='Nur in der Lobby möglich.';return}const m=Object.assign({},hostMeta);const i=+b.dataset.del;const gone=m.custom[i];m.custom=m.custom.filter((_,j)=>j!==i);if(!m.custom.length)delete m.custom;CHS[CHS.length-1].tasks=CHS[CHS.length-1].tasks.filter(t=>t.id!==gone.id);if(await save(m)){recalc();draw()}});
+  };
+  draw();
 }
 function drawHost(){
   const ph=hostData.ph,pl=hostData.pl.slice();
@@ -3394,7 +3509,7 @@ function drawHost(){
     ctl.innerHTML=ph==='read'?'<button class="cbtn org" id="cGo">▶ Zeitreise starten</button>'
       :ph==='quiz'?'<button class="cbtn red" id="cEnd">⏹ Beenden und auswerten</button>'
       :'<button class="cbtn org" id="cNew">↺ Neue Runde</button>';
-    const set=async(p,clear)=>{const r=await api('set',{c:host.c,hk:host.hk,meta:{ph:p},clear:clear?1:0});if(!r.ok)$c('#hE').textContent=r.err||'Fehler';else{hostData.ph=p;if(clear)hostData.pl.forEach(x=>x.s=null);ctl.dataset.k='';drawHost()}};
+    const set=async(p,clear)=>{const r=await api('set',{c:host.c,hk:host.hk,meta:Object.assign({},hostMeta,{ph:p}),clear:clear?1:0});if(!r.ok)$c('#hE').textContent=r.err||'Fehler';else{hostMeta.ph=p;hostData.ph=p;if(clear)hostData.pl.forEach(x=>x.s=null);ctl.dataset.k='';drawHost()}};
     if($c('#cGo'))$c('#cGo').onclick=()=>set('quiz',true);
     if($c('#cEnd'))$c('#cEnd').onclick=()=>set('end',false);
     if($c('#cNew'))$c('#cNew').onclick=()=>set('read',true);

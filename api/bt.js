@@ -117,7 +117,7 @@ module.exports = async (req, res) => {
     if (a === 'set') {
       if (!(await isHost())) return res.json({ ok: false, err: 'Kein Zugriff' });
       const m = b.meta;
-      if (!m || typeof m !== 'object' || JSON.stringify(m).length > 14000) return res.json({ ok: false, err: 'Ungültig' });
+      if (!m || typeof m !== 'object' || JSON.stringify(m).length > 60000) return res.json({ ok: false, err: 'Ungültig' });
       await r('SET', key(c, 'meta'), JSON.stringify(m), 'EX', TTL);
       if (b.clear) await r('DEL', key(c, 'sc'));
       await r('EXPIRE', key(c, 'hk'), TTL);
