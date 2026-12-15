@@ -569,7 +569,7 @@ svg.addEventListener('pointerover',e=>{const t=e.target.closest('[data-tip]');if
 svg.addEventListener('pointermove',e=>{if(tip.style.display==='block'){tip.style.left=Math.min(innerWidth-270,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'}});
 svg.addEventListener('pointerout',e=>{if(e.target.closest('[data-tip]'))tip.style.display='none'});
 svg.addEventListener('click',e=>{if(dragged)return;
- const hs=e.target.closest('.hs');if(hs){openTask();return}
+ const hs=e.target.closest('.hs');if(hs){if(bub.classList.contains('show'))return;openTask();return}
  if(TAP&&TAP.handle(e))return;
  const ph=e.target.closest('[data-photo]');if(ph&&!ph.classList.contains('hid')){showPhoto(ph.dataset.photo);return}
  const inf=e.target.closest('[data-info]');if(inf&&!inf.classList.contains('hid')){const I=INFO[inf.dataset.info];if(I)panel(`<h3>ⓘ ${I.t}</h3><p style="font-size:16px">${I.x}</p><p class="cred">Quelle: ${I.s}</p>`);return}
