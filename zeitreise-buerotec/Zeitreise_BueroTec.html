@@ -3265,6 +3265,8 @@ function menu(){
   <div class="crow"><button class="cbtn org" id="mT">🧑‍🏫 Lehrkraft: Raum öffnen</button></div>
   <p style="margin-top:14px"><b>Schüler:</b> Raumcode eingeben</p>
   <div class="crow"><input class="cin" id="mC" maxlength="4" placeholder="CODE" style="text-transform:uppercase;letter-spacing:.2em;max-width:160px"><button class="cbtn" id="mJ">Beitreten</button></div><div class="cmsg" id="mE"></div>`;
+  $c('#clsIn').insertAdjacentHTML('beforeend','<div class="crow" style="margin-top:14px;border-top:1px solid #e0cfae;padding-top:12px"><button class="cbtn sec" id="mReset">↺ Spiel von vorn starten</button></div>');
+  $c('#mReset').onclick=()=>{if(!confirm('Deinen Fortschritt löschen und von vorn beginnen?'))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
   $c('#mT').onclick=teacher;
   $c('#mJ').onclick=()=>{const c=$c('#mC').value.trim().toUpperCase();if(c.length<3){$c('#mE').textContent='Bitte den Code eingeben';return}joinDlg(c)};
   $c('#mC').onkeydown=e=>{if(e.key==='Enter')$c('#mJ').click()};
