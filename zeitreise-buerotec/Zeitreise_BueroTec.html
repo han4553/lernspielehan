@@ -218,6 +218,28 @@ header{padding-top:max(6px,env(safe-area-inset-top));padding-left:max(10px,env(s
 .wheelw{position:relative;width:220px;margin:6px auto}
 .wheelw svg{width:220px;height:220px;transition:transform 3s cubic-bezier(.12,.7,.15,1)}
 .wptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:26px}
+
+@keyframes wheelspin{to{transform:rotate(360deg)}}
+.wsp{transform-box:fill-box;transform-origin:center;animation:wheelspin .45s linear infinite}
+@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:.75}100%{transform:translate(22px,-85px) scale(2.4);opacity:0}}
+.puff{animation:puff 3.6s ease-out infinite}
+@keyframes sawdust{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),-26px);opacity:0}}
+.sd{animation:sawdust .7s ease-out infinite}
+@keyframes feed{from{transform:translateX(0)}to{transform:translateX(-64px)}}
+.feed{animation:feed 3.2s linear infinite}
+@keyframes sway{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.5s ease-in-out infinite alternate}
+@keyframes dashflow{to{stroke-dashoffset:-34}}
+#map path[stroke-dasharray]{animation:dashflow 1.4s linear infinite}
+@keyframes bobship{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(6px) rotate(.8deg)}}
+.bobs{transform-box:fill-box;transform-origin:center;animation:bobship 3s ease-in-out infinite}
+@keyframes wavef{to{transform:translateX(-60px)}}
+.wave{animation:wavef 2.5s linear infinite}
+@keyframes fly{from{transform:translateX(-200px)}to{transform:translateX(3400px)}}
+.bird{animation:fly 55s linear infinite}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.5)}}
+.flap{transform-box:fill-box;transform-origin:center;animation:flap .5s ease-in-out infinite}
+@keyframes blink{0%,90%,100%{opacity:1}95%{opacity:.2}}
 </style>
 </head>
 <body>
@@ -229,7 +251,6 @@ header{padding-top:max(6px,env(safe-area-inset-top));padding-left:max(10px,env(s
   <span class="chip" id="streak" title="Serie">🔥 0</span>
   <span id="badges" title="Stationsabzeichen"></span>
   <button class="ib" id="bAns" title="Meine Antworten">📝</button>
-  <button class="ib" id="bCalc" title="Rechner">🧮</button>
   <button class="ib" id="bFs" title="Vollbild">⛶</button>
  </div>
 </header>
@@ -667,9 +688,29 @@ function showHS(t){hsL.innerHTML='';const [x,y]=t.at;const g=E('g',{class:'hs',t
 function doneMarks(){CHS.forEach((ch,c)=>ch.tasks.forEach((t,i)=>{if(c<S.ch||(c===S.ch&&i<S.ti)){}}))}
 function hintbar(html){const h=$('#hintbar');if(!html){h.style.display='none';return}h.innerHTML=html;h.style.display='block'}
 
+/* ============== ANIMATIONEN ============== */
+const animL=E('g',{id:'animL','pointer-events':'none'},sceneL);
+function subRoad(x0,x1){const a=nearL(x0),b=nearL(x1);let d='';for(let i=0;i<=48;i++){const q=roadP.getPointAtLength(a+(b-a)*i/48);d+=(i?'L':'M')+q.x.toFixed(1)+','+(q.y-2).toFixed(1)}return d}
+function wheel(g,cx,cy,r){E('circle',{cx,cy,r,fill:'#222'},g);const w=E('g',{class:'wsp'},g);E('circle',{cx,cy,r:r*.55,fill:'#cfcfcf'},w);E('line',{x1:cx-r*.5,y1:cy,x2:cx+r*.5,y2:cy,stroke:'#555','stroke-width':1.4},w)}
+function carS(col){const g=E('g',{});E('path',{d:'M-18,-5 L-18,-13 Q-18,-16 -14,-16 L-9,-16 L-5,-23 L8,-23 L13,-16 L16,-16 Q20,-16 20,-13 L20,-5Z',fill:col,stroke:'#222','stroke-width':1},g);E('path',{d:'M-4,-21 L7,-21 L10.5,-16 L-7,-16Z',fill:'#cfe8f7'},g);wheel(g,-10,-5,5.5);wheel(g,11,-5,5.5);return g}
+function truckS(col){const g=E('g',{});E('rect',{x:-30,y:-30,width:36,height:25,fill:col,stroke:'#222','stroke-width':1},g);E('path',{d:'M8,-5 L8,-24 L18,-24 L25,-13 L25,-5Z',fill:'#f4f1ea',stroke:'#222','stroke-width':1},g);E('path',{d:'M11,-22 L17,-22 L21,-14 L11,-14Z',fill:'#cfe8f7'},g);wheel(g,-20,-5,6);wheel(g,-6,-5,6);wheel(g,16,-5,6);return g}
+function busS(){const g=E('g',{});E('rect',{x:-26,y:-30,width:52,height:25,rx:4,fill:'#E07A1F',stroke:'#222','stroke-width':1},g);for(let k=0;k<5;k++)E('rect',{x:-22+k*9,y:-26,width:7,height:9,fill:'#cfe8f7'},g);wheel(g,-14,-5,5.5);wheel(g,14,-5,5.5);return g}
+function tractorS(){const g=E('g',{});E('rect',{x:-15,y:-26,width:26,height:12,fill:'#3e8e41',stroke:'#222','stroke-width':1},g);E('rect',{x:-12,y:-38,width:11,height:12,fill:'#cfe8f7',stroke:'#222','stroke-width':1},g);E('rect',{x:9,y:-34,width:2.5,height:10,fill:'#555'},g);wheel(g,-8,-12,12);wheel(g,13,-7,6.5);return g}
+function drive(sprite,path,dur,off){const g=E('g',{},animL);const s=E('g',{transform:'scale(1.15)'},g);s.appendChild(sprite);const m=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');m.setAttribute('dur',dur+'s');m.setAttribute('repeatCount','indefinite');m.setAttribute('path',path);m.setAttribute('rotate','auto');m.setAttribute('begin','-'+off+'s');g.appendChild(m)}
+[[40,600,[['t',34,0],['t',34,17]]],[610,1150,[['u',24,0],['c',17,5,'#c8553d']]],[1160,1690,[['c',15,0,'#1F8A70'],['u',26,9],['c',19,4,'#3d85c6']]],[1700,2170,[['u',22,0],['c',16,7,'#8e6bbf']]],[2180,2650,[['b',24,0],['c',14,6,'#f2b880'],['c',18,2,'#c8553d']]],[2660,3070,[['u',20,0],['c',17,8,'#1F8A70']]]].forEach(([a,b,vs])=>{const path=subRoad(a,b);vs.forEach(([k,dur,off,col])=>{const sp=k==='t'?tractorS():k==='u'?truckS(['#b5653c','#1A3C6E','#E07A1F','#9CC069'][Math.floor(a/600)%4]):k==='b'?busS():carS(col);drive(sp,path,dur,off)})});
+function puffs(x,y,n,r,col){for(let k=0;k<n;k++){const c=E('circle',{cx:x,cy:y,r,fill:col||'#c9c4bb'},animL);c.setAttribute('class','puff');c.style.animationDelay=(k*3.6/n)+'s'}}
+puffs(862,298,4,9);puffs(1042,326,3,7,'#d8d2c6');
+function sawBench(x,y,sc){const g=E('g',{transform:`translate(${x},${y}) scale(${sc||1})`},animL);const feed=E('g',{class:'feed'},g);E('rect',{x:20,y:-9,width:70,height:9,rx:2,fill:'#dcb98a',stroke:'#7a5a33','stroke-width':1},feed);E('rect',{x:-6,y:-4,width:72,height:4,fill:'#c89a5e'},feed);E('rect',{x:-8,y:0,width:90,height:12,fill:'#8d6b4a',stroke:'#3b3328','stroke-width':1.2},g);E('rect',{x:-4,y:12,width:6,height:16,fill:'#6d5236'},g);E('rect',{x:70,y:12,width:6,height:16,fill:'#6d5236'},g);
+ let d='';for(let k=0;k<32;k++){const a=k*Math.PI/16,r=k%2?15:20;d+=(k?'L':'M')+(Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r).toFixed(1)}const b=E('g',{transform:'translate(26,-2)'},g);const bl=E('g',{class:'wsp'},b);bl.style.animationDuration='.18s';E('path',{d:d+'Z',fill:'#c9d3dc',stroke:'#555','stroke-width':1},bl);E('circle',{cx:0,cy:0,r:4,fill:'#777'},bl);
+ [[-6,-6],[4,-8],[-12,-3],[8,-5]].forEach(([dx,dy],k)=>{const c=E('circle',{cx:26,cy:-14,r:2.2,fill:'#e6c48f'},g);c.setAttribute('class','sd');c.style.setProperty('--dx',dx*2+'px');c.style.animationDelay=(k*.17)+'s'})}
+sawBench(268,806,1.0);sawBench(700,590,1.15);sawBench(1860,540,1.0);
+document.getElementById('sc_forest').classList.add('sway');
+(()=>{const sh=ship;sh.classList.add('bobs');for(let r=0;r<2;r++){const wv=E('path',{d:'M2700,'+(915+r*14)+' '+'q15,-8 30,0 t30,0 '.repeat(18),fill:'none',stroke:'#7fb0d6','stroke-width':3,opacity:.7,class:'wave'},animL);wv.style.animationDelay=(-r*1.1)+'s'}})();
+for(let k=0;k<4;k++){const b=E('g',{class:'bird',transform:'translate(0,'+(262+k*34)+')'},animL);b.style.animationDelay=(-k*13)+'s';b.style.animationDuration=(48+k*9)+'s';const w=E('path',{d:'M-8,0 Q-4,-7 0,0 Q4,-7 8,0',fill:'none',stroke:'#3b3328','stroke-width':2,'stroke-linecap':'round'},b);w.setAttribute('class','flap');w.style.animationDelay=(-k*.2)+'s'}
+
 /* ============== UI: Kopf ============== */
 function tabs(){const n=$('#tabs');n.innerHTML='';const mk=(i,s)=>{const b=document.createElement('button');const open=S.teacher||i<=S.reached;b.className='tab'+(open?'':' lock');b.textContent=(open?'':'🔒 ')+s;b.onclick=()=>{if(!open){toast('🔒 Gesperrt','Diese Station spielst du frei, wenn du sie erreichst.',null,2200);return}[...n.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');focusStation(i)};n.appendChild(b)};mk(-1,'🗺️ Übersicht');ST.forEach((s,i)=>mk(i,`${CHS[i].ic} ${i+1}`))}
-function stats(){$('#pts').textContent='⭐ '+S.pts;const st=$('#streak');st.textContent='🔥 '+S.streak;st.classList.toggle('hot',S.streak>=3);$('#badges').textContent=S.badges.join('');$('#bCalc').classList.toggle('lock',!(S.teacher||S.reached>=1));$('#bAns').classList.toggle('lock',!(S.teacher||S.reached>=3))}
+function stats(){$('#pts').textContent='⭐ '+S.pts;const st=$('#streak');st.textContent='🔥 '+S.streak;st.classList.toggle('hot',S.streak>=3);$('#badges').textContent=S.badges.join('');$('#bAns').classList.toggle('lock',!(S.teacher||S.reached>=3))}
 
 /* ============== BUBBLE ============== */
 const bub=$('#bubble'),bBody=$('#bBody');
@@ -707,7 +748,7 @@ async function afterReveal(t){const els=reveal(t.reveal||[]);if(t.ghost){const g
  if(S.ti>=CHS[S.ch].tasks.length)chapterEnd();else nextHS()}
 function chapterEnd(){const c=S.ch,ch=CHS[c];hsL.innerHTML='';S.stage='end';if(!S.badges.includes(ch.ic))S.badges.push(ch.ic);stats();save();
  const full=S.chPts[c]>=maxCh(c);if(full)burst(140);
- const unl=c===0?'<p>🔓 Freigeschaltet: <b>🧮 Rechner</b></p>':c===2?'<p>🔓 Freigeschaltet: <b>📝 Meine Antworten</b></p>':'';
+ const unl=c===2?'<p>🔓 Freigeschaltet: <b>📝 Meine Antworten</b></p>':'';
  openBubble(`🏁 Station ${c+1} geschafft!`,`<div class="merke">📌 <b>Merke:</b> ${ch.merke}</div><p><b>${S.chPts[c]} von ${maxCh(c)} Punkten</b> an dieser Station ${full?'– volle Punktzahl! 🎉':''}</p>${unl}<div class="row"><button class="btn org" id="go">${c<5?'Weiter zur nächsten Station ➜':'Zur Abschlussrunde ➜'}</button></div>`);
  $('#go').onclick=()=>{closeBubble();if(c<5)startChapter(c+1);else finale()}}
 function finale(){S.stage='done';S.reached=5;save();tabs();focusBox([0,0,W,H],1200);walkTo(3000);const tot=CHS.reduce((a,_,i)=>a+maxCh(i),0);
@@ -720,7 +761,7 @@ R.est=(t,b)=>{const v0=Math.round(((t.min+t.max)/2)/t.step)*t.step;b.innerHTML=`
  const r=$('#er');r.oninput=()=>{$('#ev').textContent=fmtN(+r.value)+t.unit;if(g)g.set(+r.value)};
  $('#ec').onclick=()=>{const v=+r.value,d=Math.abs(v-t.ans);r.disabled=true;$('#ec').disabled=true;const p=d<=t.tol?3:d<=2*t.tol?2:1;finish(p,`${p===3?'🎯 Sehr gut geschätzt!':p===2?'👍 Nicht schlecht!':'🤔 Daneben – aber jetzt weißt du es.'} Dein Tipp: <b>${fmtN(v)}${t.unit}</b> · Wirklich: <b>${fmtN(t.ans)}${t.unit}</b>. ${t.more||''}`)}};
 R.mc=(t,b)=>{let tries=0;b.innerHTML=t.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('');b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{const i=+o.dataset.i;if(i===t.c){o.classList.add('ok');b.querySelectorAll('.opt').forEach(x=>x.disabled=true);finish([3,2,1,1][tries],`✅ Richtig! ${t.why}`)}else{tries++;o.classList.add('no');o.disabled=true;if(!$('#mcN'))b.insertAdjacentHTML('beforeend','<p id="mcN" style="color:#a33;font-weight:700">Noch nicht – versuch es noch einmal.</p>')}})};
-R.num=(t,b)=>{let tries=0;b.innerHTML=`<div class="row"><input class="numin" id="ni" inputmode="decimal" placeholder="Ergebnis"> <b>${t.unit}</b><button class="btn" id="nc">Prüfen</button></div><p class="cnt">Tipp: Der Rechner 🧮 oben hilft dir${S.reached>=1||S.teacher?'':' (wird nach Station 1 frei)'}.</p><p id="nm" style="font-weight:700;color:#a33"></p>`;
+R.num=(t,b)=>{let tries=0;b.innerHTML=`<div class="row"><input class="numin" id="ni" inputmode="decimal" placeholder="Ergebnis"> <b>${t.unit}</b><button class="btn" id="nc">Prüfen</button></div><p id="nm" style="font-weight:700;color:#a33"></p>`;
  const chk=()=>{const v=parseFloat(($('#ni').value||'').replace(/\./g,'').replace(',','.'));if(isNaN(v)){$('#nm').textContent='Bitte eine Zahl eingeben.';return}if(Math.abs(v-t.ans)<=t.tol){$('#nc').disabled=true;$('#ni').disabled=true;finish([3,2,1][Math.min(tries,2)],`✅ Richtig: <b>${de(t.ans,t.ans%1?2:0)} ${t.unit}</b><br>Rechenweg: ${t.sol}`)}else{tries++;if(tries>=3){$('#nc').disabled=true;$('#ni').disabled=true;finish(0,`❌ Leider nicht. Lösung: <b>${de(t.ans)} ${t.unit}</b><br>Rechenweg: ${t.sol}`,'bad')}else $('#nm').textContent=`Noch nicht richtig (Versuch ${tries}/3). Prüfe deine Rechnung.`}};$('#nc').onclick=chk;$('#ni').onkeydown=e=>{if(e.key==='Enter')chk()}};
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 R.order=(t,b)=>{let cur=shuffle(t.items);while(cur.join()===t.items.join())cur=shuffle(t.items);let tries=0;const draw=(lock)=>{b.innerHTML=cur.map((s,i)=>`<div class="ord ${lock&&lock[i]?'ok':''}"><b>${i+1}.</b><span>${s}</span><button data-u="${i}" ${i===0?'disabled':''}>▲</button><button data-d="${i}" ${i===cur.length-1?'disabled':''}>▼</button></div>`).join('')+`<div class="row"><button class="btn" id="oc">Reihenfolge prüfen</button></div><p id="om" style="font-weight:700;color:#a33"></p>`;b.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{const i=+x.dataset.u;[cur[i-1],cur[i]]=[cur[i],cur[i-1]];draw()});b.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{const i=+x.dataset.d;[cur[i+1],cur[i]]=[cur[i],cur[i+1]];draw()});
@@ -816,7 +857,6 @@ function panel(html){$('#pBody').innerHTML=html;$('#panel').classList.add('show'
 $('#pClose').onclick=()=>$('#panel').classList.remove('show');$('#panel').onclick=e=>{if(e.target.id==='panel')$('#panel').classList.remove('show')};
 function showAnswers(){const open=S.teacher||S.reached>=3;const items=Object.values(S.ans);const txt=items.map(a=>`<div class="tf"><b>${a.q}</b><p>${a.a}</p></div>`).join('')||'<p>Noch keine Antworten gespeichert.</p>';panel(`<h3>📝 Meine Antworten</h3>${open?'':'<div class="lockmsg">🔒 Wird an Station 4 freigeschaltet.</div>'}<div class="${open?'':'locked'}">${txt}${items.length&&open?'<div class="row"><button class="btn" id="cp">📋 Als Text kopieren</button></div>':''}</div>`);const cp=$('#cp');if(cp)cp.onclick=()=>{const s=items.map(a=>a.q+'\n'+a.a).join('\n\n');navigator.clipboard&&navigator.clipboard.writeText(s).then(()=>cp.textContent='✔ Kopiert')}}
 $('#bAns').onclick=showAnswers;
-$('#bCalc').onclick=()=>{const open=S.teacher||S.reached>=1;panel(`<h3>🧮 Rechner</h3>${open?'':'<div class="lockmsg">🔒 Wird nach Station 1 freigeschaltet.</div>'}<div class="calc ${open?'':'locked'}"><input id="ci" placeholder="z. B. 200*489*1,19" inputmode="decimal"><div class="res" id="cr">= </div><p class="cnt">Erlaubt: Zahlen, + − * / ( ) und Komma.</p></div>`);const i=$('#ci');if(i)i.oninput=()=>{const s=i.value.replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/');if(!/^[0-9+\-*/(). ]*$/.test(s)){$('#cr').textContent='= ?';return}try{const v=Function('"use strict";return ('+s+')')();$('#cr').textContent='= '+(isFinite(v)?v.toLocaleString('de-DE',{maximumFractionDigits:4}):'?')}catch(e){$('#cr').textContent='= …'}}};
 function teacher(){S.teacher=true;$('#panel').classList.remove('show');CHS.forEach(ch=>ch.tasks.forEach(t=>reveal(t.reveal||[],false)));ST.forEach((_,i)=>document.getElementById('lock'+i).classList.add('gone'));tabs();stats();save();focusBox([0,0,W,H],900);toast('🔑 Lehrermodus','Alle Elemente und Stationen sind sichtbar. Info-Blasen (i) und Postkarten sind antippbar.',null,3000)}
 
 /* ============== KONFETTI ============== */
