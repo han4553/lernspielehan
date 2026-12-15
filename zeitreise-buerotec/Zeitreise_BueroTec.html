@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#F6EFE3">
 <title>Zeitreise BüroTec – Das Unternehmen im gesamtwirtschaftlichen Umfeld</title>
 <style>
 :root{--navy:#1A3C6E;--ink:#1E2430;--paper:#F6EFE3;--org:#E07A1F;--teal:#1F8A70;--wood:#8B5A2B;--red:#C8553D;--green:#5B8C3A;--soft:#fffaf1}
@@ -137,7 +138,27 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:90}
  #bubble{bottom:0;width:100vw;border-radius:18px 18px 0 0;max-height:58vh;border-left:0;border-right:0;border-bottom:0}
  #bBody{font-size:15px}
 }
-.know{background:#fff;border:2px solid #1A3C6E;border-radius:12px;padding:10px 12px;margin:10px 0}.sek{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.sek div{border:1px solid #bbb;border-radius:10px;padding:7px 9px;font-size:14px;line-height:1.35}
+html,body{height:100dvh}
+header{padding-top:max(6px,env(safe-area-inset-top));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+#stage{top:var(--hh,46px)}
+#toast,#hintbar{top:calc(var(--hh,46px) + 6px)}
+#bFs.on{background:var(--navy);color:#fff}
+@media(max-width:640px){
+ #stage{top:var(--hh,80px)}
+ #toast,#hintbar{top:calc(var(--hh,80px) + 6px)}
+ .tab{min-height:36px;padding:6px 12px;font-size:14px}
+ .ib{min-height:36px;min-width:38px}
+ .chip{display:inline-flex;align-items:center;min-height:36px}
+ #clsBtn{min-height:36px}
+ #bubble{max-height:60dvh}
+ #bHead{flex-wrap:nowrap;font-size:14px;padding:8px 10px}
+ #bTitle{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #bHead button{white-space:nowrap;min-height:34px;padding:4px 10px;flex:0 0 auto}
+ #bBody{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ .btn{min-height:44px}
+ #pBox{max-height:88dvh}
+}
+.know{background:#fff;border:2px solid #1A3C6E;border-radius:12px;padding:10px 12px;margin:10px 0}.know.kurz{font-size:14px;line-height:1.45;padding:8px 11px;margin:6px 0 10px}.sek{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.sek div{border:1px solid #bbb;border-radius:10px;padding:7px 9px;font-size:14px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -151,6 +172,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:90}
   <button class="ib" id="bAns" title="Meine Antworten">📝</button>
   <button class="ib" id="bCalc" title="Rechner">🧮</button>
   <button class="ib" id="bCards" title="Sammelkarten">🃏</button>
+  <button class="ib" id="bFs" title="Vollbild">⛶</button>
   <button class="ib" id="bSrc" title="Quellen & Einstellungen">ℹ️</button>
  </div>
 </header>
@@ -430,7 +452,7 @@ const CHS=[
  merke:'<b>Wirtschaftssektoren:</b> Der <b>primäre Sektor</b> stellt Rohstoffe bereit (Land- und Forstwirtschaft, Fischerei). Der <b>sekundäre Sektor</b> verarbeitet sie weiter (Industrie, Handwerk, Bau). Der <b>tertiäre Sektor</b> erbringt Dienstleistungen (Handel, Verkehr, Banken, Versicherungen …).',
  card:['🃏 Jeder Fünfte im Feld','1955 arbeiteten 18,5 % aller Erwerbstätigen in Land- und Forstwirtschaft – 2025 nur noch 1,2 %, also gut jeder Hundertste.'],
  tasks:[
- {type:'assign',at:[290,320],q:'Ordne die Betriebe aus Opa Heinz’ Dorf den Wirtschaftssektoren zu.',baskets:['primärer Sektor','sekundärer Sektor','tertiärer Sektor'],cards:[['Forstbetrieb (Holzfäller)',0],['Bauernhof mit Gerstenfeld',0],['Fischzucht am Bach',0],['Sägewerk',1],['Schreinerei',1],['Dorfladen',2],['Postbus zur Kreisstadt',2],['Sparkassen-Zweigstelle',2]],reveal:['tag1'],info:'Die Betriebe im Dorf tragen jetzt ihr Sektor-Schild. Achtung: Das Sägewerk verarbeitet weiter – also sekundär!',hints:['Frage dich: Wird etwas der Natur entnommen, weiterverarbeitet oder wird eine Leistung angeboten?','Das Sägewerk erntet kein Holz, es macht aus Stämmen Bretter.','Laden, Bus und Bank stellen nichts her – sie erbringen Dienstleistungen.']},
+ {type:'assign',at:[290,320],q:'Ordne die Betriebe aus Opa Heinz’ Dorf den Wirtschaftssektoren zu.',erk:'<b>Primär</b>: gewinnt Rohstoffe aus der Natur. <b>Sekundär</b>: verarbeitet Rohstoffe zu Produkten. <b>Tertiär</b>: erbringt Dienstleistungen.',baskets:['primärer Sektor','sekundärer Sektor','tertiärer Sektor'],cards:[['Forstbetrieb (Holzfäller)',0],['Bauernhof mit Gerstenfeld',0],['Fischzucht am Bach',0],['Sägewerk',1],['Schreinerei',1],['Dorfladen',2],['Postbus zur Kreisstadt',2],['Sparkassen-Zweigstelle',2]],reveal:['tag1'],info:'Die Betriebe im Dorf tragen jetzt ihr Sektor-Schild. Achtung: Das Sägewerk verarbeitet weiter – also sekundär!',hints:['Frage dich: Wird etwas der Natur entnommen, weiterverarbeitet oder wird eine Leistung angeboten?','Das Sägewerk erntet kein Holz, es macht aus Stämmen Bretter.','Laden, Bus und Bank stellen nichts her – sie erbringen Dienstleistungen.']},
  {type:'est',at:[560,300],q:'Schätze: Wie viel Prozent aller Erwerbstätigen arbeiteten 1955 im primären Sektor (Land- und Forstwirtschaft, Fischerei)?',min:0,max:60,step:0.5,ans:18.5,tol:4,unit:' %',ghost:'gh1955',reveal:['tw1955'],info:'Der Sektoren-Turm 1955 steht: 18,5 % primär, 47,1 % sekundär, 34,4 % tertiär.',more:'Heute (2025) sind es nur noch 1,2 %.',hints:['Es war deutlich mehr als heute, aber weniger als ein Drittel.','Etwa jeder Fünfte bis Sechste arbeitete damals in diesem Bereich.']},
  {type:'tap',at:[300,720],q:'Tippe in der Landschaft den Betrieb an, der Rohstoffe zu Zwischenprodukten weiterverarbeitet.',target:'saege',cands:['forest','farm','saege','laden'],why:'Das Sägewerk macht aus Stämmen Bretter und Späne – Weiterverarbeitung, also sekundärer Sektor.',reveal:['pc_saege'],info:'Postkarte gefunden: So sieht es in einem Sägewerk aus.',hints:['Wo wird etwas aus dem Rohstoff gemacht?','Holz wird dort zugeschnitten.']},
  {type:'hl',at:[470,600],q:'Mehr oder weniger? Wie hat sich die Arbeitswelt verändert?',rounds:[{q:'1955 gab es 22,5 Mio. Erwerbstätige. Waren es 2025 mehr oder weniger als 40 Mio.?',a:'mehr',v:'2025: 45,9 Mio. Erwerbstätige.'},{q:'Anteil des primären Sektors 1970: mehr oder weniger als 1955 (18,5 %)?',a:'weniger',v:'1970: nur noch 8,4 %.'},{q:'Anteil des primären Sektors 2025: mehr oder weniger als 5 %?',a:'weniger',v:'2025: 1,2 %.'}],reveal:['mech'],info:'Maschinen ersetzen Handarbeit: Mit Traktor, Mähdrescher und Motorsäge schaffen wenige Menschen viel mehr.',hints:['Denk an Traktoren und Mähdrescher.']},
@@ -443,7 +465,7 @@ const CHS=[
  card:['🃏 Die Industrie-Spitze','1970 arbeitete fast jeder Zweite (46,5 %) im sekundären Sektor. 2025 sind es noch 22,9 %.'],
  tasks:[
  {type:'est',at:[1000,300],q:'Schätze: Wie viel Prozent aller Erwerbstätigen arbeiteten 1970 im sekundären Sektor (Industrie, Handwerk, Bau)?',min:10,max:80,step:0.5,ans:46.5,tol:5,unit:' %',ghost:'gh1970',reveal:['tw1970'],info:'Sektoren-Turm 1970: Die Industrie ist auf ihrem Höhepunkt – 46,5 % sekundär.',more:'2025 sind es nur noch 22,9 %.',hints:['Die Industrie war damals der größte Arbeitgeber.','Es war knapp die Hälfte.']},
- {type:'assign',at:[700,700],q:'Material 5: Welcher Produktionsfaktor steckt in welchem Fall? (Spalte A)',baskets:['menschliche Arbeitskraft','Betriebsmittel','Werkstoffe/Waren'],cards:[['Schrauben, Winkel, Scharniere für Büroschränke',2],['Tanja Bender zahlt pünktlich die Löhne aus',0],['Lizenz zum Abfüllen einer Orangenlimonade',1],['unbehandelte Holzplatten für Schreibtische',2],['Elektromotoren für höhenverstellbare Tische',2],['Manuel Denzel leitet die Fertigung',0],['Schmierstoffe für die Maschinen',2],['Lackierautomaten für Tischgestelle',1],['zugekaufte Schreibtischlampen',2]],reveal:['pf_arbeit','pf_bm','pf_ws'],info:'In der Halle erscheinen die drei Produktionsfaktoren.',hints:['Menschen → Arbeitskraft. Maschinen und Rechte → Betriebsmittel.','Alles, was verbraucht oder eingebaut wird, sind Werkstoffe.','Auch eine Lizenz ist ein Betriebsmittel – nur eben nicht anfassbar.']},
+ {type:'assign',at:[700,700],q:'Material 5: Welcher Produktionsfaktor steckt in welchem Fall? (Spalte A)',erk:'<b>Menschliche Arbeitskraft</b>: Menschen, die körperlich oder geistig arbeiten (auch leitend). <b>Betriebsmittel</b>: alles, was dauerhaft zum Produzieren genutzt wird, z. B. Maschinen, Gebäude, Software, Lizenzen. <b>Werkstoffe</b>: Roh-, Hilfs- und Betriebsstoffe sowie Fremdbauteile, die verbraucht oder eingebaut werden. <b>Waren</b>: Handelsgüter, die weiterverkauft werden.',baskets:['menschliche Arbeitskraft','Betriebsmittel','Werkstoffe/Waren'],cards:[['Schrauben, Winkel, Scharniere für Büroschränke',2],['Tanja Bender zahlt pünktlich die Löhne aus',0],['Lizenz zum Abfüllen einer Orangenlimonade',1],['unbehandelte Holzplatten für Schreibtische',2],['Elektromotoren für höhenverstellbare Tische',2],['Manuel Denzel leitet die Fertigung',0],['Schmierstoffe für die Maschinen',2],['Lackierautomaten für Tischgestelle',1],['zugekaufte Schreibtischlampen',2]],reveal:['pf_arbeit','pf_bm','pf_ws'],info:'In der Halle erscheinen die drei Produktionsfaktoren.',hints:['Menschen → Arbeitskraft. Maschinen und Rechte → Betriebsmittel.','Alles, was verbraucht oder eingebaut wird, sind Werkstoffe.','Auch eine Lizenz ist ein Betriebsmittel – nur eben nicht anfassbar.']},
  {type:'mc',at:[1050,880],q:'Die Elektromotoren für die höhenverstellbaren Schreibtische kauft die BüroTec fertig ein. Was sind sie?',opts:['Rohstoffe','Fremdbauteile','Hilfsstoffe','Betriebsstoffe'],c:1,why:'Fertige Vorprodukte, die unverändert eingebaut werden, sind Fremdbauteile.',reveal:['pf_sub','ws_roh','ws_fremd','ws_hilfs','ws_betr','ws_handel'],info:'Die Werkstoff-Arten und die Unterteilung von Arbeit und Betriebsmitteln sind jetzt sichtbar.',hints:['Die BüroTec baut die Motoren nicht selbst.']},
  {type:'tap',at:[640,940],q:'Tippe unten in der Halle die Werkstoffart an, die zum Hauptbestandteil des Schreibtischs wird.',target:'ws_roh',cands:['ws_roh','ws_fremd','ws_hilfs','ws_betr','ws_handel'],why:'Die Holz- bzw. Spanplatte ist der Hauptbestandteil – also Rohstoff.',reveal:[],info:'',hints:['Was macht den größten Teil des Tisches aus?']},
  {type:'tf',at:[870,700],q:'Stimmt oder stimmt nicht? (Spalte B)',items:[['Tanja Bender (Personalsachbearbeiterin) leistet ausführende Arbeit.',true,'Sie führt Aufgaben aus, leitet aber keine Abteilung.'],['Schmierstoffe für die Maschinen sind Hilfsstoffe, weil sie im Produkt landen.',false,'Sie landen nicht im Produkt – es sind Betriebsstoffe.'],['Die Lizenz für die Limonade ist ein immaterielles Betriebsmittel.',true,'Rechte und Lizenzen sind nicht anfassbar.'],['Zugekaufte Lampen, die unter dem Namen BüroTec verkauft werden, sind Rohstoffe.',false,'Sie werden unverändert weiterverkauft: Handelswaren.'],['Manuel Denzel leistet als Leiter der Fertigung leitende (dispositive) Arbeit.',true,'Er plant, organisiert und kontrolliert.']],reveal:[],info:'',hints:['Prüfe: Landet der Stoff im Produkt? Wird die Ware bearbeitet?']},
@@ -455,7 +477,7 @@ const CHS=[
  merke:'<b>Das Unternehmen und seine Märkte:</b> Beschaffungsmarkt (Werkstoffe, Waren, Dienstleistungen), Absatzmarkt (Kunden), Arbeitsmarkt (Arbeitskräfte), Finanzmarkt (Kapital) und Staat (Steuern ↔ Infrastruktur, Gesetze). Gegen jeden Güter- oder Leistungsstrom fließt ein Geldstrom.',
  card:['🃏 Kleine ganz groß','2024 gab es rund 3,54 Mio. Unternehmen in Deutschland – 85 % davon mit weniger als 10 Beschäftigten.'],
  tasks:[
- {type:'assign',at:[1300,440],q:'Wer gehört wohin? Ordne die Partner der BüroTec den Märkten zu.',baskets:['Beschaffungsmarkt','Absatzmarkt','Arbeitsmarkt','Finanzmarkt','Staat'],cards:[['Sägewerk liefert Holzplatten',0],['Bauer GmbH bestellt Schreibtische',1],['Bewerberin für die Ausbildung',2],['Hausbank gewährt einen Kredit',3],['Finanzamt erhebt Körperschaftsteuer',4],['Möbelhändler kauft Bürostühle',1],['Hersteller von Elektromotoren',0],['Agentur für Arbeit vermittelt Fachkräfte',2],['Gemeinde baut Zufahrtsstraße',4],['Investor kauft Anteile der GmbH',3]],reveal:['m_besch','m_abs','m_arb','m_fin','m_staat'],info:'Fünf Märkte umgeben jetzt die BüroTec.',hints:['Frage: Bekommt die BüroTec etwas (Material, Arbeit, Geld) oder gibt sie etwas ab?','Geld leihen oder Anteile kaufen = Finanzmarkt.','Der Staat erhebt Steuern und baut Infrastruktur.']},
+ {type:'assign',at:[1300,440],q:'Wer gehört wohin? Ordne die Partner der BüroTec den Märkten zu.',erk:'<b>Beschaffungsmarkt</b>: Hier kauft die BüroTec Werkstoffe, Waren und Leistungen ein. <b>Absatzmarkt</b>: Hier verkauft sie ihre Produkte. <b>Arbeitsmarkt</b>: Angebot und Nachfrage nach Arbeitskräften. <b>Finanzmarkt</b>: Handel mit Geld und Kapital (Kredite, Anteile). <b>Staat</b>: erhebt Steuern, setzt Gesetze, baut Infrastruktur.',baskets:['Beschaffungsmarkt','Absatzmarkt','Arbeitsmarkt','Finanzmarkt','Staat'],cards:[['Sägewerk liefert Holzplatten',0],['Bauer GmbH bestellt Schreibtische',1],['Bewerberin für die Ausbildung',2],['Hausbank gewährt einen Kredit',3],['Finanzamt erhebt Körperschaftsteuer',4],['Möbelhändler kauft Bürostühle',1],['Hersteller von Elektromotoren',0],['Agentur für Arbeit vermittelt Fachkräfte',2],['Gemeinde baut Zufahrtsstraße',4],['Investor kauft Anteile der GmbH',3]],reveal:['m_besch','m_abs','m_arb','m_fin','m_staat'],info:'Fünf Märkte umgeben jetzt die BüroTec.',hints:['Frage: Bekommt die BüroTec etwas (Material, Arbeit, Geld) oder gibt sie etwas ab?','Geld leihen oder Anteile kaufen = Finanzmarkt.','Der Staat erhebt Steuern und baut Infrastruktur.']},
  {type:'tf',at:[1560,430],q:'Was fließt zwischen der BüroTec und den Märkten?',items:[['Auf dem Arbeitsmarkt bietet die BüroTec Arbeitsplätze an und zahlt Löhne und Gehälter.',true,'Arbeitsleistung kommt herein, Geld fließt hinaus.'],['Auf dem Beschaffungsmarkt fließt Geld von den Lieferanten zur BüroTec.',false,'Umgekehrt: Güter kommen herein, die BüroTec bezahlt.'],['Für einen Kredit zahlt die BüroTec Zinsen und Tilgung an die Bank.',true,'Kapital herein, Zins und Tilgung hinaus.'],['Der Staat nimmt nur Geld ein und gibt dem Unternehmen nichts zurück.',false,'Er stellt Straßen, Berufsschulen, Rechtssicherheit und Förderung bereit.'],['Auf dem Absatzmarkt fließen Güter zum Kunden und Geld zur BüroTec.',true,'Das sind die Umsatzerlöse.']],reveal:['a_besch','a_abs','a_arb','a_fin','a_staat'],info:'Die Austauschpfeile erscheinen: Güter (braun), Geld (grün), Leistungen (orange).',hints:['Gegen jeden Güterstrom läuft ein Geldstrom.']},
  {type:'tap',at:[1430,260],q:'Die BüroTec braucht 1,2 Mio. € für neue Lackierautomaten. Tippe den Markt an, auf dem sie das Geld bekommt.',target:'m_fin',cands:['m_besch','m_abs','m_arb','m_fin','m_staat'],why:'Kapital für Investitionen kommt vom Finanzmarkt – als Kredit oder als Eigenkapital von Gesellschaftern.',reveal:[],info:'',hints:['Wo sitzen Banken und Investoren?']},
  {type:'mc',at:[1530,800],q:'Der gesetzliche Mindestlohn stieg zum 1.1.2026 auf 13,90 € und steigt zum 1.1.2027 auf 14,60 € je Stunde. Was bedeutet das für die BüroTec?',opts:['Die Personalkosten für niedrig bezahlte Stellen steigen – der Staat wirkt auf den Arbeitsmarkt.','Die Holzpreise sinken automatisch.','Die Bauer GmbH muss mehr Steuern zahlen.','Nichts – der Mindestlohn gilt nur für Behörden.'],c:0,why:'Staatliche Entscheidungen (Gesetze, Steuern, Mindestlohn) verändern Kosten und Spielräume der Unternehmen.',reveal:['mlohn'],info:'Am Staat hängt jetzt das Mindestlohn-Schild.',hints:['Wen bezahlt die BüroTec nach Stunden?']},
@@ -468,7 +490,7 @@ const CHS=[
  card:['🃏 Rechnung digital','Seit 2025 müssen Unternehmen E-Rechnungen empfangen können; ab 2027 bzw. 2028 wird das Ausstellen im B2B-Geschäft schrittweise Pflicht.'],
  tasks:[
  {type:'order',at:[1900,300],q:'Bringe die Abwicklung des Kundenauftrags in die richtige Reihenfolge.',items:['Anfrage der Bauer GmbH','Prüfung der technischen und wirtschaftlichen Machbarkeit','Angebot an die Bauer GmbH','Bestellung der Bauer GmbH','Auftragsbestätigung','Lieferung der 200 Schreibtische','Rechnung','Zahlung'],reveal:['s1','s2','s3','s4','s5','s6','s7','s8','deps'],info:'Die Auftragsleiter zwischen BüroTec und Bauer GmbH steht – noch grau.',hints:['Am Anfang steht immer der Kunde mit einer Frage.','Erst prüfen, dann anbieten.','Geld kommt ganz zum Schluss.']},
- {type:'assign',at:[2000,560],q:'Güter-, Geld- oder Informationsfluss? Ordne zu.',baskets:['Güterfluss','Geldfluss','Informationsfluss'],cards:[['Anfrage',2],['Angebot',2],['Bestellung',2],['Auftragsbestätigung',2],['Lieferung der Schreibtische',0],['Rechnung',2],['Überweisung von 116.382 €',1],['Holzplatten vom Lieferanten',0],['Lohnzahlung an die Monteure',1]],reveal:['c1','c2','c3','c4','c5','c6','c7','c8'],info:'Die Pfeile färben sich: fast alles ist Information!',hints:['Wird etwas Greifbares bewegt, Geld bezahlt – oder nur etwas mitgeteilt?','Die Rechnung fordert Geld an, bezahlt es aber nicht.']},
+ {type:'assign',at:[2000,560],q:'Güter-, Geld- oder Informationsfluss? Ordne zu.',erk:'<b>Güterfluss</b>: Waren, Material oder Leistungen werden bewegt. <b>Geldfluss</b>: Zahlungen fließen. <b>Informationsfluss</b>: Daten und Nachrichten werden mitgeteilt, ohne dass Ware oder Geld fließt.',baskets:['Güterfluss','Geldfluss','Informationsfluss'],cards:[['Anfrage',2],['Angebot',2],['Bestellung',2],['Auftragsbestätigung',2],['Lieferung der Schreibtische',0],['Rechnung',2],['Überweisung von 116.382 €',1],['Holzplatten vom Lieferanten',0],['Lohnzahlung an die Monteure',1]],reveal:['c1','c2','c3','c4','c5','c6','c7','c8'],info:'Die Pfeile färben sich: fast alles ist Information!',hints:['Wird etwas Greifbares bewegt, Geld bezahlt – oder nur etwas mitgeteilt?','Die Rechnung fordert Geld an, bezahlt es aber nicht.']},
  {type:'tap',at:[1950,700],q:'Angenommen, die Spanplatten für die Sonderanfertigung sind nicht im Lager vorrätig. Tippe die Abteilung an, die jetzt tätig werden muss.',target:'d_einkauf',cands:['d_vertrieb','d_av','d_einkauf','d_lager','d_fert','d_rewe'],why:'Der Einkauf beschafft fehlendes Material beim Lieferanten (Beschaffungsmarkt).',reveal:[],info:'',hints:['Wer kauft bei Lieferanten ein?']},
  {type:'num',at:[2120,640],q:'Angebot: 200 Schreibtische zu je 489,00 € netto. Wie hoch ist der Rechnungsbetrag einschließlich 19 % Umsatzsteuer (in €)?',ans:116382,tol:1,unit:'€',sol:'200 · 489 € = 97.800 € netto; 97.800 € · 1,19 = 116.382 €',reveal:['amt'],info:'Der Geldfluss ist beziffert: 116.382 € gehen an die BüroTec.',hints:['Erst den Nettobetrag für alle 200 Tische ausrechnen.','Brutto = Netto · 1,19']},
  {type:'decide',at:[1760,640],q:'Frau Bauer ruft an: „Schaffen Sie die Lieferung in 3 statt in 6 Wochen?“ Wie entscheidest du?',opts:[['Ja – mit Überstunden in der Fertigung.','Die Kundin ist begeistert. Aber Überstundenzuschläge erhöhen die Kosten, der Gewinn sinkt.'],['Teillieferung: 100 Tische in 3 Wochen, der Rest später.','Ein Kompromiss: zwei Lieferungen bedeuten doppelte Transportkosten, aber die Bauer GmbH kann schon starten.'],['Nein – lieber zuverlässig in 6 Wochen.','Planbar und günstig. Risiko: Die Bauer GmbH fragt beim nächsten Mal vielleicht die Konkurrenz.']],reveal:['van'],info:'Der Lieferwagen ist unterwegs nach Bochum.'}
@@ -480,7 +502,7 @@ const CHS=[
  card:['🃏 Drei von vier','2025 arbeiteten 75,9 % aller Erwerbstätigen im Dienstleistungssektor – 1955 war es gut jeder Dritte (34,4 %).'],
  tasks:[
  {type:'est',at:[2230,690],q:'Schätze: Wie viel Prozent aller Erwerbstätigen arbeiteten 2025 im tertiären Sektor (Dienstleistungen)?',min:20,max:100,step:0.5,ans:75.9,tol:4,unit:' %',ghost:'gh2025',reveal:['tw2025'],info:'Der Sektoren-Turm 2025: drei von vier Erwerbstätigen arbeiten in Dienstleistungen.',more:'1955 waren es 34,4 %.',hints:['Es sind deutlich mehr als die Hälfte.','Etwa drei von vier.']},
- {type:'assign',at:[2420,360],q:'Eigentum und Gewinnorientierung: Ordne die Betriebe zu.',baskets:['privat & gewinnorientiert','öffentliches Eigentum','Non-Profit (gemeinnützig)'],cards:[['Spedition Kraus GmbH',0],['Versicherungs-AG',0],['BüroTec GmbH',0],['Stadtwerke (gehören der Stadt)',1],['Sparkasse (Träger: Landkreis)',1],['Deutsche Bahn AG (gehört dem Bund)',1],['Rotes Kreuz Kreisverband',2],['Tafel e. V.',2]],reveal:['glied','gl_eig','gl_gew'],info:'Die Gliederungstafel erscheint – Eigentum und Gewinnorientierung sind eingetragen.',hints:['Wem gehört der Betrieb? Bund, Land, Kommune = öffentlich.','Gemeinnützige Vereine arbeiten nicht für Gewinn.','Auch öffentliche Unternehmen können Gewinne machen – entscheidend ist hier der Eigentümer.']},
+ {type:'assign',at:[2420,360],q:'Eigentum und Gewinnorientierung: Ordne die Betriebe zu.',erk:'<b>Privat &amp; gewinnorientiert</b>: gehört Privatpersonen oder Gesellschaftern, Ziel ist Gewinn. <b>Öffentliches Eigentum</b>: gehört Bund, Land oder Kommune, Ziel ist oft die Versorgung der Bürger (z. B. Wasser, Verkehr). <b>Non-Profit (gemeinnützig)</b>: Überschüsse fließen in den Zweck des Vereins, nicht an Eigentümer.',baskets:['privat & gewinnorientiert','öffentliches Eigentum','Non-Profit (gemeinnützig)'],cards:[['Spedition Kraus GmbH',0],['Versicherungs-AG',0],['BüroTec GmbH',0],['Stadtwerke (gehören der Stadt)',1],['Sparkasse (Träger: Landkreis)',1],['Deutsche Bahn AG (gehört dem Bund)',1],['Rotes Kreuz Kreisverband',2],['Tafel e. V.',2]],reveal:['glied','gl_eig','gl_gew'],info:'Die Gliederungstafel erscheint – Eigentum und Gewinnorientierung sind eingetragen.',hints:['Wem gehört der Betrieb? Bund, Land, Kommune = öffentlich.','Gemeinnützige Vereine arbeiten nicht für Gewinn.','Auch öffentliche Unternehmen können Gewinne machen – entscheidend ist hier der Eigentümer.']},
  {type:'mc',at:[2560,720],q:'Die Schreinerei Huber baut für eine Anwaltskanzlei einen einzigen Schreibtisch aus Eiche nach Maß. Welche Art der Leistung ist das?',opts:['Sachleistung (Industrie)','Sachleistung (Handwerk)','Dienstleistung (Handel)','Dienstleistung (Sonstige)'],c:1,why:'Ein Einzelstück nach Kundenwunsch in kleiner Werkstatt = Handwerk. Die BüroTec fertigt dagegen in Serie: Industrie.',reveal:['gl_leis'],info:'Auf der Tafel steht jetzt auch die Art der Leistung.',hints:['Serienfertigung oder Einzelanfertigung?']},
  {type:'tap',at:[2600,430],q:'Tippe den Betrieb an, der eine Dienstleistung im Bereich Transport erbringt.',target:'b_sped',cands:['b_spk','b_vers','b_sw','b_drk','b_sped'],why:'Die Spedition organisiert und erbringt Transporte – Dienstleistung (Transport), tertiärer Sektor.',reveal:['gl_sek','pc_buero'],info:'Die Tafel ist komplett: Sektor, Leistung, Eigentum, Gewinn – dazu eine Postkarte aus dem Büroalltag.',hints:['Wer bringt die Schreibtische nach Bochum?']},
  {type:'tf',at:[2300,640],q:'Stimmt oder stimmt nicht?',items:[['Die BüroTec ist: sekundärer Sektor · Sachleistung (Industrie) · privatwirtschaftlich · Profit-Unternehmen.',true,'Genau – sie stellt in Serie Büromöbel her und will Gewinn erzielen.'],['Ein öffentliches Unternehmen darf keinen Gewinn machen.',false,'Stadtwerke oder die Bahn können Gewinne erzielen; im Vordergrund steht aber die Versorgung.'],['Ein Möbelhaus erbringt eine Sachleistung, weil es Möbel verkauft.',false,'Es stellt die Möbel nicht her – Handel ist eine Dienstleistung.'],['Auch Handwerksbetriebe gehören zum sekundären Sektor.',true,'Sie verarbeiten Rohstoffe weiter.']],reveal:['btprof'],info:'Bei der BüroTec (Station 3) hängt jetzt ihr Steckbrief: sekundär · Sachleistung (Industrie) · privat · Profit.',hints:['Handel = Waren weitergeben, nicht herstellen.']},
@@ -574,7 +596,7 @@ function chapterIntro(c){const ch=CHS[c];const mix=ch.tasks.map(t=>TYPE[t.type].
 function nextHS(){const t=CHS[S.ch].tasks[S.ti];focusStation(S.ch,700);showHS(t);walkTo(t.at[0]);hintbar(`❓ Tippe auf das orange Fragezeichen (${S.ti+1}/${CHS[S.ch].tasks.length})`)}
 let TAP=null,curT=null,hintsUsed=0;
 function openTask(){hintbar();const c=S.ch,t=CHS[c].tasks[S.ti];curT=t;hintsUsed=0;
- openBubble(`<span class="badge">${TYPE[t.type]}</span> Station ${c+1} · Aufgabe ${S.ti+1}/${CHS[c].tasks.length}`,`<div class="q">${t.q}</div><div id="ia"></div><div id="fbx"></div><div class="hint" id="hintA"></div>`);
+ openBubble(`<span class="badge">${TYPE[t.type]}</span> Station ${c+1} · Aufgabe ${S.ti+1}/${CHS[c].tasks.length}`,`<div class="q">${t.q}</div>${t.erk?`<div class="know kurz"><b>📘 Kurz erklärt</b><br>${t.erk}</div>`:''}<div id="ia"></div><div id="fbx"></div><div class="hint" id="hintA"></div>`);
  R[t.type](t,$('#ia'));
  if(t.hints&&t.hints.length)hintUI(t);
  if(t.ghost)setTimeout(()=>focusBox(bboxOf([document.getElementById(t.ghost)]),600),60);
@@ -641,7 +663,16 @@ function cf(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p
 
 /* ============== START ============== */
 avT.textContent='🧑‍🎓';
-$('#startBtn').onclick=()=>{S.started=true;$('#intro').style.display='none';save();stats();focusBox([0,0,W,H],0);setTimeout(()=>startChapter(0),600)};
+const FS={can:!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)};
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function setHH(){document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')}
+function toggleFs(){
+ if(!FS.can){toast('⛶ Vollbild','Auf dem iPhone: unten auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach startet die Zeitreise im Vollbild.',null,7000);return}
+ try{const e=document.documentElement;if(isFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(r&&r.catch)r.catch(()=>{})}}catch(x){}
+}
+$('#bFs').onclick=toggleFs;
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{$('#bFs').classList.toggle('on',isFs());setTimeout(()=>{setHH();setVB(fitBox([vb.x,vb.y,vb.w,vb.h]))},250)}));
+$('#startBtn').onclick=()=>{if(matchMedia('(pointer:coarse)').matches&&FS.can&&!isFs())toggleFs();S.started=true;$('#intro').style.display='none';save();stats();focusBox([0,0,W,H],0);setTimeout(()=>startChapter(0),600)};
 function init(){load();placeAv(nearL(60));setVB(fitBox([0,0,W,H]));tabs();stats();
  if(location.hash==='#lehrer'){S.started=true;$('#intro').style.display='none';teacher();return}
  if(S.started){$('#intro').style.display='none';S.rev.forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('hid')});for(let i=0;i<=Math.max(S.reached,0);i++)document.getElementById('lock'+i).classList.add('gone');if(S.teacher)ST.forEach((_,i)=>document.getElementById('lock'+i).classList.add('gone'));
@@ -649,8 +680,9 @@ function init(){load();placeAv(nearL(60));setVB(fitBox([0,0,W,H]));tabs();stats(
   placeAv(nearL(ST[S.ch].box[0]+40));focusStation(S.ch,0);
   if(S.stage==='intro')chapterIntro(S.ch);else if(S.stage==='end'){S.ti=CHS[S.ch].tasks.length;chapterEnd()}else if(S.ti>=CHS[S.ch].tasks.length)chapterEnd();else nextHS()}
 }
-addEventListener('resize',()=>{setVB(fitBox([vb.x,vb.y,vb.w,vb.h].map((v,i)=>v)))});
-init();
+addEventListener('resize',()=>{setHH();setVB(fitBox([vb.x,vb.y,vb.w,vb.h].map((v,i)=>v)))});
+setHH();init();
+setTimeout(()=>{const o=document.documentElement.style.getPropertyValue('--hh');setHH();if(o!==document.documentElement.style.getPropertyValue('--hh'))setVB(fitBox([vb.x,vb.y,vb.w,vb.h]))},500);
 window.__S=()=>S;
 </script>
 <script>
@@ -2931,11 +2963,12 @@ table.ct{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 .ct th{background:#efe3cc;color:#1A3C6E;font-size:13px}
 .cbar{height:10px;background:#e8dcc4;border-radius:6px;overflow:hidden;min-width:70px}
 .cbar i{display:block;height:100%;background:#E07A1F}
+.cdist{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.cdist div{flex:1 1 54px;background:#fff;border:2px solid #e4d6bd;border-radius:10px;padding:4px 6px;text-align:center;line-height:1.2}.cdist div.on{border-color:#E07A1F;background:#fff4e6}.cdist b{display:block;font-size:20px;color:#1A3C6E}.cdist span{font-size:12px;color:#6b6252;white-space:nowrap}
 .cmsg{margin:6px 0;color:#9a2f20;font-weight:700}
 .cpod{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin:12px 0}
 .cpod div{background:#fff;border:2px solid #c9a66b;border-radius:12px;padding:8px 12px;text-align:center;min-width:90px}
 .cpod .p1{padding-top:22px;background:#fff8d9}
-#roomBar{position:fixed;left:8px;right:8px;top:54px;z-index:70;background:#1A3C6E;color:#fff;border-radius:14px;padding:10px 14px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none;align-items:center;gap:10px}
+#roomBar{position:fixed;left:8px;right:8px;top:calc(var(--hh,54px) + 6px);z-index:70;background:#1A3C6E;color:#fff;border-radius:14px;padding:10px 14px;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none;align-items:center;gap:10px}
 #roomBar.show{display:flex}
 #roomBar b{font-weight:800}
 #roomBar button{margin-left:auto;border:0;background:#E07A1F;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
@@ -3169,9 +3202,12 @@ function drawHost(){
   const rows=pl.map((p,i)=>{
     const s=p.s||{};const pts=s.pts||0,qi_=s.qi||0;
     const st=s.d?'✅ fertig':s.t?((now-s.t>45000)?'💤 ruhig':'✏️ arbeitet'):'–';
-    return `<tr><td>${i+1}</td><td><b>${esc(p.n)}</b></td><td>${s.ch?s.ch+' / '+CHS.length:'–'}</td><td><div class="cbar"><i style="width:${Math.round(qi_/N*100)}%"></i></div><small>${qi_}/${N}</small></td><td><b>${pts}</b> / ${tot}</td><td class="hide-m">${st}</td><td><button class="cbtn sec" data-k="${esc(p.n)}" style="min-height:34px;padding:4px 10px">✕</button></td></tr>`;
+    return `<tr><td>${i+1}</td><td><b>${esc(p.n)}</b></td><td>${s.ch?`<b>${s.ch}</b> / ${CHS.length}<br><small>${esc(CHS[Math.min(s.ch,CHS.length)-1].t.split(' · ')[0])}</small>`:'–'}</td><td><div class="cbar"><i style="width:${Math.round(qi_/N*100)}%"></i></div><small>${qi_}/${N}</small></td><td><b>${pts}</b> / ${tot}</td><td class="hide-m">${st}</td><td><button class="cbtn sec" data-k="${esc(p.n)}" style="min-height:34px;padding:4px 10px">✕</button></td></tr>`;
   }).join('');
-  $c('#hTab').innerHTML=`<p style="margin:10px 0 0"><b>${pl.length}</b> Schüler im Raum</p>`+(pl.length?`<table class="ct"><tr><th>#</th><th>Name</th><th>Station</th><th>Fortschritt</th><th>Punkte</th><th class="hide-m">Status</th><th></th></tr>${rows}</table>`:'<p style="color:#6b6252">Noch niemand beigetreten. QR-Code zeigen oder Link teilen.</p>');
+  const done=pl.filter(p=>p.s&&p.s.d).length;
+  const avg=pl.length?Math.round(pl.reduce((a,p)=>a+((p.s&&p.s.qi)||0),0)/pl.length/N*100):0;
+  const dist=CHS.map((c,i)=>pl.filter(p=>p.s&&!p.s.d&&p.s.ch===i+1).length);
+  $c('#hTab').innerHTML=`<p style="margin:10px 0 4px"><b>${pl.length}</b> Schüler im Raum · ✅ <b>${done}</b> fertig · Ø Fortschritt <b>${avg} %</b></p><div class="cdist">${dist.map((n,i)=>`<div class="${n?'on':''}"><b>${n}</b><span>${CHS[i].ic} ${i+1}</span></div>`).join('')}<div class="${done?'on':''}"><b>${done}</b><span>🏁 fertig</span></div></div>`+(pl.length?`<table class="ct"><tr><th>#</th><th>Name</th><th>Station</th><th>Fortschritt</th><th>Punkte</th><th class="hide-m">Status</th><th></th></tr>${rows}</table>`:'<p style="color:#6b6252">Noch niemand beigetreten. QR-Code zeigen oder Link teilen.</p>');
   $c('#hTab').querySelectorAll('button[data-k]').forEach(b=>b.onclick=async()=>{
     if(!confirm('„'+b.dataset.k+'“ aus dem Raum entfernen?'))return;
     await api('kick',{c:host.c,hk:host.hk,n:b.dataset.k});
