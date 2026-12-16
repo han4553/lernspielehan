@@ -274,6 +274,13 @@ header b,header .ttl{letter-spacing:.2px}
 @keyframes cloudf{from{transform:translateX(-300px)}to{transform:translateX(3400px)}}
 .cloud{animation:cloudf 120s linear infinite}
 body.noanim #startBtn,body.noanim #intro .box>div:first-child{animation:none}
+
+/* ===== Dock-Layout: Landschaft oben (nur Optik), Aufgaben unten ===== */
+#stage{bottom:var(--ph,0px);overflow:hidden}
+#bubble{left:50%;right:auto;transform:translateX(-50%);bottom:0;width:min(860px,100vw);max-height:50dvh;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(20,30,50,.25),0 0 0 2px var(--navy);border-bottom:0}
+@media(max-width:640px){#bubble{width:100vw;max-height:54dvh}}
+#toast,#hintbar{top:auto!important;bottom:calc(var(--ph,0px) + 10px)}
+#map{cursor:default}
 </style>
 </head>
 <body>
@@ -687,8 +694,8 @@ const maxCh=c=>CHS[c].tasks.length*3;
 /* ============== VIEWBOX / ZOOM ============== */
 let vb={x:0,y:0,w:W,h:H};
 function setVB(v){if([v.x,v.y,v.w,v.h].some(n=>!isFinite(n)||n===undefined))return;vb=v;svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`)}
-function obstH(){const b=$('#bubble');if(b.classList.contains('show')){return b.getBoundingClientRect().height+16}return 0}
-function fitBox(b,mob){const r=svg.getBoundingClientRect();const top=$('#toast').classList.contains('show')?$('#toast').getBoundingClientRect().height+10:0;const visH=Math.max(140,r.height-obstH()-top);const s=Math.min(r.width/(b[2]*1.04),visH/(b[3]*1.04));const w=r.width/s,h=r.height/s;return{x:b[0]+b[2]/2-w/2,y:b[1]+b[3]/2-(visH/s)/2-top/s,w,h}}
+function obstH(){const t=$('#toast');return t.classList.contains('show')?t.getBoundingClientRect().height+14:0}
+function fitBox(b,mob){const r=svg.getBoundingClientRect();const top=0;const visH=Math.max(140,r.height-obstH()-top);const s=Math.min(r.width/(b[2]*1.04),visH/(b[3]*1.04));const w=r.width/s,h=r.height/s;return{x:b[0]+b[2]/2-w/2,y:b[1]+b[3]/2-(visH/s)/2-top/s,w,h}}
 let anim=null;
 function animTo(t,ms=800){cancelAnimationFrame(anim);if(!ms||ms<=0){setVB(t);return}const f={...vb},t0=performance.now();const step=n=>{let k=Math.min(1,(n-t0)/ms);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setVB({x:f.x+(t.x-f.x)*k,y:f.y+(t.y-f.y)*k,w:f.w+(t.w-f.w)*k,h:f.h+(t.h-f.h)*k});if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 function focusBox(b,ms){if(!b||b.some(v=>!isFinite(v)))return;const f=fitBox(b);if([f.x,f.y,f.w,f.h].some(v=>!isFinite(v)))return;animTo(f,ms)}
@@ -696,11 +703,11 @@ function focusStation(i,ms){if(i<0){focusBox([0,0,W,H],ms);return}const b=ST[i].
 // Zoom/Pan
 const ptrs=new Map();let dragged=false,startPt=null,pinch0=null;
 function clientToSvg(cx,cy){const r=svg.getBoundingClientRect();const s=Math.min(r.width/vb.w,r.height/vb.h);const ox=(r.width-vb.w*s)/2,oy=(r.height-vb.h*s)/2;return{x:vb.x+(cx-r.left-ox)/s,y:vb.y+(cy-r.top-oy)/s,s}}
-svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});dragged=false;startPt={x:e.clientX,y:e.clientY,vb:{...vb}};if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0={d:Math.hypot(a.x-b.x,a.y-b.y),vb:{...vb},c:clientToSvg((a.x+b.x)/2,(a.y+b.y)/2)}}});
-svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===2&&pinch0){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);let k=pinch0.d/d;const nw=Math.min(W*1.4,Math.max(200,pinch0.vb.w*k));k=nw/pinch0.vb.w;const c=pinch0.c;setVB({x:c.x-(c.x-pinch0.vb.x)*k,y:c.y-(c.y-pinch0.vb.y)*k,w:nw,h:pinch0.vb.h*k});dragged=true;return}const dx=e.clientX-startPt.x,dy=e.clientY-startPt.y;if(Math.hypot(dx,dy)>6)dragged=true;if(dragged){const s=clientToSvg(0,0).s;setVB({...startPt.vb,x:startPt.vb.x-dx/s,y:startPt.vb.y-dy/s});svg.style.cursor='grabbing'}});
+svg.addEventListener('pointerdown',e=>{if(!S.teacher)return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});dragged=false;startPt={x:e.clientX,y:e.clientY,vb:{...vb}};if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0={d:Math.hypot(a.x-b.x,a.y-b.y),vb:{...vb},c:clientToSvg((a.x+b.x)/2,(a.y+b.y)/2)}}});
+svg.addEventListener('pointermove',e=>{if(!S.teacher||!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===2&&pinch0){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);let k=pinch0.d/d;const nw=Math.min(W*1.4,Math.max(200,pinch0.vb.w*k));k=nw/pinch0.vb.w;const c=pinch0.c;setVB({x:c.x-(c.x-pinch0.vb.x)*k,y:c.y-(c.y-pinch0.vb.y)*k,w:nw,h:pinch0.vb.h*k});dragged=true;return}const dx=e.clientX-startPt.x,dy=e.clientY-startPt.y;if(Math.hypot(dx,dy)>6)dragged=true;if(dragged){const s=clientToSvg(0,0).s;setVB({...startPt.vb,x:startPt.vb.x-dx/s,y:startPt.vb.y-dy/s});svg.style.cursor='grabbing'}});
 const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=null;if(ptrs.size===1){const p=[...ptrs.values()][0];startPt={x:p.x,y:p.y,vb:{...vb}}}svg.style.cursor=''};
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
-svg.addEventListener('wheel',e=>{e.preventDefault();const c=clientToSvg(e.clientX,e.clientY);const k=e.deltaY>0?1.12:1/1.12;const nw=Math.min(W*1.4,Math.max(200,vb.w*k));const kk=nw/vb.w;setVB({x:c.x-(c.x-vb.x)*kk,y:c.y-(c.y-vb.y)*kk,w:nw,h:vb.h*kk})},{passive:false});
+svg.addEventListener('wheel',e=>{e.preventDefault();if(!S.teacher)return;const c=clientToSvg(e.clientX,e.clientY);const k=e.deltaY>0?1.12:1/1.12;const nw=Math.min(W*1.4,Math.max(200,vb.w*k));const kk=nw/vb.w;setVB({x:c.x-(c.x-vb.x)*kk,y:c.y-(c.y-vb.y)*kk,w:nw,h:vb.h*kk})},{passive:false});
 
 /* ============== TOOLTIP / INFO ============== */
 const tip=$('#tip');
@@ -756,8 +763,12 @@ function stats(){$('#pts').textContent='⭐ '+S.pts;const st=$('#streak');st.tex
 
 /* ============== BUBBLE ============== */
 const bub=$('#bubble'),bBody=$('#bBody');
-function openBubble(title,html){$('#bTitle').innerHTML=title;bBody.innerHTML=html;bub.classList.add('show');bBody.scrollTop=0}
-function closeBubble(){bub.classList.remove('show')}
+function dock(){const sh=bub.classList.contains('show');const hh=sh?Math.ceil(bub.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--ph',hh+'px')}
+let rfT=null;function refocus(){clearTimeout(rfT);rfT=setTimeout(()=>{if(!bub.classList.contains('show'))return;if(S.stage==='task'){const t=CHS[S.ch].tasks[S.ti-(curDone?1:0)]||curT;if(t&&!t.ghost)focusTask(t,350)}else if(S.stage==='intro')focusStation(S.ch,350)},140)}
+let curDone=false;
+function openBubble(title,html){$('#bTitle').innerHTML=title;bBody.innerHTML=html;bub.classList.add('show');bBody.scrollTop=0;curDone=false;dock();refocus()}
+function closeBubble(){bub.classList.remove('show');dock()}
+try{new ResizeObserver(()=>{dock();refocus()}).observe(bub)}catch(e){}
 $('#bMin').onclick=()=>{closeBubble();hintbar('🗺️ Schau dich um – <button id="hbBack">Frage wieder öffnen</button>');$('#hbBack').onclick=()=>{hintbar();bub.classList.add('show')}};
 function toast(h,p,btn,auto){const t=$('#toast');t.innerHTML=`<h4>${h}</h4><p>${p}</p>`+(btn?`<button class="btn org" id="tBtn">${btn}</button>`:'');t.classList.add('show');return new Promise(res=>{if(btn)$('#tBtn').onclick=()=>{t.classList.remove('show');res()};if(auto)setTimeout(()=>{t.classList.remove('show');res()},auto)})}
 
@@ -766,7 +777,8 @@ function startChapter(c){S.ch=c;S.ti=0;S.stage='intro';if(S.reached<c)S.reached=
 function chapterIntro(c){const ch=CHS[c];const mix=ch.tasks.map(t=>TYPE[t.type].split(' ')[0]).join(' ');const ph=ch.photo?`<div><img class="photo" src="${IMG[ch.photo]}" alt=""><div class="cred">${PHOTOS[ch.photo].c}</div></div>`:`<div style="font-size:56px;text-align:center">${ch.ic}</div>`;
  openBubble(`Station ${c+1}: ${ch.t}`,`<div class="scene">${ph}<div><p><b>📖 Eingangsfall</b></p><p>${ch.case}</p></div></div><div class="goal">🎯 <b>Lernziel:</b> ${ch.goal}</div>${ch.wissen||''}<p class="mix">Aufgaben dieser Station: ${mix} · max. ${maxCh(c)} Punkte</p><div class="row"><button class="btn org" id="go">Los geht’s ➜</button></div>`);
  $('#go').onclick=()=>{closeBubble();S.stage='task';save();nextHS()}}
-function nextHS(){const t=CHS[S.ch].tasks[S.ti];focusStation(S.ch,700);showHS(t);walkTo(t.at[0]);hintbar(`❓ Tippe auf das orange Fragezeichen (${S.ti+1}/${CHS[S.ch].tasks.length})`)}
+function focusTask(t,ms){let ay=t.at[1];try{ay=roadP.getPointAtLength(nearL(t.at[0])).y}catch(e){}const y0=Math.min(t.at[1],ay)-130,y1=Math.max(t.at[1],ay)+130;const hgt=Math.max(330,y1-y0);const cy=(y0+y1)/2;focusBox([t.at[0]-290,cy-hgt/2,580,hgt],ms)}
+function nextHS(){const t=CHS[S.ch].tasks[S.ti];focusTask(t,700);showHS(t);const sti=S.ti,sch=S.ch;walkTo(t.at[0],()=>{setTimeout(()=>{if(S.stage==='task'&&S.ch===sch&&S.ti===sti&&!bub.classList.contains('show')&&!$('#toast').classList.contains('show')&&!$('#hintbar').style.display.includes('block'))openTask()},450)})}
 let TAP=null,curT=null,hintsUsed=0;
 function openTask(){hintbar();const c=S.ch,t=CHS[c].tasks[S.ti];curT=t;hintsUsed=0;
  openBubble(`<span class="badge">${TYPE[t.type]}</span> Station ${c+1} · Aufgabe ${S.ti+1}/${CHS[c].tasks.length}`,`${t.img&&IMG[t.img]?`<img class="photo tphoto" src="${IMG[t.img]}" alt=""><div class="cred">${PHOTOS[t.img].c}</div>`:''}<div class="q">${t.q}</div>${t.erk?`<div class="know kurz"><b>📘 Kurz erklärt</b><br>${t.erk}</div>`:''}<div id="ia"></div><div id="fbx"></div><div class="hint" id="hintA"></div>`);
@@ -776,7 +788,7 @@ function openTask(){hintbar();const c=S.ch,t=CHS[c].tasks[S.ti];curT=t;hintsUsed
 }
 function hintUI(t){const box=$('#hintA');let lvl=0;const draw=()=>{if(lvl>=t.hints.length){return}box.innerHTML=box.innerHTML.replace(/<button[^>]*id="hBtn"[\s\S]*?<\/button>/,'')+`<button class="btn sec" id="hBtn">💡 Hilfe ${lvl+1} (−1 Punkt)</button>`;$('#hBtn').onclick=()=>{const b=$('#hBtn');b.outerHTML=`<div class="hintbox" id="hConf">Hilfe nehmen? Das kostet 1 Punkt. <div class="row"><button class="btn org" id="hYes">Ja, bitte</button><button class="btn sec" id="hNo">Nein</button></div></div>`;$('#hNo').onclick=()=>{$('#hConf').remove();draw()};$('#hYes').onclick=()=>{hintsUsed++;$('#hConf').outerHTML=`<div class="hintbox">💡 ${t.hints[lvl]}</div>`;lvl++;draw()}}};draw()}
 function finish(pts,html,cls){// pts 0..3
- const t=curT;if(TAP){TAP.off();TAP=null}hintbar();
+ curDone=true;const t=curT;if(TAP){TAP.off();TAP=null}hintbar();
  const got=Math.max(0,pts-hintsUsed);S.pts+=got;S.chPts[S.ch]+=got;
  if(pts===3&&hintsUsed===0){S.streak++;S.best=Math.max(S.best,S.streak)}else S.streak=0;
  stats();$('#hintA').innerHTML='';
