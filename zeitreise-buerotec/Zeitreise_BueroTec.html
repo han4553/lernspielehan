@@ -3380,11 +3380,12 @@ function validCustom(d){
   if(d.t==='est'){const a=d.a;if(a.slice(0,4).some(v=>!isFinite(parseFloat(v))))return'Bitte Minimum, Maximum, richtigen Wert und Toleranz als Zahlen eintragen.';if(!(+a[0]<+a[2]&&+a[2]<+a[1]))return'Der richtige Wert muss zwischen Minimum und Maximum liegen.'}
   return'';
 }
-let shortDone=false;
+let shortDone=false,shortBak=[];
 function applyMeta(m){
   if(!m)return;let ch=false;
-  if(m.short&&!shortDone){shortDone=true;
-    CHS.forEach((c,ci)=>{for(let i=c.tasks.length-1;i>=0;i--){const t=c.tasks[i];if(!t.z)continue;if(ci<S.ch||(ci===S.ch&&i<S.ti))continue;try{reveal(t.reveal||[],false)}catch(e){}c.tasks.splice(i,1)}});ch=true}
+  if(m.short&&!shortDone){shortDone=true;shortBak=[];
+    CHS.forEach((c,ci)=>{for(let i=c.tasks.length-1;i>=0;i--){const t=c.tasks[i];if(!t.z)continue;if(ci<S.ch||(ci===S.ch&&i<S.ti))continue;try{reveal(t.reveal||[],false)}catch(e){}shortBak.push([ci,i,t]);c.tasks.splice(i,1)}});ch=true}
+  else if(!m.short&&shortDone){shortDone=false;shortBak.slice().reverse().forEach(([ci,i,t])=>CHS[ci].tasks.splice(Math.min(i,CHS[ci].tasks.length),0,t));shortBak=[];ch=true}
   (m.custom||[]).forEach((d,k)=>{const last=CHS[CHS.length-1];if(last.tasks.some(t=>t.id===d.id))return;last.tasks.push(buildCustom(d,last.tasks.filter(t=>t.cust).length));ch=true});
   if(ch)recalc();
 }
@@ -3486,7 +3487,7 @@ function custUI(){
     const typ=$c('#cuT');
     const ph={mc:'Antworten, je eine pro Zeile.\n* vor der richtigen Antwort',multi:'Antworten, je eine pro Zeile.\n* vor jeder richtigen Antwort',tf:'Aussagen, je eine pro Zeile.\n* vor Aussagen, die stimmen',order:'Schritte in der RICHTIGEN Reihenfolge, je einer pro Zeile (werden gemischt)'};
     const sw=()=>{const e=typ.value==='est';$c('#cuL').style.display=e?'none':'block';$c('#cuN').style.display=e?'flex':'none';$c('#cuA').placeholder=ph[typ.value]||''};typ.onchange=sw;sw();
-    $c('#cuShort').onchange=async e=>{if(!lobby()){e.target.checked=!e.target.checked;$c('#hE').textContent='Nur in der Lobby änderbar.';return}const m=Object.assign({},hostMeta);if(e.target.checked)m.short=1;else delete m.short;await save(m,e.target.checked?'Kurzversion aktiv.':'Kurzversion aus (greift erst nach Neuladen der Seiten).')};
+    $c('#cuShort').onchange=async e=>{if(!lobby()){e.target.checked=!e.target.checked;$c('#hE').textContent='Nur in der Lobby änderbar.';return}const m=Object.assign({},hostMeta);if(e.target.checked)m.short=1;else delete m.short;await save(m,e.target.checked?'Kurzversion aktiv.':'Kurzversion aus: alle 55 Aufgaben.')};
     $c('#cuAdd').onclick=async()=>{
       if(!lobby()){$c('#cuMsg').textContent='Nur in der Lobby möglich.';return}
       const d={id:'c'+Date.now().toString(36),t:typ.value,q:$c('#cuQ').value.trim(),e:$c('#cuE').value.trim(),w:$c('#cuW').value.trim(),l:$c('#cuA').value.split('\n').map(x=>x.trim()).filter(Boolean),a:[$c('#cuMin').value.replace(',','.'),$c('#cuMax').value.replace(',','.'),$c('#cuAns').value.replace(',','.'),$c('#cuTol').value.replace(',','.'),$c('#cuUn').value.trim()]};
