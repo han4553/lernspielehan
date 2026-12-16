@@ -281,6 +281,15 @@ body.noanim #startBtn,body.noanim #intro .box>div:first-child{animation:none}
 @media(max-width:640px){#bubble{width:100vw;max-height:54dvh}}
 #toast,#hintbar{top:auto!important;bottom:calc(var(--ph,0px) + 10px)}
 #map{cursor:default}
+
+/* ===== Aufgabe: Vollbild-Karte, ohne Scrollen ===== */
+@keyframes fadef{from{opacity:0}}
+#bubble{left:0;right:0;top:var(--hh,46px);bottom:0;transform:none;width:100vw;max-height:none;border-radius:0;border:0;box-shadow:none}
+#bubble.show{animation:fadef .25s ease}
+#bBody{flex:1;min-height:0}
+#bFit{width:100%;max-width:880px;margin:0 auto}
+.tphoto{max-height:22dvh;width:100%}
+@media(max-width:640px){#bubble{width:100vw;max-height:none}}
 </style>
 </head>
 <body>
@@ -763,10 +772,14 @@ function stats(){$('#pts').textContent='⭐ '+S.pts;const st=$('#streak');st.tex
 
 /* ============== BUBBLE ============== */
 const bub=$('#bubble'),bBody=$('#bBody');
-function dock(){const sh=bub.classList.contains('show');const hh=sh?Math.ceil(bub.getBoundingClientRect().height):0;document.documentElement.style.setProperty('--ph',hh+'px')}
+function dock(){document.documentElement.style.setProperty('--ph','0px')}
+function fitB(){const f=document.getElementById('bFit');if(!f||!bub.classList.contains('show'))return;const av=bBody.clientHeight-40;if(av<=0)return;let z=1;f.style.zoom=1;for(let k=0;k<7;k++){const hh=f.getBoundingClientRect().height;if(!hh)return;const nz=Math.max(.64,Math.min(1.15,z*av/hh));if(Math.abs(nz-z)<.006){z=nz;break}z=nz;f.style.zoom=z.toFixed(3)}f.style.zoom=z.toFixed(3);let g=0;while(f.getBoundingClientRect().height>av&&z>.64&&g++<12){z=Math.max(.64,z*.97);f.style.zoom=z.toFixed(3)}}
+let fitT=null;const fitSoon=()=>{clearTimeout(fitT);fitT=setTimeout(fitB,60)};
+try{new MutationObserver(fitSoon).observe(bBody,{childList:true,subtree:true,characterData:true})}catch(e){}
+addEventListener('resize',fitSoon);
 let rfT=null;function refocus(){clearTimeout(rfT);rfT=setTimeout(()=>{if(!bub.classList.contains('show'))return;if(S.stage==='task'){const t=CHS[S.ch].tasks[S.ti-(curDone?1:0)]||curT;if(t&&!t.ghost)focusTask(t,350)}else if(S.stage==='intro')focusStation(S.ch,350)},140)}
 let curDone=false;
-function openBubble(title,html){$('#bTitle').innerHTML=title;bBody.innerHTML=html;bub.classList.add('show');bBody.scrollTop=0;curDone=false;dock();refocus()}
+function openBubble(title,html){$('#bTitle').innerHTML=title;bBody.innerHTML='<div id="bFit">'+html+'</div>';bub.classList.add('show');bBody.scrollTop=0;curDone=false;dock();refocus();requestAnimationFrame(fitB);fitSoon()}
 function closeBubble(){bub.classList.remove('show');dock()}
 try{new ResizeObserver(()=>{dock();refocus()}).observe(bub)}catch(e){}
 $('#bMin').onclick=()=>{closeBubble();hintbar('🗺️ Schau dich um – <button id="hbBack">Frage wieder öffnen</button>');$('#hbBack').onclick=()=>{hintbar();bub.classList.add('show')}};
@@ -778,7 +791,7 @@ function chapterIntro(c){const ch=CHS[c];const mix=ch.tasks.map(t=>TYPE[t.type].
  openBubble(`Station ${c+1}: ${ch.t}`,`<div class="scene">${ph}<div><p><b>📖 Eingangsfall</b></p><p>${ch.case}</p></div></div><div class="goal">🎯 <b>Lernziel:</b> ${ch.goal}</div>${ch.wissen||''}<p class="mix">Aufgaben dieser Station: ${mix} · max. ${maxCh(c)} Punkte</p><div class="row"><button class="btn org" id="go">Los geht’s ➜</button></div>`);
  $('#go').onclick=()=>{closeBubble();S.stage='task';save();nextHS()}}
 function focusTask(t,ms){let ay=t.at[1];try{ay=roadP.getPointAtLength(nearL(t.at[0])).y}catch(e){}const y0=Math.min(t.at[1],ay)-130,y1=Math.max(t.at[1],ay)+130;const hgt=Math.max(330,y1-y0);const cy=(y0+y1)/2;focusBox([t.at[0]-290,cy-hgt/2,580,hgt],ms)}
-function nextHS(){const t=CHS[S.ch].tasks[S.ti];focusTask(t,700);showHS(t);const sti=S.ti,sch=S.ch;walkTo(t.at[0],()=>{setTimeout(()=>{if(S.stage==='task'&&S.ch===sch&&S.ti===sti&&!bub.classList.contains('show')&&!$('#toast').classList.contains('show')&&!$('#hintbar').style.display.includes('block'))openTask()},450)})}
+function nextHS(){const t=CHS[S.ch].tasks[S.ti];focusTask(t,700);showHS(t);const sti=S.ti,sch=S.ch;walkTo(t.at[0],()=>{setTimeout(()=>{if(S.stage==='task'&&S.ch===sch&&S.ti===sti&&!bub.classList.contains('show')&&!$('#toast').classList.contains('show')&&!$('#hintbar').style.display.includes('block'))openTask()},1100)})}
 let TAP=null,curT=null,hintsUsed=0;
 function openTask(){hintbar();const c=S.ch,t=CHS[c].tasks[S.ti];curT=t;hintsUsed=0;
  openBubble(`<span class="badge">${TYPE[t.type]}</span> Station ${c+1} · Aufgabe ${S.ti+1}/${CHS[c].tasks.length}`,`${t.img&&IMG[t.img]?`<img class="photo tphoto" src="${IMG[t.img]}" alt=""><div class="cred">${PHOTOS[t.img].c}</div>`:''}<div class="q">${t.q}</div>${t.erk?`<div class="know kurz"><b>📘 Kurz erklärt</b><br>${t.erk}</div>`:''}<div id="ia"></div><div id="fbx"></div><div class="hint" id="hintA"></div>`);
