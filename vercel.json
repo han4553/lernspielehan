@@ -131,6 +131,14 @@
     {
       "source": "/bt/",
       "destination": "/zeitreise-buerotec/Zeitreise_BueroTec.html"
+    },
+    {
+      "source": "/ss/:code",
+      "destination": "/safespot/?raum=:code"
+    },
+    {
+      "source": "/ss",
+      "destination": "/safespot/"
     }
   ],
   "redirects": [
