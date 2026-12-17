@@ -301,6 +301,8 @@ body.noanim #startBtn,body.noanim #intro .box>div:first-child{animation:none}
 
 #qBtn{position:static;transform:none;z-index:auto;top:auto;left:auto;padding:7px 14px;font-size:14px;box-shadow:0 3px 10px rgba(240,122,0,.4);animation:qpulse2 1.6s ease-in-out infinite;flex:0 0 auto}
 @keyframes qpulse2{50%{transform:scale(1.07)}}
+
+#qBtn.sk{background:linear-gradient(180deg,#2a5aa8,#1A3C6E);box-shadow:0 3px 10px rgba(26,60,110,.4);animation:none}
 </style>
 </head>
 <body>
@@ -805,9 +807,15 @@ function chapterIntro(c){const ch=CHS[c];const mix=ch.tasks.map(t=>TYPE[t.type].
 function focusTask(t,ms){let ay=t.at[1];try{ay=roadP.getPointAtLength(nearL(t.at[0])).y}catch(e){}const y0=Math.min(t.at[1],ay)-130,y1=Math.max(t.at[1],ay)+130;const hgt=Math.max(330,y1-y0);const cy=(y0+y1)/2;focusBox([t.at[0]-290,cy-hgt/2,580,hgt],ms)}
 function nextHS(){const t=CHS[S.ch].tasks[S.ti];focusTask(t,700);showHS(t);const sti=S.ti,sch=S.ch;walkTo(t.at[0],()=>{updQ()})}
 
-function updQ(){const b=document.getElementById('qBtn');if(!b)return;const hb=document.getElementById('hintbar');const ok=S.stage==='task'&&!bub.classList.contains('show')&&!(hb&&hb.style.display.includes('block'))&&CHS[S.ch]&&CHS[S.ch].tasks[S.ti];if(ok){b.textContent='❓ Frage '+(S.ti+1)+'/'+CHS[S.ch].tasks.length+' beantworten';b.classList.add('on')}else b.classList.remove('on')}
-setInterval(updQ,350);
-document.getElementById('qBtn').onclick=()=>{if(S.stage==='task'&&!bub.classList.contains('show')){const t=CHS[S.ch].tasks[S.ti];focusTask(t,300);openTask();updQ()}};
+function updQ(){const b=document.getElementById('qBtn');if(!b)return;const hb=document.getElementById('hintbar');const hbOn=!!(hb&&hb.style.display.includes('block'));const open=bub.classList.contains('show')||hbOn;let m='';if(S.stage==='task'){if(open){m=curDone?'next':(curT?'skip':'')}else if(CHS[S.ch]&&CHS[S.ch].tasks[S.ti])m='open'}
+b.dataset.m=m;if(!m){b.classList.remove('on');return}
+b.textContent=m==='open'?'❓ Frage '+(S.ti+1)+'/'+CHS[S.ch].tasks.length+' beantworten':m==='skip'?'⏭️ Weiter (überspringen)':'Weiter ➜';b.classList.toggle('sk',m!=='open');b.classList.add('on')}
+setInterval(updQ,300);
+document.getElementById('qBtn').onclick=()=>{const m=document.getElementById('qBtn').dataset.m;
+ if(m==='open'){const t=CHS[S.ch].tasks[S.ti];focusTask(t,300);openTask()}
+ else if(m==='skip'){if(!bub.classList.contains('show'))bub.classList.add('show');finish(0,'<p>⏭️ Übersprungen – diese Aufgabe gibt 0 Punkte.</p>','bad');const n=document.getElementById('nx');if(n)n.click()}
+ else if(m==='next'){const n=document.getElementById('nx');if(n)n.click()}
+ updQ()};
 let TAP=null,curT=null,hintsUsed=0;
 function openTask(){hintbar();const c=S.ch,t=CHS[c].tasks[S.ti];curT=t;hintsUsed=0;
  openBubble(`<span class="badge">${TYPE[t.type]}</span> Station ${c+1} · Aufgabe ${S.ti+1}/${CHS[c].tasks.length}`,`${t.img&&IMG[t.img]?`<img class="photo tphoto" src="${IMG[t.img]}" alt=""><div class="cred">${PHOTOS[t.img].c}</div>`:''}<div class="q">${t.q}</div>${t.erk?`<div class="know kurz"><b>📘 Kurz erklärt</b><br>${t.erk}</div>`:''}<div id="ia"></div><div id="fbx"></div><div class="hint" id="hintA"></div>`);
