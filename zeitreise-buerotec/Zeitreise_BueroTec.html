@@ -295,6 +295,12 @@ body.noanim #startBtn,body.noanim #intro .box>div:first-child{animation:none}
 #qBtn{display:none;position:fixed;z-index:36;left:50%;transform:translateX(-50%);top:calc(var(--hh,46px) + 8px);background:linear-gradient(180deg,#ff9a3c,#f07a00);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:16px;font-weight:800;box-shadow:0 8px 22px rgba(240,122,0,.45);cursor:pointer;animation:qpulse 1.6s ease-in-out infinite;white-space:nowrap}
 #qBtn.on{display:block}
 @keyframes qpulse{50%{transform:translateX(-50%) scale(1.06)}}
+
+/* Fragezeichen entfernt: Fragen nur ueber den Knopf oben */
+#hsL,#map .hs{display:none!important}
+
+#qBtn{position:static;transform:none;z-index:auto;top:auto;left:auto;padding:7px 14px;font-size:14px;box-shadow:0 3px 10px rgba(240,122,0,.4);animation:qpulse2 1.6s ease-in-out infinite;flex:0 0 auto}
+@keyframes qpulse2{50%{transform:scale(1.07)}}
 </style>
 </head>
 <body>
@@ -302,6 +308,7 @@ body.noanim #startBtn,body.noanim #intro .box>div:first-child{animation:none}
  <div class="brand">🕰️ Zeitreise BüroTec</div>
  <nav id="tabs"></nav>
  <div class="stats">
+  <button id="qBtn" type="button"></button>
    <span class="chip" id="pts" title="Punkte">⭐ 0</span>
   <span class="chip" id="streak" title="Serie">🔥 0</span>
   <span id="badges" title="Stationsabzeichen"></span>
@@ -312,7 +319,6 @@ body.noanim #startBtn,body.noanim #intro .box>div:first-child{animation:none}
 </header>
 <div id="stage"><svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3100 1000" preserveAspectRatio="xMidYMid meet"></svg></div>
 <div id="tip"></div>
-<button id="qBtn" type="button"></button>
 <div id="hintbar"></div>
 <div id="toast"></div>
 <div id="bubble"><div id="bHead"><span id="bTitle"></span><span class="sp"></span><button id="bMin" title="Grafik ansehen">🗺️ Karte</button></div><div id="bBody"></div></div>
@@ -799,7 +805,7 @@ function chapterIntro(c){const ch=CHS[c];const mix=ch.tasks.map(t=>TYPE[t.type].
 function focusTask(t,ms){let ay=t.at[1];try{ay=roadP.getPointAtLength(nearL(t.at[0])).y}catch(e){}const y0=Math.min(t.at[1],ay)-130,y1=Math.max(t.at[1],ay)+130;const hgt=Math.max(330,y1-y0);const cy=(y0+y1)/2;focusBox([t.at[0]-290,cy-hgt/2,580,hgt],ms)}
 function nextHS(){const t=CHS[S.ch].tasks[S.ti];focusTask(t,700);showHS(t);const sti=S.ti,sch=S.ch;walkTo(t.at[0],()=>{updQ()})}
 
-function updQ(){const b=document.getElementById('qBtn');if(!b)return;const hb=document.getElementById('hintbar');const ok=S.stage==='task'&&!bub.classList.contains('show')&&!(hb&&hb.style.display.includes('block'))&&CHS[S.ch]&&CHS[S.ch].tasks[S.ti];if(ok){b.textContent='❓ Frage '+(S.ti+1)+' von '+CHS[S.ch].tasks.length+' öffnen';b.classList.add('on')}else b.classList.remove('on')}
+function updQ(){const b=document.getElementById('qBtn');if(!b)return;const hb=document.getElementById('hintbar');const ok=S.stage==='task'&&!bub.classList.contains('show')&&!(hb&&hb.style.display.includes('block'))&&CHS[S.ch]&&CHS[S.ch].tasks[S.ti];if(ok){b.textContent='❓ Frage '+(S.ti+1)+'/'+CHS[S.ch].tasks.length+' beantworten';b.classList.add('on')}else b.classList.remove('on')}
 setInterval(updQ,350);
 document.getElementById('qBtn').onclick=()=>{if(S.stage==='task'&&!bub.classList.contains('show')){const t=CHS[S.ch].tasks[S.ti];focusTask(t,300);openTask();updQ()}};
 let TAP=null,curT=null,hintsUsed=0;
