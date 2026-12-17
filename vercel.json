@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/weihnachtsquiz",
+      "destination": "/weihnachtsquiz/Weihnachtsquiz_der_Kulturen.html"
+    },
+    {
+      "source": "/weihnachtsquiz/",
+      "destination": "/weihnachtsquiz/Weihnachtsquiz_der_Kulturen.html"
+    },
+    {
       "source": "/lagerlotse",
       "destination": "/lagerlotse/LagerLotse.html"
     },

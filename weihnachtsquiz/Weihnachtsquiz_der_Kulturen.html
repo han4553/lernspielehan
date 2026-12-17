@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Weihnachtsquiz der Kulturen</title>
+<style>
+:root{--red:#c8102e;--gold:#f4c542;--green:#1f7a4d;--ink:#1b1b1b;--cream:#fff8e7;--night1:#0b2a1f;--night2:#14325a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Trebuchet MS",Verdana,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--night1),var(--night2));background-attachment:fixed;min-height:100vh}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:12px 12px 40px}
+h1,h2,h3{margin:0}
+.card{background:var(--cream);border-radius:20px;padding:18px;box-shadow:0 8px 0 rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.3);border:3px solid var(--gold);margin-bottom:14px}
+.title{text-align:center;color:#fff}
+.title h1{font-size:clamp(28px,7vw,48px);text-shadow:0 4px 0 var(--red);letter-spacing:.5px}
+.title p{color:var(--gold);font-weight:700;margin:6px 0 0}
+.santa{font-size:76px;display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 5px 0 #7d0a1c;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #7d0a1c}
+.btn.green{background:var(--green);box-shadow:0 5px 0 #124c30}
+.btn.gold{background:var(--gold);color:#1b1b1b;box-shadow:0 5px 0 #a58516}
+.btn.ghost{background:#fff;color:#1b1b1b;box-shadow:0 5px 0 #bbb;border:2px solid #ddd}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.big{font-size:20px;padding:16px 26px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{text-align:center;justify-content:center}
+.chip{display:inline-block;padding:6px 12px;border-radius:99px;background:#fff;border:2px solid #ddd;font-weight:800;cursor:pointer}
+.chip.on{background:var(--gold);border-color:#a58516}
+.teamin{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid #ccc;width:100%;margin:3px 0}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.team{flex:1;min-width:110px;background:rgba(255,255,255,.12);color:#fff;border-radius:14px;padding:8px 10px;border:2px solid transparent;text-align:center}
+.team.act{background:var(--gold);color:#1b1b1b;border-color:#fff;transform:scale(1.04)}
+.team b{display:block;font-size:22px}
+.track{position:relative;height:46px;margin:6px 4px 12px}
+.track .line{position:absolute;left:0;right:0;top:30px;border-top:4px dotted rgba(255,255,255,.5)}
+.track .stop{position:absolute;top:24px;width:14px;height:14px;border-radius:50%;background:#fff;opacity:.55;transform:translateX(-50%)}
+.track .stop.done{background:var(--gold);opacity:1}
+.track .sleigh{position:absolute;top:0;font-size:30px;transform:translateX(-50%);transition:left .6s}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.flag{font-size:58px;line-height:1}
+.badge{display:inline-block;background:var(--green);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:800}
+.land{font-weight:900;font-size:18px}
+.q{font-size:clamp(18px,4.4vw,24px);font-weight:800;margin:6px 0 12px;line-height:1.3}
+.timer{height:12px;background:#ddd;border-radius:99px;overflow:hidden;margin-bottom:10px}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));width:100%}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.opts.two{grid-template-columns:1fr}.opts.flags{grid-template-columns:1fr 1fr}}
+.opt{font:inherit;font-weight:800;text-align:left;padding:14px;border-radius:14px;border:3px solid #d8cdb0;background:#fff;color:var(--ink);cursor:pointer;font-size:17px;transition:transform .1s}
+.opt:hover{transform:translateY(-2px);border-color:var(--gold)}
+.opt.fl{text-align:center}
+.opt.fl .f{display:block;font-size:50px}
+.opt.good{background:#b9f0cf;border-color:var(--green)}
+.opt.bad{background:#ffc9cf;border-color:var(--red)}
+.opt.gone{opacity:.25;pointer-events:none;text-decoration:line-through}
+.locked .opt,.locked .mi,.locked .oi,.locked input[type=range]{pointer-events:none}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfbtn{font:inherit;font-weight:900;font-size:22px;padding:22px 8px;border-radius:18px;border:3px solid #d8cdb0;background:#fff;cursor:pointer}
+.tfbtn.good{background:#b9f0cf;border-color:var(--green)}
+.tfbtn.bad{background:#ffc9cf;border-color:var(--red)}
+.est{text-align:center}
+.estval{font-size:54px;font-weight:900;color:var(--red)}
+input[type=range]{width:100%;height:36px;accent-color:var(--red)}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mi{font:inherit;font-weight:800;padding:10px;border-radius:12px;border:3px solid #d8cdb0;background:#fff;cursor:pointer;text-align:left;font-size:15px;position:relative}
+.mi.sel{border-color:var(--red);background:#ffe9eb}
+.mi .n{position:absolute;right:6px;top:4px;background:var(--gold);border-radius:50%;width:22px;height:22px;text-align:center;font-size:13px;line-height:22px}
+.mi.good{background:#b9f0cf;border-color:var(--green)}
+.mi.bad{background:#ffc9cf;border-color:var(--red)}
+.oi{font:inherit;font-weight:800;padding:12px;border-radius:12px;border:3px solid #d8cdb0;background:#fff;cursor:pointer;margin:4px;font-size:15px}
+.oi.used{opacity:.3}
+.seq{min-height:54px;border:3px dashed #bba;border-radius:14px;padding:6px;margin:10px 0;background:#fffdf3}
+.seq .oi{background:#fde8a6}
+.seq .oi.good{background:#b9f0cf}.seq .oi.bad{background:#ffc9cf}
+.hint{margin-top:12px;padding:10px;border-radius:12px;background:#eaf3ff;border:2px dashed #7aa7e0;font-size:15px}
+.fb{margin-top:14px;border-radius:16px;padding:14px;animation:pop .35s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.fb.ok{background:#d3f7e1;border:3px solid var(--green)}
+.fb.no{background:#ffdcdf;border:3px solid var(--red)}
+.fb h3{font-size:22px;margin-bottom:6px}
+.fact{background:#fff;border-radius:12px;padding:10px;margin-top:8px;border-left:6px solid var(--gold)}
+.pts{font-weight:900;color:var(--green)}
+.big-emoji{font-size:80px;text-align:center}
+.bar{position:relative;height:46px;border-radius:99px;background:linear-gradient(90deg,#d33 0%,#f4c542 30%,#2a9d5c 42%,#2a9d5c 58%,#f4c542 70%,#d33 100%);border:3px solid #333;margin:16px 0}
+.bar i{position:absolute;top:-8px;width:8px;height:62px;background:#111;border-radius:4px;transform:translateX(-50%)}
+.tio{font-size:110px;user-select:none;cursor:pointer;display:inline-block;transition:transform .05s}
+.tio.hit{transform:scale(.88) rotate(-6deg)}
+.gifts{font-size:28px;min-height:40px;word-break:break-all}
+table{border-collapse:collapse;width:100%}
+td,th{padding:6px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top;font-size:14px}
+.sticky{position:sticky;top:6px;z-index:5}
+.sm{font-size:13px;color:#555}
+.small{font-size:14px}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div id="app"></div>
+<script>
+/* ===== Schnee ===== */
+(function(){
+  var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,f=[];
+  function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
+  rs();addEventListener('resize',rs);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(var i=0;i<70;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.2,d:Math.random()*6});
+  (function loop(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.8)';
+    f.forEach(function(p){p.y+=p.s;p.d+=.02;p.x+=Math.sin(p.d)*.6;if(p.y>H){p.y=-5;p.x=Math.random()*W}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(loop)})();
+})();
+
+/* ===== Daten ===== */
+var Q=[
+{id:'kfc',type:'mc',flag:'🇯🇵',land:'Japan',q:'Was steht in Japan an Heiligabend oft auf dem Tisch – so beliebt, dass man Wochen vorher vorbestellen muss?',
+ opts:['Der Eimer vom Fastfood-Hähnchen-Riesen KFC','Weihnachtsgans mit Rotkohl','Raclette','Currywurst mit Lametta'],c:0,
+ hint:'Der Firmengründer sieht aus wie ein netter Opa mit weißem Bart und Brille … fast wie ein Weihnachtsmann.',
+ fun:'Colonel Sanders macht in Japan Nebenjob als Weihnachtsmann. Karriereplan aufgegangen!',
+ fact:'Seit den 1970er-Jahren gibt es dort die Werbung „Kurisumasu ni wa Kentakkii“ (Weihnachten = Kentucky). Viele bestellen ihr Festmenü Wochen vorher.',
+ teach:'Wie entstehen „Traditionen“? Rolle von Werbung und Marketing (Bezug BWL/Marketing).'},
+{id:'jpchr',type:'est',flag:'🇯🇵',land:'Japan',q:'Wie viel Prozent der Menschen in Japan sind Christen? Stell den Regler ein!',
+ min:0,max:50,unit:' %',c:1.5,full:1,half:5,
+ hint:'Weihnachten ist dort eher ein Fest für Verliebte und Freunde – mit Kuchen und Kerzenlicht. Die Zahl ist ziemlich klein.',
+ fun:'Nur etwa 1–2 %! Weihnachten ist in Japan mehr Date-Abend und Party als Kirche.',
+ fact:'Trotzdem ist die Stimmung überall: Lichterketten, Weihnachtskuchen mit Erdbeeren und Sahne.',
+ teach:'Kulturelle Übernahme von Festen ohne religiösen Hintergrund.'},
+{id:'yule',type:'mc',flag:'🇮🇸',land:'Island',q:'Wie viele Weihnachtsburschen (Jólasveinar) besuchen in Island nacheinander die Kinder?',
+ opts:['3','7','13','24'],c:2,
+ hint:'Einer pro Nacht, die letzten 13 Nächte vor Heiligabend – das ist eine Unglückszahl mit Schokoladenseite.',
+ fun:'13 Typen mit Namen wie „Löffellecker“ und „Würstchendieb“. Ein ganz normaler Familienbesuch also.',
+ fact:'Kinder stellen Schuhe ans Fenster: Brave bekommen Kleinigkeiten, freche eine faule Kartoffel.',
+ teach:'Ordnungsfunktion von Bräuchen: Belohnung und Strafe.'},
+{id:'cat',type:'tf',flag:'🇮🇸',land:'Island',q:'Wer in Island zu Weihnachten keine neuen Kleidungsstücke bekommt, wird laut Sage vom Weihnachtskater gefressen.',
+ c:true,hint:'Stell dir vor, die Oma schenkt Socken, und das war lebenswichtig.',
+ fun:'Merke: Socken zu Weihnachten sind lebensrettend. Danke, Oma!',
+ fact:'Die Sage sollte alle antreiben, die Wolle bis Weihnachten fertig zu verarbeiten – wer fleißig war, bekam neue Kleidung.',
+ teach:'Sagen als Motivationsmittel in der Arbeitswelt früherer Zeiten.'},
+{id:'roller',type:'flags',flag:'🌍',land:'Weltreise',q:'Wo wird in der Hauptstadt morgens vor Weihnachten die Straße für Autos gesperrt, weil alle auf Rollschuhen zur Messe fahren?',
+ opts:['🇻🇪|Venezuela','🇫🇮|Finnland','🇵🇹|Portugal','🇳🇿|Neuseeland'],c:0,
+ hint:'Südamerika, warmes Klima, die Hauptstadt heißt Caracas.',
+ fun:'Hoffentlich funktionieren die Bremsen! Frohe Weihnachten und bitte Knieschoner.',
+ fact:'In Caracas gehört das Rollschuhfahren zur Messe vom 16. bis 24. Dezember (Misa de Aguinaldo).',
+ teach:'Region, Klima und Brauch hängen zusammen.'},
+{id:'order',type:'order',flag:'📅',land:'Weltkalender',q:'Bring die Feste in die richtige Reihenfolge – tippe sie von früh nach spät an!',
+ items:['Nikolaus (6. Dez.)','Yalda, längste Nacht im Iran (ca. 21. Dez.)','Heiligabend (24. Dez.)','Kwanzaa beginnt (26. Dez.)','Befana in Italien (5./6. Jan.)'],
+ hint:'Das Jahr endet nach Kwanzaa, und die Befana kommt im neuen Jahr.',
+ fun:'Du bist ein wandelnder Adventskalender!',
+ fact:'Viele Kulturen feiern rund um die Wintersonnenwende: die Nächte werden wieder kürzer, das Licht kommt zurück.',
+ teach:'Wintersonnenwende als gemeinsamer Ursprung vieler Lichterfeste.'},
+{id:'gurke',type:'tf',flag:'🇩🇪',land:'Deutschland',q:'Die Weihnachtsgurke im Baum ist eine uralte deutsche Tradition, die jede Familie kennt.',
+ c:false,hint:'Frag mal deine Oma, ob sie schon mal eine Gurke am Baum hatte.',
+ fun:'Erwischt! Die meisten Deutschen kennen sie kaum. Die Gurke ist vor allem in den USA als „deutscher Brauch“ bekannt.',
+ fact:'Wer sie zuerst gefunden hat, kriegt dort ein Extra-Geschenk. Die Herkunft ist ungeklärt – wahrscheinlich ein Marketing-Mythos.',
+ teach:'Mythen über Traditionen prüfen: Quellenkritik.'},
+{id:'besen',type:'flags',flag:'🌍',land:'Weltreise',q:'Wo werden an Heiligabend traditionell alle Besen im Haus versteckt – damit Hexen sie nicht klauen?',
+ opts:['🇳🇴|Norwegen','🇲🇽|Mexiko','🇿🇦|Südafrika','🇧🇷|Brasilien'],c:0,
+ hint:'Dunkle Winternächte, Fjorde und Trolle. Hier gilt es als Aberglaube.',
+ fun:'Putzen fällt aus. Wissenschaftlich begründete Ausrede!',
+ fact:'Böse Geister und Hexen sollen in der Heiligen Nacht umherfliegen. Auf geklauten Besen natürlich.',
+ teach:'Aberglaube und Volksglaube in Winterfesten.'},
+{id:'spinne',type:'mc',flag:'🇺🇦',land:'Ukraine',q:'Welches krabbelnde Tierchen hängt in der Ukraine als Glücksbringer am Weihnachtsbaum?',
+ opts:['Spinne mit Silbernetz','Marienkäfer','Kakerlake','Ameise'],c:0,
+ hint:'Acht Beine, webt Netze.',
+ fun:'Endlich ein Grund, die Spinnweben nicht wegzuputzen!',
+ fact:'Die Legende: Eine arme Familie hatte keinen Schmuck. Über Nacht webten Spinnen glitzernde Netze auf den Baum.',
+ teach:'Legenden erklären Bräuche (Ursprungsgeschichten).'},
+{id:'duck',type:'mc',flag:'🇸🇪',land:'Schweden',q:'Was läuft in Schweden jedes Jahr an Heiligabend um 15 Uhr im Fernsehen – und Millionen schauen zu?',
+ opts:['Donald Duck (Kalle Anka)','Die Tagesschau','Das Wort zum Sonntag','Formel 1'],c:0,
+ hint:'Eine gezeichnete Ente mit Matrosenmütze.',
+ fun:'Wer in Schweden den Duck verpasst, hat Weihnachten verpasst.',
+ fact:'Der Film „Kalle Anka och hans vänner önskar God Jul“ läuft dort seit den 1960er-Jahren jedes Jahr.',
+ teach:'Medien als Ritual: gemeinsames Erleben stiftet Gemeinschaft.'},
+{id:'match',type:'match',flag:'🌍',land:'Weltreise',q:'Wer macht was? Tippe ein Land an und dann den passenden Brauch.',
+ pairs:[['🇫🇮 Finnland','Weihnachtssauna am Heiligabend'],['🇮🇹 Italien','Gute Hexe Befana bringt die Geschenke'],['🇳🇱 Niederlande','Sinterklaas kommt per Dampfschiff aus Spanien'],['🇲🇽 Mexiko','Posadas und Sterne-Piñata'],['🇬🇧 England','Papierkrone aus dem Cracker']],
+ hint:'Gute Hexe und Besen? Das passt zu Italien. Und wer im Schiff kommt, braucht Wasser.',
+ fun:'Alle Länder richtig? Du bist bereit für die UN-Vollversammlung der Weihnachtsmänner.',
+ fact:'Die Befana kommt in der Nacht zum 6. Januar. Sinterklaas feiern die Niederländer schon am 5. Dezember.',
+ teach:'Nikolaus-Figuren im Vergleich: Sinterklaas, Befana, Santa Claus.'},
+{id:'pinata',type:'mc',flag:'🇲🇽',land:'Mexiko',q:'Die Stern-Piñata hat sieben Spitzen. Wofür stehen sie traditionell?',
+ opts:['Die sieben Todsünden','Die sieben Weltmeere','Die sieben Zwerge','Die sieben Wochentage'],c:0,
+ hint:'Draufhauen mit verbundenen Augen. Böse Dinge müssen besiegt werden.',
+ fun:'Draufhauen ist hier also quasi religiös erlaubt. Perfekt!',
+ fact:'Aus der Piñata fallen Süßigkeiten und Früchte. Gefeiert wird bei den Posadas, den Herbergssuche-Festen.',
+ teach:'Symbolik: Der Kampf Gut gegen Böse wird zum Spiel.'},
+{id:'posadas',type:'est',flag:'🇲🇽',land:'Mexiko',q:'An wie vielen Tagen feiern die Mexikaner die „Posadas“ vor Weihnachten?',
+ min:1,max:24,unit:' Tage',c:9,full:0,half:2,
+ hint:'Die Zahl entspricht den Monaten einer Schwangerschaft. Die Posadas dauern vom 16. bis 24. Dezember.',
+ fun:'Neun Tage Party und kein Wecker. Mexiko weiß, wie man feiert!',
+ fact:'Jeden Abend ziehen Gruppen singend durch die Straßen und spielen die Herbergssuche nach.',
+ teach:'Nachspielen biblischer Geschichten als Gemeinschaftsritual.'},
+{id:'aus',type:'flags',flag:'🌍',land:'Weltreise',q:'Wo gibt es an Heiligabend Grillen am Strand bei 30 Grad – und der Weihnachtsmann kommt auf dem Surfbrett?',
+ opts:['🇦🇺|Australien','🇮🇸|Island','🇨🇦|Kanada','🇨🇭|Schweiz'],c:0,
+ hint:'Südhalbkugel: Dort ist im Dezember Sommer.',
+ fun:'Lebkuchen schmelzen. Garnelen schmecken besser.',
+ fact:'In Australien gibt es oft Meeresfrüchte vom Grill. Und „Carols by Candlelight“ als Mitsing-Konzert im Freien.',
+ teach:'Jahreszeiten auf der Südhalbkugel; Klima und Bräuche.'},
+{id:'cracker',type:'mc',flag:'🇬🇧',land:'Vereinigtes Königreich',q:'Was setzt man in England beim Weihnachtsessen auf, nachdem man einen „Cracker“ aufgezogen hat?',
+ opts:['Eine Papierkrone','Eine Pudelmütze','Eine Brille mit Rentiernase','Einen Lametta-Bart'],c:0,
+ hint:'Wer Weihnachten isst, wird kurz zum König oder zur Königin.',
+ fun:'Das ganze Land sitzt mit Papierkrone beim Truthahn. Würde: 0. Spaß: 100.',
+ fact:'Im Cracker steckt neben der Krone ein Witz und ein Mini-Geschenk. Beim Ziehen knallt es.',
+ teach:'Humor und Rituale beim Essen.'},
+{id:'yalda',type:'mc',flag:'🇮🇷',land:'Iran',q:'Im Iran feiert man Yalda, die längste Nacht des Jahres. Was kommt traditionell auf den Tisch?',
+ opts:['Granatäpfel und Wassermelonen','Lebkuchen und Stollen','Kimchi','Fish and Chips'],c:0,
+ hint:'Rote Früchte als Symbol für Sonne und Leben.',
+ fun:'Wassermelone im Winter und alle finden es normal. Willkommen bei Yalda!',
+ fact:'Familien bleiben die ganze Nacht wach und lesen Gedichte von Hafis. Das Fest hat Wurzeln in der Antike.',
+ teach:'Wintersonnenwende: Licht gegen Dunkelheit.'},
+{id:'chanukka',type:'mc',flag:'🕎',land:'Judentum',q:'Wie viele Arme hat eine Chanukkia, der Leuchter für Chanukka?',
+ opts:['4','7','8','9'],c:3,
+ hint:'Acht Tage Lichterfest und eine Extra-Kerze zum Anzünden.',
+ fun:'8 Tage plus ein Helfer (Schamasch). Mathe im Lichterglanz!',
+ fact:'Jeden Abend wird eine Kerze mehr angezündet. Dazu gibt es Krapfen (Sufganiyot) und das Kreiselspiel Dreidel.',
+ teach:'Chanukka ist kein „jüdisches Weihnachten“: eigener Ursprung (Tempelweihe).'},
+{id:'kwanzaa',type:'mc',flag:'🕯️',land:'Kwanzaa (USA)',q:'Kwanzaa dauert vom 26. Dezember bis 1. Januar. Wofür stehen die sieben Kerzen der Kinara?',
+ opts:['Sieben Prinzipien wie Einheit und Selbstbestimmung','Sieben Wünsche an den Weihnachtsmann','Sieben Weltwunder','Sieben Gänge beim Essen'],c:0,
+ hint:'Jeder Tag hat ein Motto, z. B. Zusammenhalt.',
+ fun:'Sieben Tage, sieben Werte. Das ist besser als jeder Neujahrsvorsatz.',
+ fact:'Kwanzaa wurde 1966 in den USA von Maulana Karenga ins Leben gerufen, um afrikanisches Erbe zu feiern.',
+ teach:'Neu geschaffene Feste (erfundene Traditionen) mit Werten.'},
+{id:'genna',type:'mc',flag:'🇪🇹',land:'Äthiopien',q:'Wann feiern orthodoxe Christen in Äthiopien Weihnachten (Genna)?',
+ opts:['7. Januar','24. Dezember','1. Mai','15. August'],c:0,
+ hint:'Sie nutzen einen anderen Kalender. Weihnachten kommt nach Silvester.',
+ fun:'Sie sind die Last-Minute-Gewinner: Alle Geschenke sind schon im Angebot.',
+ fact:'Menschen tragen weiße Gewänder und spielen ein hockeyähnliches Spiel, ebenfalls Genna genannt.',
+ teach:'Julianischer und gregorianischer Kalender.'},
+{id:'polen',type:'mc',flag:'🇵🇱',land:'Polen',q:'Was gehört in Polen an Heiligabend extra an den Tisch?',
+ opts:['Ein freier Platz für einen unerwarteten Gast','Ein Schachbrett','Ein Teller für den Hund','Ein Schlagzeug'],c:0,
+ hint:'Gastfreundschaft: Es könnte jemand klingeln.',
+ fun:'Der Klassiker: Der Gast kommt nie, aber der Nachtisch ist trotzdem weg.',
+ fact:'Vor dem Essen teilt man die Oblate (Opłatek). Es gibt traditionell zwölf Gerichte, ohne Fleisch.',
+ teach:'Gastfreundschaft als kulturelle Norm.'}
+];
+
+var BONUS={
+ shoe:{id:'shoe',emoji:'👟',land:'Tschechien',flag:'🇨🇿',title:'Bonusspiel: Schuhwurf',
+  intro:'In Tschechien werfen ledige Frauen an Heiligabend einen Schuh über die Schulter. Zeigt die Spitze danach zur Tür, wird bald geheiratet! Du hast drei Würfe. Tippe „Werfen!“, wenn der Strich in der grünen Mitte ist.',
+  fact:'Dazu gibt es noch mehr Orakel-Bräuche: Apfel quer durchschneiden – ein Stern bedeutet Glück, ein Kreuz Pech.',
+  teach:'Orakelbräuche: Zukunft vorhersagen als Spiel.'},
+ tio:{id:'tio',emoji:'🪵',land:'Katalonien',flag:'🇪🇸',title:'Bonusspiel: Caga Tió',
+  intro:'In Katalonien wird ein Holzstamm mit Gesicht, der Caga Tió, gefüttert und zugedeckt. Dann haut man ihn mit Stöcken und singt, damit er Geschenke „ausscheidet“. Du hast 6 Sekunden: Tippe so oft wie möglich auf den Stamm!',
+  fact:'Das Lied fordert den Tió auf, Nüsse, Süßigkeiten und Geschenke zu „kacken“. Unter der Decke liegen die Geschenke bereit.',
+  teach:'Humor und Derbheit in Volksbräuchen (Kinderbrauch).'}
+};
+
+var TEAMNAMES=['Team Rentier','Team Lebkuchen','Team Glühwein','Team Krampus'];
+var TEAMEMO=['🦌','🍪','🍷','😈'];
+var OKS=['Ho ho horrrrrichtig!','Volltreffer – der Weihnachtsmann ist stolz!','Glühwein für dich!','Rentier-Rekord!','Klingelingeling – richtig!'];
+var NOS=['Autsch – das gibt ein Kohlenstück.','Rentier-Panne!','Fast. Also nicht wirklich.','Ups, Lametta im Hirn?','Das war ein Stolperstein im Schnee.'];
+var HINT_WAIT=location.search.indexOf('fast')>=0?300:4000;
+
+/* ===== Hilfsfunktionen ===== */
+function $(s){return document.querySelector(s)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+var G={nTeams:1,names:TEAMNAMES.slice(),len:12,teams:[],list:[],i:0,cur:null,results:[],timer:null};
+
+/* ===== Startseite ===== */
+function showStart(){
+  clearInterval(G.timer);
+  var h='<div class="title"><div class="santa">🎅</div><h1>Weihnachtsquiz der Kulturen</h1><p>Ho ho hopp um die Welt – in 80 Minuten? Nein, in 10!</p></div>'+
+  '<div class="card"><h2>1. Wer spielt?</h2><div class="row" style="margin:10px 0">';
+  for(var n=1;n<=4;n++)h+='<span class="chip '+(G.nTeams===n?'on':'')+'" data-act="teams" data-n="'+n+'">'+(n===1?'Solo':n+' Teams')+'</span>';
+  h+='</div>';
+  if(G.nTeams>1){for(var t=0;t<G.nTeams;t++)h+='<div class="small">'+TEAMEMO[t]+' Teamname</div><input class="teamin" data-team="'+t+'" value="'+esc(G.names[t])+'" maxlength="20">';
+    h+='<p class="sm">Die Teams sind abwechselnd dran. Am Beamer spielbar.</p>'}
+  h+='<h2 style="margin-top:14px">2. Wie lang?</h2><div class="row" style="margin:10px 0">'+
+  [[8,'Kurz (8 Fragen)'],[12,'Normal (12)'],[20,'Alle (20)']].map(function(a){return '<span class="chip '+(G.len===a[0]?'on':'')+'" data-act="len" data-n="'+a[0]+'">'+a[1]+'</span>'}).join('')+'</div>'+
+  '<p class="small">Bei jeder Frage zählen Tempo und Treffer. Tipps kosten 30 Punkte und brauchen etwas Wartezeit. Dazwischen warten zwei Bonusspiele!</p>'+
+  '<div class="row center"><button class="btn big" data-act="start">🛷 Los geht’s!</button><button class="btn ghost" data-act="teach">👩‍🏫 Infos für die Lehrkraft</button></div></div>';
+  $('#app').innerHTML=h;
+}
+
+/* ===== Spiel starten ===== */
+function startGame(){
+  G.teams=[];for(var t=0;t<G.nTeams;t++)G.teams.push({name:G.nTeams===1?'Du':G.names[t],emo:TEAMEMO[t],score:0});
+  var qs=shuffle(Q);
+  var must=qs.filter(function(q){return q.type==='order'||q.type==='match'});
+  var rest=qs.filter(function(q){return q.type!=='order'&&q.type!=='match'});
+  var take=G.len>=12?must.concat(rest.slice(0,G.len-must.length)):rest.slice(0,G.len-1).concat(must.slice(0,1));
+  take=shuffle(take);
+  var list=take.map(function(q){return{kind:'q',q:q}});
+  var b1=Math.max(2,Math.floor(list.length/3)),b2=Math.max(b1+2,Math.floor(list.length*2/3)+1);
+  if(G.len>=12){list.splice(b2,0,{kind:'b',id:'tio'});}
+  list.splice(b1,0,{kind:'b',id:'shoe'});
+  G.list=list;G.i=0;G.results=[];
+  next();
+}
+function next(){
+  if(G.i>=G.list.length){return showResult()}
+  var it=G.list[G.i];
+  if(it.kind==='q')showQ();else showBonus(it.id);
+}
+
+/* ===== Kopf (Teams, Weg) ===== */
+function hud(){
+  var turn=G.i%G.teams.length;
+  var h='<div class="hud">'+G.teams.map(function(t,k){return '<div class="team '+(k===turn&&G.teams.length>1?'act':'')+'">'+t.emo+' '+esc(t.name)+'<b>'+t.score+'</b></div>'}).join('')+'</div>';
+  var n=G.list.length;
+  h+='<div class="track"><div class="line"></div>';
+  for(var i=0;i<n;i++)h+='<div class="stop '+(i<G.i?'done':'')+'" style="left:'+(4+i*(92/(n-1)))+'%"></div>';
+  h+='<div class="sleigh" style="left:'+(4+G.i*(92/(n-1)))+'%">🛷</div></div>';
+  return h;
+}
+function turnText(){return G.teams.length>1?'<span class="badge" style="background:#c8102e">'+G.teams[G.i%G.teams.length].emo+' '+esc(G.teams[G.i%G.teams.length].name)+' ist dran</span> ':''}
+
+/* ===== Frage anzeigen ===== */
+var TYPENAME={mc:'Multiple Choice',flags:'Flaggen-Tipp',tf:'Fakt oder Fake?',est:'Schätzfrage',match:'Zuordnen',order:'Sortieren'};
+function showQ(){
+  var q=G.list[G.i].q;
+  var total=(q.type==='match'||q.type==='order')?50000:25000;
+  G.cur={q:q,t0:Date.now(),total:total,hints:0,done:false,wait:false};
+  var h=hud()+'<div class="card" id="play"><div class="qhead"><div class="flag">'+q.flag+'</div><div><div class="land">'+esc(q.land)+'</div><span class="badge">'+TYPENAME[q.type]+'</span></div></div>'+turnText()+
+   '<div class="timer"><i id="tbar"></i></div><div class="q">'+esc(q.q)+'</div><div id="inter"></div><div id="hintarea"></div><div id="fb"></div></div>';
+  $('#app').innerHTML=h;scrollTo(0,0);
+  buildInteraction(q);renderHintBtn();
+  clearInterval(G.timer);
+  G.timer=setInterval(function(){
+    var left=Math.max(0,G.cur.total-(Date.now()-G.cur.t0));
+    var b=$('#tbar');if(b)b.style.width=(left/G.cur.total*100)+'%';
+    if(left<=0&&!G.cur.done)finish(0,true);
+  },100);
+}
+function buildInteraction(q){
+  var el=$('#inter'),c=G.cur,h='';
+  if(q.type==='mc'||q.type==='flags'){
+    c.order=shuffle(q.opts.map(function(_,i){return i}));
+    h='<div class="opts '+(q.type==='flags'?'two flags':'two')+'">'+c.order.map(function(i){
+      if(q.type==='flags'){var p=q.opts[i].split('|');return '<button class="opt fl" data-act="pick" data-i="'+i+'"><span class="f">'+p[0]+'</span>'+esc(p[1])+'</button>'}
+      return '<button class="opt" data-act="pick" data-i="'+i+'">'+esc(q.opts[i])+'</button>'}).join('')+'</div>';
+  }else if(q.type==='tf'){
+    h='<div class="tfrow"><button class="tfbtn" data-act="tf" data-v="1">✅ Stimmt</button><button class="tfbtn" data-act="tf" data-v="0">❌ Fake!</button></div>';
+  }else if(q.type==='est'){
+    c.val=Math.round((q.min+q.max)/2);
+    h='<div class="est"><div class="estval" id="ev">'+c.val+esc(q.unit)+'</div><input type="range" id="er" min="'+q.min+'" max="'+q.max+'" step="1" value="'+c.val+'"><div class="row center" style="margin-top:10px"><button class="btn green big" data-act="est">Festlegen!</button></div></div>';
+  }else if(q.type==='match'){
+    c.left=q.pairs.map(function(p){return p[0]});
+    c.rightOrder=shuffle(q.pairs.map(function(_,i){return i}));
+    c.sel=null;c.pr={};
+    h='<div id="mt"></div><div class="row center" style="margin-top:12px"><button class="btn green" id="mcheck" data-act="mcheck" disabled>Prüfen</button></div>';
+  }else if(q.type==='order'){
+    c.pool=shuffle(q.items.map(function(_,i){return i}));c.seq=[];
+    h='<div class="small">Dein Ablauf (früh → spät):</div><div class="seq" id="seq"></div><div id="pool"></div><div class="row center" style="margin-top:12px"><button class="btn green" id="ocheck" data-act="ocheck" disabled>Prüfen</button></div>';
+  }
+  el.innerHTML=h;
+  if(q.type==='match')drawMatch();
+  if(q.type==='order')drawOrder();
+  var r=$('#er');if(r)r.oninput=function(){c.val=+r.value;$('#ev').textContent=r.value+q.unit};
+}
+function drawMatch(){
+  var q=G.cur.q,c=G.cur;
+  var inv={};for(var l in c.pr)inv[c.pr[l]]=+l;
+  var h='<div class="mcols"><div>'+c.left.map(function(t,i){
+    var n=(i in c.pr)?'<span class="n">'+(i+1)+'</span>':'';
+    return '<button class="mi '+(c.sel===i?'sel':'')+'" data-act="ml" data-i="'+i+'">'+esc(t)+n+'</button>'}).join('<div style="height:8px"></div>')+'</div><div>'+
+   c.rightOrder.map(function(ri){
+    var n=(ri in inv)?'<span class="n">'+(inv[ri]+1)+'</span>':'';
+    return '<button class="mi" data-act="mr" data-i="'+ri+'">'+esc(q.pairs[ri][1])+n+'</button>'}).join('<div style="height:8px"></div>')+'</div></div>';
+  $('#mt').innerHTML=h;
+  var b=$('#mcheck');if(b)b.disabled=Object.keys(c.pr).length<q.pairs.length;
+}
+function drawOrder(){
+  var q=G.cur.q,c=G.cur;
+  $('#seq').innerHTML=c.seq.map(function(i,k){return '<button class="oi" data-act="ounset" data-i="'+i+'">'+(k+1)+'. '+esc(q.items[i])+'</button>'}).join('')||'<span class="sm">Tippe unten die Feste an …</span>';
+  $('#pool').innerHTML=c.pool.map(function(i){return '<button class="oi '+(c.seq.indexOf(i)>=0?'used':'')+'" data-act="oset" data-i="'+i+'" '+(c.seq.indexOf(i)>=0?'disabled':'')+'>'+esc(q.items[i])+'</button>'}).join('');
+  var b=$('#ocheck');if(b)b.disabled=c.seq.length<q.items.length;
+}
+
+/* ===== Tipps ===== */
+function maxHints(){var t=G.cur.q.type;return(t==='mc'||t==='flags')?2:1}
+function renderHintBtn(){
+  var c=G.cur,a=$('#hintarea');if(!a)return;
+  var h='';
+  if(c.hintText)h+='<div class="hint">💡 '+esc(c.hintText)+'</div>';
+  if(!c.done&&c.hints<maxHints()){
+    if(c.ask)h+='<div class="hint" style="background:#fff3cf;border-color:#e0b43a">Tipp holen? Das kostet <b>30 Punkte</b>. <button class="btn gold" data-act="hyes">Ja, Tipp!</button> <button class="btn ghost" data-act="hno">Nein</button></div>';
+    else if(c.wait)h+='<div class="hint">⏳ Der Elf sucht einen Tipp … <b id="hw"></b></div>';
+    else h+='<div class="row" style="margin-top:10px"><button class="btn ghost" data-act="hask">💡 '+(c.hints===0?'Tipp':'2. Tipp: 50:50')+' (−30)</button></div>';
+  }
+  a.innerHTML=h;
+}
+function hintGo(){
+  var c=G.cur;c.ask=false;c.wait=true;renderHintBtn();
+  var t0=Date.now();
+  var iv=setInterval(function(){
+    var l=Math.ceil((HINT_WAIT-(Date.now()-t0))/1000);var w=$('#hw');if(w)w.textContent=Math.max(0,l)+' s';
+    if(Date.now()-t0>=HINT_WAIT||c.done){clearInterval(iv);c.wait=false;if(c.done)return;
+      if(c.hints===0){c.hintText=c.q.hint}
+      else{ // 50:50
+        var wrong=c.order.filter(function(i){return i!==c.q.c});var rem=shuffle(wrong).slice(0,2);
+        rem.forEach(function(i){var b=document.querySelector('[data-act=pick][data-i="'+i+'"]');if(b)b.classList.add('gone')});
+        c.hintText=(c.hintText||'')+'  (Zwei falsche Antworten sind raus!)';
+      }
+      c.hints++;renderHintBtn();}
+  },100);
+}
+
+/* ===== Auswerten ===== */
+function finish(f,timeout){
+  var c=G.cur;if(c.done)return;c.done=true;clearInterval(G.timer);
+  var q=c.q,left=Math.max(0,c.total-(Date.now()-c.t0));
+  var speed=Math.round(50*left/c.total);
+  var pts=Math.max(0,Math.round(f*(100+speed))-30*c.hints);
+  if(f===0)pts=0;
+  var team=G.teams[G.i%G.teams.length];team.score+=pts;
+  G.results.push({q:q,f:f,pts:pts,team:G.i%G.teams.length});
+  var ok=f>=1,part=f>0&&f<1;
+  var ans='';
+  if(q.type==='mc'||q.type==='flags'){ans=q.type==='flags'?q.opts[q.c].replace('|',' '):q.opts[q.c]}
+  else if(q.type==='tf')ans=q.c?'Stimmt':'Fake!';
+  else if(q.type==='est')ans=(q.c===1.5?'ca. 1–2':q.c)+q.unit;
+  else if(q.type==='match')ans=q.pairs.map(function(p){return p[0]+' → '+p[1]}).join('; ');
+  else ans=q.items.join(' → ');
+  var title=timeout?'⏰ Zeit abgelaufen!':ok?'🎉 '+pick(OKS):part?'😅 Teilweise richtig!':'🙈 '+pick(NOS);
+  var h='<div class="fb '+(ok?'ok':'no')+'"><h3>'+title+'</h3>'+
+   (ok?'':'<div><b>Richtig wäre:</b> '+esc(ans)+'</div>')+
+   '<div style="margin-top:6px">'+esc(q.fun)+'</div>'+
+   '<div class="fact">📌 <b>Wusstest du?</b> '+esc(q.fact)+'</div>'+
+   '<p class="pts">'+(G.teams.length>1?esc(team.name)+': ':'')+'+'+pts+' Punkte'+(c.hints?' (Tipps: −'+30*c.hints+')':'')+'</p>'+
+   '<div class="row center"><button class="btn green big" data-act="next">'+(G.i+1>=G.list.length?'🏁 Zur Auswertung':'Weiter ➜')+'</button></div></div>';
+  $('#fb').innerHTML=h;$('#play').classList.add('locked');
+  var hb=$('#hintarea');if(hb)renderHintBtn();
+  // Anzeige fürs Markieren
+  markAnswers();
+  var hu=document.querySelector('.hud');if(hu)hu.outerHTML=hud().split('<div class="track">')[0];
+  $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function markAnswers(){
+  var c=G.cur,q=c.q;
+  if(q.type==='mc'||q.type==='flags'){document.querySelectorAll('[data-act=pick]').forEach(function(b){var i=+b.dataset.i;if(i===q.c)b.classList.add('good');else if(c.picked===i)b.classList.add('bad')})}
+  if(q.type==='tf'){document.querySelectorAll('.tfbtn').forEach(function(b){var v=b.dataset.v==='1';if(v===q.c)b.classList.add('good');else if(c.picked===b.dataset.v)b.classList.add('bad')})}
+  if(q.type==='match'){document.querySelectorAll('[data-act=ml]').forEach(function(b){var i=+b.dataset.i;b.classList.add(c.pr[i]===i?'good':'bad')})}
+  if(q.type==='order'){var s=$('#seq');if(s){s.innerHTML=c.seq.map(function(i,k){return '<button class="oi '+(i===k?'good':'bad')+'">'+(k+1)+'. '+esc(q.items[i])+'</button>'}).join('')}}
+}
+
+/* ===== Bonusspiele ===== */
+function showBonus(id){
+  var b=BONUS[id],team=G.teams[G.i%G.teams.length];
+  clearInterval(G.timer);
+  G.cur={bonus:id,done:false};
+  var h=hud()+'<div class="card" id="play"><div class="qhead"><div class="flag">'+b.flag+'</div><div><div class="land">'+esc(b.land)+'</div><span class="badge" style="background:#c8102e">'+esc(b.title)+'</span></div></div>'+turnText()+
+   '<div class="big-emoji">'+b.emoji+'</div><p>'+esc(b.intro)+'</p><div id="bg"></div></div>';
+  $('#app').innerHTML=h;scrollTo(0,0);
+  if(id==='shoe')shoeStart();else tioStart();
+}
+function bonusEnd(pts,msg,id){
+  var b=BONUS[id],team=G.teams[G.i%G.teams.length];team.score+=pts;
+  G.results.push({bonus:true,pts:pts,q:{land:b.land,flag:b.flag,q:b.title}});
+  $('#bg').innerHTML='<div class="fb ok"><h3>'+msg+'</h3><p class="pts">+'+pts+' Punkte'+(G.teams.length>1?' für '+esc(team.name):'')+'</p><div class="fact">📌 <b>Wusstest du?</b> '+esc(b.fact)+'</div><div class="row center" style="margin-top:10px"><button class="btn green big" data-act="next">Weiter ➜</button></div></div>';
+  var hu=document.querySelector('.hud');if(hu)hu.outerHTML=hud().split('<div class="track">')[0];
+}
+function shoeStart(){
+  var S={n:0,tot:0,p:0,dir:1,spd:1.3,run:true};G.cur.S=S;
+  $('#bg').innerHTML='<div class="bar" id="bar"><i id="mark"></i></div><div class="center row"><button class="btn big" data-act="throw" id="thr">👟 Werfen!</button></div><p class="center" id="shmsg" style="text-align:center;font-weight:800">Wurf 1 von 3</p>';
+  var last=Date.now();
+  G.timer=setInterval(function(){
+    var now=Date.now(),dt=(now-last)/16;last=now;
+    S.p+=S.dir*S.spd*dt;if(S.p>=100){S.p=100;S.dir=-1}if(S.p<=0){S.p=0;S.dir=1}
+    var m=$('#mark');if(m)m.style.left=S.p+'%';
+  },16);
+}
+function shoeThrow(){
+  var S=G.cur.S;if(!S||!S.run)return;
+  var d=Math.abs(S.p-50),pts,msg;
+  if(d<=8){pts=50;msg='🎯 Mitten rein! Die Spitze zeigt zur Tür: Hochzeit in Sicht! (+50)'}
+  else if(d<=20){pts=25;msg='😬 Knapp! Der Schuh liegt schräg. Vielleicht nächstes Jahr. (+25)'}
+  else{pts=5;msg='🦶 Der Schuh landet im Gulasch. (+5)'}
+  S.tot+=pts;S.n++;S.spd+=.5;
+  $('#shmsg').textContent=msg;
+  if(S.n>=3){S.run=false;clearInterval(G.timer);$('#thr').disabled=true;setTimeout(function(){bonusEnd(S.tot,S.tot>=100?'🏆 Schuhwurf-Weltmeister!':'👟 Geschafft!','shoe')},1400)}
+  else setTimeout(function(){if(S.run)$('#shmsg').textContent='Wurf '+(S.n+1)+' von 3'},1200);
+}
+function tioStart(){
+  G.cur.T={taps:0,run:false,over:false};
+  $('#bg').innerHTML='<div style="text-align:center"><div class="tio" id="tio" data-act="hit">🪵</div><div style="font-size:30px;font-weight:900" id="tcnt">Tippe auf den Stamm, um zu starten!</div><div class="gifts" id="gifts"></div></div>';
+}
+function tioHit(){
+  var T=G.cur.T;if(T.over)return;
+  var t=$('#tio');t.classList.add('hit');setTimeout(function(){t.classList.remove('hit')},70);
+  if(!T.run){T.run=true;T.t0=Date.now();G.timer=setInterval(function(){
+    var l=Math.max(0,6-(Date.now()-T.t0)/1000);
+    $('#tcnt').textContent='💥 '+T.taps+'  ·  '+l.toFixed(1)+' s';
+    if(l<=0){clearInterval(G.timer);T.over=true;var pts=Math.min(150,T.taps*5);
+      bonusEnd(pts,T.taps>=25?'🎁 Der Tió hat alles ausgespuckt!':'🪵 Der Tió ist noch etwas verstopft …','tio')}
+  },100)}
+  T.taps++;
+  var g=['🎁','🍬','🌰','🧦','🍫','🍊'];
+  $('#gifts').textContent+=g[T.taps%g.length];
+}
+
+/* ===== Ergebnis ===== */
+function showResult(){
+  clearInterval(G.timer);
+  var qs=G.results.filter(function(r){return !r.bonus});
+  var avg=qs.length?qs.reduce(function(s,r){return s+r.f},0)/qs.length:0;
+  var rank=avg>=.9?['🎅','Weltreise-Weihnachtsmann']:avg>=.7?['🦌','Rentier-Navigator']:avg>=.5?['🍪','Lebkuchen-Lehrling']:avg>=.3?['🍷','Glühwein-Tourist']:['🪨','Kohlenstück-Sammler'];
+  var sorted=G.teams.slice().sort(function(a,b){return b.score-a.score});
+  var h='<div class="title"><div class="santa">'+rank[0]+'</div><h1>Geschafft!</h1></div><div class="card"><h2 style="text-align:center">'+rank[1]+'</h2><p style="text-align:center" class="small">'+Math.round(avg*100)+' % richtig beantwortet</p>';
+  if(G.teams.length>1){h+='<h3>🏆 Siegerehrung</h3>'+sorted.map(function(t,k){return '<div class="team" style="background:'+(k===0?'var(--gold)':'#fff')+';margin:6px 0;text-align:left;color:#1b1b1b">'+['🥇','🥈','🥉','4.'][k]+' '+t.emo+' '+esc(t.name)+' – <b style="display:inline">'+t.score+' Punkte</b></div>'}).join('')}
+  else h+='<h3 style="text-align:center">'+G.teams[0].score+' Punkte</h3>';
+  h+='<table style="margin-top:10px">'+G.results.map(function(r){return '<tr><td>'+r.q.flag+'</td><td>'+esc(r.bonus?r.q.q:r.q.land)+'</td><td>'+(r.bonus?'🎮':r.f>=1?'✅':r.f>0?'🟡':'❌')+'</td><td>'+r.pts+'</td></tr>'}).join('')+'</table>'+
+  '<div class="row center" style="margin-top:14px"><button class="btn big" data-act="again">🔁 Nochmal</button><button class="btn ghost" data-act="teach">👩‍🏫 Lehrkraft-Info</button><button class="btn ghost" data-act="home">Start</button></div></div>';
+  $('#app').innerHTML=h;scrollTo(0,0);
+}
+
+/* ===== Lehrkraft ===== */
+function showTeach(back){
+  var h='<div class="card"><div class="row" style="justify-content:space-between"><h2>👩‍🏫 Infos für die Lehrkraft</h2><button class="btn ghost" data-act="'+(back||'home')+'">Zurück</button></div>'+
+  '<p class="small"><b>Begriffe zum Besprechen:</b> Yalda (Wintersonnenwende, Iran) · Chanukka / Chanukkia / Schamasch · Kwanzaa / Kinara / Nguzo Saba · Genna (orthodoxe Kalender) · Posadas · Opłatek · Befana · Sinterklaas · Jólasveinar · Caga Tió.</p>'+
+  '<p class="small"><b>Impulse:</b> Welche Bräuche kennen die Schüler aus ihren Familien? Welche Bräuche haben mit Klima, Geschichte oder Werbung zu tun? Welche „Traditionen“ sind jung (Kwanzaa, KFC Japan, Gurke)?</p>'+
+  '<table><tr><th>Land</th><th>Frage und Antwort</th><th>Impuls</th></tr>'+
+  Q.map(function(q){var a;
+    if(q.type==='mc'||q.type==='flags')a=q.opts[q.c].replace('|',' ');else if(q.type==='tf')a=q.c?'Stimmt':'Fake';
+    else if(q.type==='est')a=(q.c===1.5?'ca. 1–2':q.c)+q.unit;else if(q.type==='match')a=q.pairs.map(function(p){return p[0]+' → '+p[1]}).join('; ');else a=q.items.join(' → ');
+    return '<tr><td>'+q.flag+' '+esc(q.land)+'</td><td>'+esc(q.q)+'<br><b>→ '+esc(a)+'</b><br><span class="sm">'+esc(q.fact)+'</span></td><td>'+esc(q.teach)+'</td></tr>'}).join('')+
+  Object.keys(BONUS).map(function(k){var b=BONUS[k];return '<tr><td>'+b.flag+' '+esc(b.land)+'</td><td>'+esc(b.title)+': '+esc(b.intro)+'<br><span class="sm">'+esc(b.fact)+'</span></td><td>'+esc(b.teach)+'</td></tr>'}).join('')+
+  '</table></div>';
+  $('#app').innerHTML=h;scrollTo(0,0);
+}
+
+/* ===== Events ===== */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');if(!el)return;
+  var a=el.dataset.act,c=G.cur;
+  if(a==='teams'){G.nTeams=+el.dataset.n;showStart()}
+  else if(a==='len'){G.len=+el.dataset.n;showStart()}
+  else if(a==='start'){document.querySelectorAll('.teamin').forEach(function(i){G.names[+i.dataset.team]=i.value||TEAMNAMES[+i.dataset.team]});startGame()}
+  else if(a==='home')showStart();
+  else if(a==='again')startGame();
+  else if(a==='teach')showTeach(G.results.length?'result':'home');
+  else if(a==='result')showResult();
+  else if(a==='next'){G.i++;next()}
+  else if(a==='hask'){c.ask=true;renderHintBtn()}
+  else if(a==='hno'){c.ask=false;renderHintBtn()}
+  else if(a==='hyes')hintGo();
+  else if(a==='pick'){if(c.done)return;c.picked=+el.dataset.i;finish(c.picked===c.q.c?1:0)}
+  else if(a==='tf'){if(c.done)return;c.picked=el.dataset.v;finish((el.dataset.v==='1')===c.q.c?1:0)}
+  else if(a==='est'){if(c.done)return;var d=Math.abs(c.val-c.q.c);finish(d<=c.q.full?1:d<=c.q.half?.5:0)}
+  else if(a==='ml'){if(c.done)return;var i=+el.dataset.i;if(i in c.pr){delete c.pr[i];c.sel=null}else c.sel=i;drawMatch()}
+  else if(a==='mr'){if(c.done)return;if(c.sel===null)return;var ri=+el.dataset.i;
+    for(var k in c.pr)if(c.pr[k]===ri)delete c.pr[k];c.pr[c.sel]=ri;c.sel=null;drawMatch()}
+  else if(a==='mcheck'){if(c.done)return;var n=0;for(var k2 in c.pr)if(c.pr[k2]===+k2)n++;finish(n/c.q.pairs.length)}
+  else if(a==='oset'){if(c.done)return;c.seq.push(+el.dataset.i);drawOrder()}
+  else if(a==='ounset'){if(c.done)return;var idx=c.seq.indexOf(+el.dataset.i);c.seq=c.seq.slice(0,idx);drawOrder()}
+  else if(a==='ocheck'){if(c.done)return;var ok=0;c.seq.forEach(function(v,k){if(v===k)ok++});finish(ok/c.q.items.length)}
+  else if(a==='throw')shoeThrow();
+  else if(a==='hit')tioHit();
+});
+showStart();
+</script>
+</body>
+</html>
