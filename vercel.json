@@ -115,6 +115,14 @@
     {
       "source": "/konjunkturwelle/",
       "destination": "/konjunkturwelle/Konjunkturwelle.html"
+    },
+    {
+      "source": "/bt",
+      "destination": "/zeitreise-buerotec/Zeitreise_BueroTec.html"
+    },
+    {
+      "source": "/bt/",
+      "destination": "/zeitreise-buerotec/Zeitreise_BueroTec.html"
     }
   ],
   "redirects": [
@@ -126,6 +134,11 @@
     {
       "source": "/pixel-marken/",
       "destination": "/kaufvertragsstoerungen/",
+      "permanent": false
+    },
+    {
+      "source": "/bt/:code",
+      "destination": "/zeitreise-buerotec/?raum=:code",
       "permanent": false
     }
   ],

@@ -3460,21 +3460,21 @@ function stopHost(){clearInterval(hostTimer);hostTimer=null}
 let hostData={ph:'read',pl:[]};
 let hostMeta={ph:'read'};
 function hostPanel(){
-  const link=GAMEPATH+'?raum='+host.c;
+  const link=GAMEPATH+'?raum='+host.c;const short=location.protocol==='file:'?link:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/bt/'+host.c;
   $c('#clsIn').innerHTML=`<h3>🧑‍🏫 Klassenraum</h3>
   <div class="cgrid"><div>
     <div class="ccode">${esc(host.c)}</div>
-    <div style="margin:4px 0 8px">Link für die Schüler: <b style="word-break:break-all">${esc(link)}</b></div>
+    <div style="margin:4px 0 8px">Kurzlink für die Schüler: <b style="word-break:break-all;font-size:1.1em">${esc(short.replace(/^https?:\/\//,''))}</b><div style="font-size:12px;opacity:.75;margin-top:3px">Alternativ nur <b>${esc(short.replace(/^https?:\/\//,'').replace(/\/bt\/.*/,'/bt'))}</b> öffnen und den Code <b>${esc(host.c)}</b> eingeben.</div></div>
     <div class="crow"><button class="cbtn sec" id="hCopy">🔗 Link kopieren</button><span class="cphase" id="hPh">Lesephase</span></div>
     <div class="crow" id="hCtl"></div>
     <div class="cmsg" id="hE"></div>
-  </div><div class="cqr">${qrSvg(link)}</div></div>
+  </div><div class="cqr">${qrSvg(short)}</div></div>
   <div id="hTab"></div>
   <details id="hCust" style="margin-top:12px"><summary style="font-weight:800;cursor:pointer">➕ Aufgaben anpassen (nur in der Lobby)</summary><div id="hCustIn"></div></details>
   <div class="crow" style="margin-top:12px"><button class="cbtn sec" id="hCsv">⬇️ Ergebnisse als CSV</button><button class="cbtn red" id="hClose">Raum schließen</button></div>`;
   openP();
   $c('#hCopy').onclick=()=>{
-    const t=link;let ok=false;
+    const t=short;let ok=false;
     try{navigator.clipboard.writeText(t).then(()=>{$c('#hCopy').textContent='✅ Kopiert'},()=>fb())}catch(e){fb()}
     function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok=true}catch(e){}a.remove();$c('#hCopy').textContent=ok?'✅ Kopiert':'Link oben markieren'}
   };
