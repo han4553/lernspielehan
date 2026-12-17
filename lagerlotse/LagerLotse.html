@@ -9158,7 +9158,7 @@ async function llCall(body){
 function llStore(s){LL.s=s;try{s?sessionStorage.setItem(LL.key,JSON.stringify(s)):sessionStorage.removeItem(LL.key);}catch(e){}}
 function llStop(){LL.gen++;clearTimeout(LL.timer);}
 function llLeave(){llStop();llStore(null);history.replaceState(null,'',location.pathname);showStart();}
-function llUrl(code){return location.origin+location.pathname+'?raum='+code;}
+function llUrl(code){return (location.protocol==='file:'?location.origin+location.pathname+'?raum='+code:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/ll/'+code);}
 function llPoll(draw){
   llStop();const gen=LL.gen;
   const tick=async()=>{

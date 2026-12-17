@@ -2813,14 +2813,14 @@ $('#bTeach').onclick=async()=>{
 };
 function openTeach(){
   show('vTeach');$('#tCode').textContent=ROOM.c;$('#tCode2').textContent=ROOM.c;
-  const link=PAGE+'?raum='+ROOM.c;$('#tLink').textContent=link;$('#tQr').innerHTML=qrSvg(link);
+  const link=(location.protocol==='file:'?PAGE+'?raum='+ROOM.c:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/wb/'+ROOM.c);$('#tLink').textContent=link;$('#tQr').innerHTML=qrSvg(link);
   $('#tGame').value=ROOM.meta.g;$('#tDur').value=String(ROOM.meta.dur||0);
   drawCtl();clearInterval(hostPoll);hostPoll=setInterval(pollHost,3000);pollHost();
 }
 $('#bCopy').onclick=()=>{const l=$('#tLink').textContent;try{navigator.clipboard.writeText(l).then(()=>flash2('Link kopiert'),()=>fb(l))}catch(e){fb(l)}};
 function fb(l){const t=document.createElement('textarea');t.value=l;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();flash2('Link kopiert')}
 function flash2(t){const b=$('#bCopy');const o=b.textContent;b.textContent='✔ '+t;setTimeout(()=>b.textContent=o,1400)}
-$('#bQrBig').onclick=()=>{$('#qrBig').innerHTML=qrSvg(PAGE+'?raum='+ROOM.c);$('#qrCode').textContent=ROOM.c;$('#ovQr').classList.remove('hide')};
+$('#bQrBig').onclick=()=>{$('#qrBig').innerHTML=qrSvg((location.protocol==='file:'?PAGE+'?raum='+ROOM.c:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/wb/'+ROOM.c));$('#qrCode').textContent=ROOM.c;$('#ovQr').classList.remove('hide')};
 $('#bQrClose').onclick=()=>$('#ovQr').classList.add('hide');
 function drawCtl(){
   const ph=ROOM.meta.ph;

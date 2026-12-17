@@ -2645,7 +2645,7 @@ function startGame(mode,qs){
     });
   }else{G.ph='ready';nextQ()}
 }
-function joinUrl(){return PAGE+'?raum='+G.c}
+function joinUrl(){return (location.protocol==='file:'?PAGE+'?raum='+G.c:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/123/'+G.c)}
 function qrSvg(t){try{var q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){return '<div style="color:#000">QR-Fehler</div>'}}
 function lobby(){
   app.innerHTML='<div class="wrap" style="text-align:center"><div class="logo" style="font-size:clamp(26px,4vw,40px)">📱 Mitspielen mit dem Handy</div><div class="sub">Handy-Kamera auf den QR-Code richten oder die Adresse öffnen</div>'+

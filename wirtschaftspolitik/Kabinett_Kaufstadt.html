@@ -3027,7 +3027,7 @@ function board(t,m){const N=m.sc.rounds.length;const rows=t.pl.map(p=>({n:p.n,s:
  if(!rows.length)return '<div class="muted">Noch niemand da.</div>';
  return `<table><tr><th>#</th><th>Name</th><th>Runden</th><th>Ziele grün</th><th>Punkte</th><th>Status</th><th></th></tr>${rows.map((p,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${esc(p.n)}</td><td>${p.s.r}/${N}</td><td>${p.s.gn}/6</td><td><b>${p.s.pts}</b></td><td>${p.s.d?'✅ fertig':p.s.r>=m.open?'⏳ wartet':'🎮 spielt'}</td><td><button class="btn w" style="padding:2px 8px;margin:0" data-a="t-kick" data-n="${esc(p.n)}">✕</button></td></tr>`).join('')}</table>`}
 function vTeacher(){const t=T,m=t.meta;SC=m.sc||t.sc;let h='';
- const link=location.origin+location.pathname+'?raum='+t.code;
+ const link=(location.protocol==='file:'?location.origin+location.pathname+'?raum='+t.code:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/wp/'+t.code);
  h+=`<div class="card"><span class="tag">Lehrkraft</span> <b>Raumcode:</b> <span class="code">${t.code}</span> <button class="btn w" data-a="copy">Link kopieren</button><button class="btn n" data-a="t-close">Raum schließen</button></div>`;
  if(m.ph==='lobby'){let qr='';try{const q=qrcode(0,'M');q.addData(link);q.make();qr=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}
   h+=`<div class="grid g2"><div class="card" style="text-align:center"><h3>Scannen & beitreten</h3><div class="qrbox">${qr}</div><div class="muted" style="word-break:break-all">${esc(link)}</div></div><div class="card"><h3>👥 ${t.pl.length} Spieler:innen</h3>${plTable(t)}</div></div>`+scEditor(t)+`<button class="btn big r" data-a="t-start" ${t.sc.rounds.length?'':'disabled'}>Szenario starten ▶ (Runde 1 freigeben)</button><div class="muted">Die Schüler können schon beitreten und den Stadtrundgang machen. Sie spielen allein in ihrer eigenen Stadt. Du gibst die Runden frei.</div>`}
@@ -3103,7 +3103,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
   case 't-create':tCreate();break;
   case 't-kick':await api('kick',{c:T.code,hk:T.hk,n:b.dataset.n});lastHash='';tPoll();break;
   case 't-close':if(!confirm('Raum schließen? Alle Daten werden gelöscht.'))return;await api('close',{c:T.code,hk:T.hk});tLeave();break;
-  case 'copy':{const l=location.origin+location.pathname+'?raum='+T.code;try{await navigator.clipboard.writeText(l);b.textContent='✓ kopiert'}catch(x){prompt('Link kopieren:',l)}break}
+  case 'copy':{const l=(location.protocol==='file:'?location.origin+location.pathname+'?raum='+T.code:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/wp/'+T.code);try{await navigator.clipboard.writeText(l);b.textContent='✓ kopiert'}catch(x){prompt('Link kopieren:',l)}break}
   case 'join':{const c=($('#jc').value||'').trim().toUpperCase(),n=($('#jn').value||'').trim();if(!c||!n){$('#jerr').textContent='Bitte Code und Namen eingeben.';return}const r=await sJoin(c,n);if(!r.ok)$('#jerr').textContent=r.err;break}
  }});
 

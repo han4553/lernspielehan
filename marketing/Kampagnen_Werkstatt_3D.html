@@ -3544,7 +3544,7 @@ function qrCanvas(text, px){
   for(let r=0;r<n;r++) for(let col=0;col<n;col++) if(q.isDark(r,col)) c.fillRect((col+m)*k,(r+m)*k,k,k);
   return cv;
 }
-const joinLink = code => BASE_URL + '?raum=' + code;
+const joinLink = code => (location.protocol==='file:'?BASE_URL + '?raum=' + code:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/kw/'+code);
 
 /* ----- Schüler ----- */
 function roomBar(){

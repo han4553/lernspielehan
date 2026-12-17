@@ -3101,7 +3101,7 @@ function qrSvg(url){try{const q=qrcode(0,'M');q.addData(url);q.make();const n=q.
 function stopHost(){clearInterval(hostTimer);hostTimer=null}
 let hostData={ph:'read',pl:[]};
 function hostPanel(){
-  const link=GAMEPATH+'?raum='+host.c;
+  const link=(location.protocol==='file:'?GAMEPATH+'?raum='+host.c:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/vb/'+host.c);
   $c('#clsIn').innerHTML=`<h3>🧑‍🏫 Klassenraum</h3>
   <div class="cgrid"><div>
     <div class="ccode">${esc(host.c)}</div>

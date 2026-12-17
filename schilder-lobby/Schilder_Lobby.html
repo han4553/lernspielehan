@@ -2997,11 +2997,11 @@ function plistHTML(ps,host){
   if(!ps.length)return '<p style="opacity:.8">Noch niemand da …</p>';
   return `<div class="plist">${ps.map(p=>`<div class="pl" ${host?`data-id="${p.id}"`:''}><div class="sgw">${sg(p.av)}</div><span>${esc(p.n)}</span></div>`).join('')}</div>`;
 }
-function joinUrl(){return (location.protocol==='file:'?PAGE:location.origin+location.pathname)+'?raum='+APP.code;}
+function joinUrl(){return (location.protocol==='file:'?(location.protocol==='file:'?PAGE:location.origin+location.pathname)+'?raum='+APP.code:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/sl/'+APP.code);}
 function qrSvg(url){try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag(6,0);}catch(e){return '<div style="color:#111;padding:20px">QR nicht verfügbar</div>';}}
 function hostLobby(){
   const url=joinUrl(),c=APP.cfg;
-  $('#app').innerHTML=`<section class="plate" style="text-align:center"><div style="font-weight:800">Gehe auf <b>${esc(url.replace(/^https?:\/\//,'').replace(/\?raum=.*/,''))}</b> und gib diesen Code ein:</div>
+  $('#app').innerHTML=`<section class="plate" style="text-align:center"><div style="font-weight:800">Gehe auf <b>${esc(url.replace(/^https?:\/\//,'').replace(/\?raum=.*/,'').replace(/(\/sl)\/[^\/]+$/,'$1'))}</b> und gib diesen Code ein:</div>
    <div style="margin:10px 0"><div class="code">${APP.code}</div></div>
    <div class="row" style="justify-content:center;gap:24px"><div class="qrbox">${qrSvg(url)}</div>
    <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${({zuord:'Zuordnungsmodus (eigenes Tempo)',match:'nur Zuordnen',catd:'Aufgabe 1: Schilder und Beschreibungen zuordnen',cats:'Aufgabe 3: Situationen und Schilder zuordnen',desc:'Beschreibungen in 4er-Gruppen',scn:'Aufgabe 2: Gefahrenbilder',cat:'großer Katalog',pix:'nur Pixel-Schilder'})[c.mode]||'Klassisches Quiz nach Zeit'} · ${c.hard===2?'steigend':c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>

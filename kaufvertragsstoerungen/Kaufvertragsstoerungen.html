@@ -3299,7 +3299,7 @@ function botsDrive(){
 }
 setInterval(()=>{try{botsDrive()}catch(e){}},400);
 function hostLobby(){
-  V='host-lobby';const url=JOINURL+'?raum='+R.code;
+  V='host-lobby';const url=(location.protocol==='file:'?JOINURL+'?raum='+R.code:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/kv/'+R.code);
   app('<div class="wrap wide"><div class="h1" style="font-size:30px">LF 5 Rennen</div>'+
    '<div class="grid2"><div><div class="card" style="text-align:center"><div class="sub">Scannen oder auf <b>'+esc(location.host||'lernspiele')+'</b> den Code eingeben:</div><div class="code">'+esc(R.code)+'</div><div class="qr">'+qrSvg(url)+'</div>'+
    '<div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm cy" id="cp">🔗 Link kopieren</button></div><div class="tag" id="ul" style="word-break:break-all">'+esc(url)+'</div></div></div>'+

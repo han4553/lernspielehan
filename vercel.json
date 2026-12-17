@@ -140,6 +140,96 @@
       "source": "/bt/:code",
       "destination": "/zeitreise-buerotec/?raum=:code",
       "permanent": false
+    },
+    {
+      "source": "/123/:code",
+      "destination": "/1-2-oder-3/?raum=:code",
+      "permanent": false
+    },
+    {
+      "source": "/123",
+      "destination": "/1-2-oder-3/",
+      "permanent": false
+    },
+    {
+      "source": "/kv/:code",
+      "destination": "/kaufvertragsstoerungen/?raum=:code",
+      "permanent": false
+    },
+    {
+      "source": "/kv",
+      "destination": "/kaufvertragsstoerungen/",
+      "permanent": false
+    },
+    {
+      "source": "/ll/:code",
+      "destination": "/lagerlotse/?raum=:code",
+      "permanent": false
+    },
+    {
+      "source": "/ll",
+      "destination": "/lagerlotse/",
+      "permanent": false
+    },
+    {
+      "source": "/kw/:code",
+      "destination": "/kampagnen-werkstatt/?raum=:code",
+      "permanent": false
+    },
+    {
+      "source": "/kw",
+      "destination": "/kampagnen-werkstatt/",
+      "permanent": false
+    },
+    {
+      "source": "/sl/:code",
+      "destination": "/schilder-lobby/?raum=:code",
+      "permanent": false
+    },
+    {
+      "source": "/sl",
+      "destination": "/schilder-lobby/",
+      "permanent": false
+    },
+    {
+      "source": "/vb/:code",
+      "destination": "/vom-baum-zum-schreibtisch/?raum=:code",
+      "permanent": false
+    },
+    {
+      "source": "/vb",
+      "destination": "/vom-baum-zum-schreibtisch/",
+      "permanent": false
+    },
+    {
+      "source": "/wb/:code",
+      "destination": "/wimmelbilder/?raum=:code",
+      "permanent": false
+    },
+    {
+      "source": "/wb",
+      "destination": "/wimmelbilder/",
+      "permanent": false
+    },
+    {
+      "source": "/wp/:code",
+      "destination": "/wirtschaftspolitik/?raum=:code",
+      "permanent": false
+    },
+    {
+      "source": "/wp",
+      "destination": "/wirtschaftspolitik/",
+      "permanent": false
+    },
+    {
+      "source": "/st/:code",
+      "destination": "/escape/?raum=:code",
+      "permanent": false
+    },
+    {
+      "source": "/st",
+      "destination": "/escape/",
+      "permanent": false
     }
   ],
   "functions": {
