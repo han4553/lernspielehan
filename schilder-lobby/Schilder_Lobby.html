@@ -196,6 +196,13 @@ footer{text-align:center;font-size:12px;opacity:.7;padding:14px}
 <footer>Sicherheitszeichen nach ISO 7010 · Symbole aus @iso-safety-signs/sprite (MIT), Originale: Wikimedia Commons · Maßnahmen als Lernhilfe, maßgeblich sind Betriebsanweisung und Unterweisung</footer>
 
 <style>@media(max-width:520px){h2 small{display:block;font:600 13px/1.35 system-ui,Arial,sans-serif;text-transform:none;letter-spacing:0;margin-top:5px;color:#c9cfdb}.plate{padding:12px}.btn.big{width:100%}}</style>
+
+<style>.wkp{display:flex;align-items:center;gap:14px;margin:6px 0 10px}.wkbig{width:132px;height:132px;flex:none;padding:4px}.wkside{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.wkside small{font-size:12px;color:#c9cfdb;line-height:1.3}
+.wktabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.wkt{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:64px;padding:6px 8px;border:3px solid #000;border-radius:12px;background:#2b3342;color:#fff;font:800 11px system-ui,Arial,sans-serif;cursor:pointer}.wkt span{font-size:20px;line-height:1.1}.wkt.on{background:var(--yel,#f9ab00);color:#000}
+.wkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:4px 2px}.wkgrid.cols{grid-template-columns:repeat(5,1fr)}
+.wko{position:relative;background:#fff;border:3px solid #000;border-radius:12px;padding:3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:#000;aspect-ratio:1/1.12;justify-content:center}.wko svg{width:100%;height:auto;max-height:64px}.wko small{font:700 10px system-ui,Arial,sans-serif;line-height:1.1;text-align:center}
+.wko.col{aspect-ratio:1;background:var(--c);border-radius:50%}.wko.on{outline:4px solid var(--yel,#f9ab00);box-shadow:0 0 0 2px #000}
+</style>
 <script>
 //---------------------------------------------------------------------
 //
@@ -2893,18 +2900,26 @@ function home(msg){
   hdr();
 }
 let wkCat=0;
+const WKI=['🧍','✋','💇','🎨','🪖','🎨','😀','👕','🔧'];
 function wkRender(){
   const el=$('#wk');if(!el)return;if(!/^\d{9}$/.test(APP.av))APP.av=rndWk();
   const k=wkCat,N=WK.cnt[k],v=+APP.av[k];
   const NM=[['Mann','Frau','Rund'],null,['Glatze','Kurz','Scheitel','Locken','Zöpfe','Pferdeschwanz','Lang','Dutt','Irokese','Vollbart'],null,['Bauhelm','Mütze','Basecap','Strohhut','Zylinder','Kochmütze','Cowboyhut','Krone','Kopftuch','Kein Hut'],null,['Lächeln','Grinsen','Zunge','Sonnenbrille','Schnurrbart','Staunen','Müde','Zwinkern','Verrückt','Grummelig'],null,['Hammer','Schlüssel','Klemmbrett','Kaffee','Besen','Banane','Bohrer','Leiter','Warndreieck','Zollstock']];
-  const nm=(NM[k]&&NM[k][v])||('Variante '+(v+1));
-  el.innerHTML=`<div class="wkp"><div class="sgw wkbig">${sg(APP.av)}</div><button class="btn sm alt" id="wkr">🎲 Zufall</button></div>
-   <div class="wkcats">${WK.lab.map((r,i)=>`<button data-k="${i}" class="chip${i===k?' on':''}">${r}</button>`).join('')}</div>
-   <div class="wkarr"><button class="btn big alt" id="wkl" aria-label="zurück">◀</button><div class="wkv"><b>${WK.lab[k]}</b><span>${esc(nm)}</span><small>${v+1} von ${N}</small></div><button class="btn big alt" id="wkn" aria-label="weiter">▶</button></div>`;
-  const set=x=>{const i=(x+N)%N;APP.av=APP.av.slice(0,k)+i+APP.av.slice(k+1);wkRender();};
-  $('#wkl').onclick=()=>set(v-1);$('#wkn').onclick=()=>set(v+1);
+  const COL={1:WK.skin,3:WK.hair,5:WK.hc,7:WK.bc};
+  const withV=i=>APP.av.slice(0,k)+i+APP.av.slice(k+1);
+  const crop=k>=2&&k<=6&&k!==3&&k!==5||k===3||k===5;
+  const opts=Array.from({length:N},(_,i)=>{
+    const on=i===v;
+    if(COL[k])return `<button class="wko col${on?' on':''}" data-i="${i}" style="--c:${COL[k][i]}" aria-label="${WK.lab[k]} ${i+1}"></button>`;
+    let s=worker(withV(i));if(k>=2&&k<=6)s=s.replace('viewBox="0 0 100 100"','viewBox="18 4 64 64"');
+    return `<button class="wko${on?' on':''}" data-i="${i}" aria-label="${esc((NM[k]&&NM[k][i])||'Variante '+(i+1))}">${s}<small>${esc((NM[k]&&NM[k][i])||'')}</small></button>`;}).join('');
+  el.innerHTML=`<div class="wkp"><div class="sgw wkbig">${sg(APP.av)}</div><div class="wkside"><button class="btn sm alt" id="wkr">🎲 Zufall</button><small>Tippe unten eine Kategorie an und wähle aus.</small></div></div>
+   <div class="wktabs">${WK.lab.map((r,i)=>`<button data-k="${i}" class="wkt${i===k?' on':''}"><span>${WKI[i]}</span>${r}</button>`).join('')}</div>
+   <div class="wkgrid${COL[k]?' cols':''}">${opts}</div>`;
+  el.querySelectorAll('.wko').forEach(b=>b.onclick=()=>{APP.av=withV(+b.dataset.i);wkRender();});
   $('#wkr').onclick=()=>{APP.av=rndWk();wkRender();};
-  el.querySelectorAll('.wkcats .chip').forEach(b=>b.onclick=()=>{wkCat=+b.dataset.k;wkRender();});
+  el.querySelectorAll('.wkt').forEach(b=>b.onclick=()=>{wkCat=+b.dataset.k;wkRender();});
+  const on=el.querySelector('.wkt.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
 }
 async function doJoin(){
   const code=$('#code').value.trim().toUpperCase(),name=$('#nm').value.trim();const e=$('#jerr');
@@ -3007,11 +3022,11 @@ function plistHTML(ps,host){
   if(!ps.length)return '<p style="opacity:.8">Noch niemand da …</p>';
   return `<div class="plist">${ps.map(p=>`<div class="pl" ${host?`data-id="${p.id}"`:''}><div class="sgw">${sg(p.av)}</div><span>${esc(p.n)}</span></div>`).join('')}</div>`;
 }
-function joinUrl(){return (location.protocol==='file:'?(location.protocol==='file:'?PAGE:location.origin+location.pathname)+'?raum='+APP.code:location.origin.replace('lernspiele-hannes3','lernspiele-eight')+'/sl/'+APP.code);}
+function joinUrl(){return (location.protocol==='file:'?PAGE:location.origin+location.pathname)+'?raum='+APP.code;}
 function qrSvg(url){try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag(6,0);}catch(e){return '<div style="color:#111;padding:20px">QR nicht verfügbar</div>';}}
 function hostLobby(){
   const url=joinUrl(),c=APP.cfg;
-  $('#app').innerHTML=`<section class="plate" style="text-align:center"><div style="font-weight:800">Gehe auf <b>${esc(url.replace(/^https?:\/\//,'').replace(/\?raum=.*/,'').replace(/(\/sl)\/[^\/]+$/,'$1'))}</b> und gib diesen Code ein:</div>
+  $('#app').innerHTML=`<section class="plate" style="text-align:center"><div style="font-weight:800">Gehe auf <b>${esc(url.replace(/^https?:\/\//,'').replace(/\?raum=.*/,''))}</b> und gib diesen Code ein:</div>
    <div style="margin:10px 0"><div class="code">${APP.code}</div></div>
    <div class="row" style="justify-content:center;gap:24px"><div class="qrbox">${qrSvg(url)}</div>
    <div style="text-align:left;max-width:320px"><p style="margin:0 0 8px">${c.n} Fragen · ${[...c.cats].map(k=>CATS[k].n).join(', ')} · ${({zuord:'Zuordnungsmodus (eigenes Tempo)',match:'nur Zuordnen',catd:'Aufgabe 1: Schilder und Beschreibungen zuordnen',cats:'Aufgabe 3: Situationen und Schilder zuordnen',desc:'Beschreibungen in 4er-Gruppen',scn:'Aufgabe 2: Gefahrenbilder',cat:'großer Katalog',pix:'nur Pixel-Schilder'})[c.mode]||'Klassisches Quiz nach Zeit'} · ${c.hard===2?'steigend':c.hard?'schwer':'normal'} · ${c.calm?'ruhiges':'normales'} Tempo · ${c.auto?'Auto-Weiter':'manuell weiter'}</p>
