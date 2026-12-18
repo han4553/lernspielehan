@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Excel Runner – Das Tabellen-Rennen</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden;background:#12301f;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#10261a;touch-action:manipulation;user-select:none}
+#cv{position:absolute;left:0;top:0;display:block}
+.screen{position:absolute;inset:0;display:none;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px}
+.screen.on{display:block}
+.card{background:#fff;border-radius:18px;max-width:880px;margin:0 auto 12px;padding:16px 18px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+h1{margin:0;font-size:clamp(28px,6vw,52px);letter-spacing:1px;color:#fff;text-shadow:0 4px 0 #0b5d2e,0 8px 0 rgba(0,0,0,.3)}
+h2{margin:0 0 6px;font-size:22px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:#217346;color:#fff;box-shadow:0 4px 0 #0b4a28}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0b4a28}
+button.alt{background:#fff;color:#10261a;border:2px solid #217346;box-shadow:0 4px 0 #9bc5ab}
+button:disabled{opacity:.45;cursor:default}
+input[type=text]{font:inherit;padding:9px 12px;border:2px solid #217346;border-radius:10px;background:#fff;color:#000;width:100%}
+.big{font-size:20px;padding:14px 26px}
+#menu{background:radial-gradient(circle at 30% 20%,#2f9e5c,#0f3d22 70%);text-align:center;color:#fff}
+#menu .card{color:#10261a;text-align:left}
+.logo{display:inline-block;margin:18px 0 6px;transform:rotate(-2deg)}
+.sub{color:#cdeedb;font-size:18px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #7a8f82;padding:0}
+.sw.sel{box-shadow:0 0 0 4px #ffb400}
+.opt{padding:8px 12px;background:#eef5f0;color:#10261a;border:2px solid #b8d4c2;box-shadow:none;font-size:15px}
+.opt.sel{background:#217346;color:#fff;border-color:#0b4a28}
+.tcard{flex:1 1 150px;border:3px solid #b8d4c2;border-radius:14px;padding:8px;background:#f4faf6;cursor:pointer;font-size:14px}
+.tcard.sel{border-color:#ffb400;background:#fff6d6}
+.bar{height:9px;background:#d8e4dc;border-radius:5px;margin:2px 0 5px;overflow:hidden}.bar i{display:block;height:100%;background:#217346}
+#creator{background:linear-gradient(#cfeedd,#8fcba8)}
+.cgrid{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:14px}
+@media(max-width:640px){.cgrid{grid-template-columns:1fr}}
+#pv{width:100%;max-width:300px;aspect-ratio:1;background:radial-gradient(#fff,#d7efe0);border-radius:16px;display:block;margin:0 auto}
+.lvl{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:#f1f7f3;margin:6px 0}
+.lvl b{width:34px;height:34px;border-radius:50%;background:#217346;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.lvl.done b{background:#e0a800}
+#hud2{position:absolute;right:8px;top:6px;display:none;gap:6px;z-index:5}
+#hud2 button{padding:6px 10px;font-size:14px;background:rgba(0,0,0,.45);box-shadow:none}
+#ctl{position:absolute;left:0;right:0;bottom:0;display:none;z-index:4;pointer-events:none}
+#ctl .b{position:absolute;bottom:14px;width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid rgba(255,255,255,.8);font-size:32px;color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;box-shadow:0 4px 0 rgba(0,0,0,.35);padding:0;font-weight:700}
+#ctl .b.p{background:rgba(255,255,255,.7)}
+#bL{left:14px}#bR{left:108px}#bJ{right:14px;width:92px;height:92px;background:rgba(255,200,0,.55)}#bI{right:118px;font-size:26px}
+.sheet{border-collapse:collapse;margin:8px 0;font-size:15px;background:#fff}
+.sheet th{background:#e6ebe8;border:1px solid #9aa8a0;padding:3px 10px;font-weight:600;min-width:34px;color:#222}
+.sheet td{border:1px solid #b6c2bb;padding:5px 10px;min-width:92px;height:32px;background:#fff;color:#000}
+.sheet td.hd{background:#d9ead9;font-weight:700}
+.sheet td.num{text-align:right}
+.sheet td.ed{outline:3px solid #f08c00;outline-offset:-3px;cursor:pointer}
+.sheet td.sel{background:#fff3c8}
+.sheet td.err{color:#b00020;font-weight:700}
+.sheet td.ok{background:#e1f5e6}
+.sheet td.bad{background:#fde3e3}
+.wrapx{overflow-x:auto}
+.fbar{display:flex;gap:6px;align-items:center;margin:6px 0}
+.fbar .fx{font-weight:800;color:#217346;font-style:italic}
+.fbar .cn{min-width:44px;text-align:center;border:1px solid #9aa8a0;border-radius:6px;padding:4px;background:#fff;font-weight:700}
+.msg{min-height:24px;margin:6px 0;font-weight:600}
+.msg.good{color:#0b7a2f}.msg.bad{color:#b00020}
+.hint{background:#fff6d6;border-left:6px solid #ffb400;padding:8px 10px;margin:6px 0;border-radius:6px}
+.case{background:#eaf4ff;border-left:6px solid #2f6fd6;padding:10px 12px;border-radius:8px;margin:8px 0}
+.info{background:#f1f7f3;border-left:6px solid #217346;padding:10px 12px;border-radius:8px;margin:8px 0}
+.fact{background:#fff6d6;border-left:6px solid #ffb400;padding:8px 12px;border-radius:8px;margin:8px 0;font-size:15px}
+code,.code{font-family:Consolas,monospace;background:#e8efe9;padding:1px 6px;border-radius:5px;color:#0b4a28;font-weight:700}
+#task{background:rgba(10,40,22,.92)}
+#over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:6}
+#over .card{text-align:center;margin:0}
+.chartopt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tbl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:10px 0;min-height:200px}
+.pod div{flex:1;max-width:130px;text-align:center;border-radius:10px 10px 0 0;color:#fff;font-weight:800;padding-top:6px}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="hud2"><button id="bPause">⏸</button></div>
+<div id="ctl"><div class="b" id="bL">◀</div><div class="b" id="bR">▶</div><div class="b" id="bI">🎁</div><div class="b" id="bJ">⤒</div></div>
+<div id="over"><div class="card" id="overc"></div></div>
+
+<div class="screen on" id="menu">
+  <div class="logo"><h1>EXCEL RUNNER</h1></div>
+  <div class="sub">Das Tabellen-Rennen · Formeln &amp; Diagramme · ca. 30 Minuten Spielzeit</div>
+  <div class="card">
+    <h2>So funktioniert's</h2>
+    <p>Erstelle deinen Rennfahrer und renne gegen drei Rivalen durch 7 Tabellen-Strecken. Sammle Zahlen, springe auf Fehlerwerte (<code>#DIV/0!</code> &amp; Co.) und knacke Item-Boxen. Am Excel-Tor wartet jedes Mal eine echte Aufgabe: <b>Formeln eingeben, Ausfüllkästchen nutzen, Diagramme erstellen</b>.</p>
+    <p>Platzierung im Rennen und richtige Lösungen bringen Punkte. Hilfen gibt es in Stufen – aber nie die fertige Lösung.</p>
+    <div class="row"><button class="big" id="bStart">🏁 Charakter erstellen</button><button class="alt" id="bLvls">Level wählen</button></div>
+    <div id="lvlList" style="display:none"></div>
+  </div>
+</div>
+
+<div class="screen" id="creator">
+  <div class="card"><h2>🧑‍💼 Charakter erstellen</h2>
+  <div class="cgrid">
+    <div><canvas id="pv" width="300" height="300"></canvas><div style="margin-top:8px"><input type="text" id="cName" maxlength="14" placeholder="Name deines Fahrers"></div></div>
+    <div>
+      <b>Fahrer-Typ</b>
+      <div class="row" id="tCards" style="margin:6px 0 10px"></div>
+      <b>Farbe</b><div class="row" id="cCol" style="margin:6px 0 10px"></div>
+      <b>Muster</b><div class="row" id="cPat" style="margin:6px 0 10px"></div>
+      <b>Kopfschmuck</b><div class="row" id="cHat" style="margin:6px 0 10px"></div>
+      <b>Gesicht</b><div class="row" id="cFace" style="margin:6px 0 10px"></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="big" id="cGo">Weiter zur Strecke ▶</button><button class="alt" id="cRand">🎲 Zufall</button><button class="alt" id="cBack">Zurück</button></div></div>
+</div>
+
+<div class="screen" id="intro"></div>
+<div class="screen" id="task"></div>
+<div class="screen" id="end"></div>
+
+<script>
+"use strict";
+/* ============ Hilfsfunktionen ============ */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function mul32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+let AC=null;function beep(f,d,ty,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'square';o.frequency.value=f;g.gain.value=v||.05;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* ============ Mini-Excel-Engine ============ */
+class FErr extends Error{}
+const colNum=c=>{let n=0;for(const ch of c)n=n*26+ch.charCodeAt(0)-64;return n};
+const numCol=n=>{let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+function splitRef(k){const m=/^([A-Z]+)(\d+)$/.exec(k);return[colNum(m[1]),+m[2]]}
+function tokenize(s){
+  const t=[];let i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(/\s/.test(c)){i++;continue}
+    if(c==='"'){let j=i+1,str='';while(j<s.length&&s[j]!=='"')str+=s[j++];if(j>=s.length)throw new FErr('#WERT!');t.push({t:'s',v:str});i=j+1;continue}
+    const rest=s.slice(i);let m;
+    if(m=/^\d+(?:,\d+)?/.exec(rest)){t.push({t:'n',v:parseFloat(m[0].replace(',','.'))});i+=m[0].length;continue}
+    if(m=/^\$?([A-Za-z]{1,2})\$?(\d+)(?::\$?([A-Za-z]{1,2})\$?(\d+))?(?![A-Za-z0-9(])/.exec(rest)){
+      const a=m[1].toUpperCase()+m[2];const b=m[3]?m[3].toUpperCase()+m[4]:null;t.push({t:'r',a,b});i+=m[0].length;continue}
+    if(m=/^[A-Za-zÄÖÜäöü][A-Za-zÄÖÜäöü.]*(?=\()/.exec(rest)){t.push({t:'f',v:m[0].toUpperCase()});i+=m[0].length;continue}
+    if(m=/^(<=|>=|<>|[-+*\/^&=<>%();])/.exec(rest)){t.push({t:'o',v:m[0]});i+=m[0].length;continue}
+    throw new FErr('#NAME?');
+  }
+  return t;
+}
+const toNum=v=>{if(v==null)return 0;if(typeof v==='number')return v;if(typeof v==='boolean')return v?1:0;if(Array.isArray(v))throw new FErr('#WERT!');
+  if(typeof v==='string'){if(v.trim()==='')return 0;if(/^-?\d+(,\d+)?$/.test(v.trim()))return parseFloat(v.replace(',','.'));throw new FErr('#WERT!')}throw new FErr('#WERT!')};
+const toStr=v=>v==null?'':typeof v==='number'?String(v).replace('.',','):String(v);
+function flat(a){const r=[];for(const x of a){if(Array.isArray(x))r.push(...flat(x));else r.push(x)}return r}
+function nums(args){const r=[];for(const a of args){if(Array.isArray(a)){for(const x of flat(a))if(typeof x==='number')r.push(x)}else r.push(toNum(a))}return r}
+const FN={
+  SUMME:a=>nums(a).reduce((x,y)=>x+y,0),
+  MITTELWERT:a=>{const n=nums(a);if(!n.length)throw new FErr('#DIV/0!');return n.reduce((x,y)=>x+y,0)/n.length},
+  MAX:a=>{const n=nums(a);return n.length?Math.max(...n):0},
+  MIN:a=>{const n=nums(a);return n.length?Math.min(...n):0},
+  ANZAHL:a=>{let c=0;for(const x of a){if(Array.isArray(x)){for(const y of flat(x))if(typeof y==='number')c++}else if(typeof x==='number')c++}return c},
+  PRODUKT:a=>nums(a).reduce((x,y)=>x*y,1),
+  RUNDEN:a=>{if(a.length!==2)throw new FErr('#WERT!');const d=Math.pow(10,toNum(a[1]));return Math.round(toNum(a[0])*d)/d},
+  WENN:a=>{if(a.length<2||a.length>3)throw new FErr('#WERT!');const c=a[0];const cc=typeof c==='boolean'?c:toNum(c)!==0;return cc?a[1]:(a.length>2?a[2]:false)}
+};
+function cmpv(a,b,o){
+  let x=a,y=b;if(x==null)x=typeof y==='string'?'':0;if(y==null)y=typeof x==='string'?'':0;
+  if(typeof x==='string'&&typeof y==='string'){x=x.toLowerCase();y=y.toLowerCase()}
+  else if(typeof x!==typeof y){x=typeof x==='string'?1:0;y=typeof y==='string'?1:0}
+  switch(o){case'=':return x===y;case'<>':return x!==y;case'<':return x<y;case'>':return x>y;case'<=':return x<=y;case'>=':return x>=y}
+}
+function evalF(src,get){
+  const T=tokenize(src);let p=0;const pk=()=>T[p],nx=()=>T[p++];
+  const isO=(v)=>pk()&&pk().t==='o'&&(Array.isArray(v)?v.includes(pk().v):pk().v===v);
+  function cmp(){let a=cat();while(isO(['=','<>','<','>','<=','>='])){const o=nx().v;a=cmpv(a,cat(),o)}return a}
+  function cat(){let a=add();while(isO('&')){nx();a=toStr(a)+toStr(add())}return a}
+  function add(){let a=mulp();while(isO(['+','-'])){const o=nx().v;const b=mulp();a=o==='+'?toNum(a)+toNum(b):toNum(a)-toNum(b)}return a}
+  function mulp(){let a=pw();while(isO(['*','/'])){const o=nx().v;const b=pw();if(o==='*')a=toNum(a)*toNum(b);else{if(toNum(b)===0)throw new FErr('#DIV/0!');a=toNum(a)/toNum(b)}}return a}
+  function pw(){let a=un();while(isO('^')){nx();a=Math.pow(toNum(a),toNum(un()))}return a}
+  function un(){if(isO('-')){nx();return -toNum(un())}if(isO('+')){nx();return un()}return post()}
+  function post(){let a=prim();while(isO('%')){nx();a=toNum(a)/100}return a}
+  function prim(){
+    const k=nx();if(!k)throw new FErr('#WERT!');
+    if(k.t==='n'||k.t==='s')return k.v;
+    if(k.t==='r')return k.b?get(k.a,k.b):get(k.a);
+    if(k.t==='o'&&k.v==='('){const v=cmp();if(!isO(')'))throw new FErr('#WERT!');nx();return v}
+    if(k.t==='f'){
+      if(!FN[k.v])throw new FErr('#NAME?');
+      nx();// (
+      const args=[];
+      if(isO(')')){nx()}else{for(;;){args.push(cmp());if(isO(';')){nx();continue}if(isO(')')){nx();break}throw new FErr('#WERT!')}}
+      return FN[k.v](args);
+    }
+    throw new FErr('#WERT!');
+  }
+  const r=cmp();if(p<T.length)throw new FErr('#WERT!');return r;
+}
+function mkSheet(cells){
+  const cache={},stack=new Set();
+  function val(k){
+    if(k in cache)return cache[k];
+    const raw=cells[k];let v;
+    if(typeof raw==='string'&&raw[0]==='='){
+      if(stack.has(k)){return{err:'#ZIRKEL!'}}
+      stack.add(k);
+      try{v=evalF(raw.slice(1),(a,b)=>{
+        if(b){const [c1,r1]=splitRef(a),[c2,r2]=splitRef(b);const out=[];for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++){const x=val(numCol(c)+r);if(x&&x.err)throw new FErr(x.err);out.push(x)}return out}
+        const x=val(a);if(x&&x.err)throw new FErr(x.err);return x});
+        if(Array.isArray(v))v={err:'#WERT!'};
+      }catch(e){v={err:e instanceof FErr?e.message:'#WERT!'}}
+      stack.delete(k);
+    }else v=raw===undefined?null:raw;
+    cache[k]=v;return v;
+  }
+  return{val};
+}
+function shiftF(f,dr,dc){
+  const re=/(?<![A-Za-z])(\$?)([A-Z]{1,2})(\$?)(\d+)(?![A-Za-z0-9(])/g;
+  return f.split(/("[^"]*")/).map((seg,i)=>i%2?seg:seg.replace(re,(m,d1,c,d2,r)=>d1+(d1?c:numCol(colNum(c)+dc))+d2+(d2?r:(+r+dr)))).join('');
+}
+function fmtVal(v,f){
+  if(v==null)return '';if(v.err)return v.err;if(typeof v==='boolean')return v?'WAHR':'FALSCH';if(typeof v==='string')return v;
+  if(f==='eur')return v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+  if(f==='pct')return (Math.round(v*1000)/10).toLocaleString('de-DE')+' %';
+  return v.toLocaleString('de-DE',{maximumFractionDigits:2});
+}
+function sameVal(a,b){
+  if(a&&a.err)return false;
+  if(typeof a==='number'&&typeof b==='number')return Math.abs(a-b)<1e-6;
+  if(typeof a==='string'&&typeof b==='string')return a.trim().toLowerCase()===b.trim().toLowerCase();
+  return a===b;
+}
+
+/* ============ Level- und Aufgabendaten ============ */
+const EUR={C:'eur',D:'eur'};
+const LEVELS=[
+ {name:'Bäckerei Krümel – Grundrechnen',emoji:'🥐',col:'#e0a800',sky:['#fff2cf','#ffd27a'],
+  fall:'Bäckerei Krümel: Zum Tagesabschluss soll für jeden Artikel der Umsatz ausgerechnet werden. Bisher tippt die Auszubildende alles in den Taschenrechner – das dauert und ist fehleranfällig.',
+  info:'<b>Zellen</b> haben eine Adresse aus Spalte und Zeile, z. B. <code>B2</code>. Jede <b>Formel beginnt mit =</b>. Rechenzeichen: <code>+</code> <code>-</code> <code>*</code> (mal) <code>/</code> (geteilt). Beispiel: <code>=B2+C2</code> addiert die Werte aus B2 und C2. Mit dem <b>Ausfüllkästchen</b> (unten rechts an der Zelle) wird die Formel nach unten kopiert – die Zellbezüge wandern mit (relativer Bezug).',
+  fact:'Excel erschien erstmals 1985 für den Macintosh. Heute hat ein Tabellenblatt über eine Million Zeilen.',
+  tasks:[{type:'f',title:'Umsatz je Artikel',text:'Berechne in <b>D2</b> den Umsatz (Menge mal Preis) und ziehe die Formel bis <b>D5</b> nach unten.',
+    data:{A1:'Artikel',B1:'Menge',C1:'Preis',D1:'Umsatz',A2:'Brötchen',B2:120,C2:0.35,A3:'Brezeln',B3:80,C3:0.9,A4:'Croissants',B4:45,C4:1.4,A5:'Kuchenstück',B5:30,C5:2.5},
+    fmt:{C:'eur',D:'eur'},cols:4,rows:5,groups:[{cell:'D2',sol:'=B2*C2',fill:['D3','D4','D5']}],
+    hints:['Jede Formel beginnt mit einem Gleichheitszeichen. Der Umsatz entsteht aus Menge und Preis.','Du brauchst die Zellen B2 und C2 und ein Rechenzeichen zwischen ihnen.','Aufbau: = Mengen-Zelle (Rechenzeichen) Preis-Zelle. Danach die Schaltfläche „Ausfüllkästchen“ nutzen.']}]},
+ {name:'Wochenumsatz – SUMME',emoji:'🧮',col:'#2f6fd6',sky:['#e3efff','#9ec3f5'],
+  fall:'Die Chefin der Bäckerei möchte wissen, wie viel Umsatz in der Woche (Montag bis Freitag) zusammengekommen ist. Alle Tageswerte stehen untereinander in einer Spalte.',
+  info:'Mit <b>Funktionen</b> wird Rechnen kürzer. <code>=SUMME(D2:D4)</code> addiert alle Zellen von D2 bis D4. Der <b>Doppelpunkt</b> bedeutet „von … bis“ und beschreibt einen Zellbereich. Argumente in Funktionen werden mit <code>;</code> getrennt.',
+  fact:'Die Summen-Funktion ist so wichtig, dass es dafür eine eigene Schaltfläche gibt: das Σ (AutoSumme).',
+  tasks:[{type:'f',title:'Wochenumsatz',text:'Berechne in <b>B7</b> die Summe der Tagesumsätze von Montag bis Freitag. Nutze die Funktion SUMME.',
+    data:{A1:'Tag',B1:'Umsatz',A2:'Montag',B2:1180,A3:'Dienstag',B3:960,A4:'Mittwoch',B4:1340,A5:'Donnerstag',B5:1105,A6:'Freitag',B6:1620,A7:'Summe'},
+    fmt:{B:'eur'},cols:2,rows:7,groups:[{cell:'B7',sol:'=SUMME(B2:B6)',must:/SUMME\(/,mustMsg:'Nutze die Funktion SUMME.'}],
+    hints:['Gesucht ist eine Funktion, die mehrere Zellen auf einmal addiert.','Die Funktion heißt SUMME. In Klammern steht der Bereich der Tageswerte.','Aufbau: =SUMME( erste Zelle : letzte Zelle ). Die Tageswerte stehen untereinander.']}]},
+ {name:'Kennzahlen – MITTELWERT, MAX, MIN',emoji:'📊',col:'#8a3ab9',sky:['#f1e5fb','#c9a3e8'],
+  fall:'Die Chefin will die Woche besser einschätzen: Wie viele Kunden kommen im Schnitt, an welchem Tag war am meisten los und an welchem am wenigsten?',
+  info:'<code>=MITTELWERT(A1:A5)</code> bildet den Durchschnitt, <code>=MAX(A1:A5)</code> liefert den größten und <code>=MIN(A1:A5)</code> den kleinsten Wert eines Bereichs. Fehlerwerte wie <code>#NAME?</code> zeigen, dass Excel einen Funktionsnamen nicht kennt.',
+  fact:'Es gibt über 400 Excel-Funktionen. Im Alltag reichen oft zehn bis zwanzig.',
+  tasks:[{type:'f',title:'Kunden pro Tag',text:'Ermittle in <b>B8</b> den Durchschnitt, in <b>B9</b> den höchsten und in <b>B10</b> den niedrigsten Wert der Kundenzahlen. Tippe dazu in jede orange umrandete Zelle eine Formel.',
+    data:{A1:'Tag',B1:'Kunden',A2:'Montag',B2:410,A3:'Dienstag',B3:385,A4:'Mittwoch',B4:520,A5:'Donnerstag',B5:460,A6:'Freitag',B6:640,A8:'Durchschnitt',A9:'Höchstwert',A10:'Tiefstwert'},
+    fmt:{},cols:2,rows:10,groups:[{cell:'B8',sol:'=MITTELWERT(B2:B6)',must:/MITTELWERT\(/,mustMsg:'B8: Nutze MITTELWERT.'},{cell:'B9',sol:'=MAX(B2:B6)',must:/MAX\(/,mustMsg:'B9: Nutze MAX.'},{cell:'B10',sol:'=MIN(B2:B6)',must:/MIN\(/,mustMsg:'B10: Nutze MIN.'}],
+    hints:['Für jede Kennzahl gibt es eine eigene Funktion mit sprechendem Namen.','Durchschnitt = MITTELWERT, größter Wert = MAX, kleinster Wert = MIN.','Alle drei Funktionen bekommen denselben Bereich in Klammern: die fünf Kundenzahlen.']}]},
+ {name:'Prüfung – die WENN-Funktion',emoji:'🎓',col:'#c0392b',sky:['#ffe4df','#f2a79b'],
+  fall:'In der Berufsschule werden Punkte aus einer Prüfung ausgewertet. Die Lehrkraft möchte nicht jede Zeile von Hand beurteilen, sondern automatisch „bestanden“ oder „nicht bestanden“ anzeigen.',
+  info:'<code>=WENN(Bedingung; Dann; Sonst)</code> prüft eine Bedingung. Ist sie wahr, erscheint der Dann-Wert, sonst der Sonst-Wert. Text steht in <b>Anführungszeichen</b>. Vergleiche: <code>&gt;</code> größer, <code>&lt;</code> kleiner, <code>&gt;=</code> größer oder gleich, <code>=</code> gleich. Beispiel: <code>=WENN(A1&gt;10;"viel";"wenig")</code>.',
+  fact:'Mit WENN lassen sich Entscheidungen in Tabellen automatisieren – die Basis jeder Ampel- und Bewertungstabelle.',
+  tasks:[{type:'f',title:'Bestanden oder nicht?',text:'Schreibe in <b>C2</b> eine WENN-Formel: Ab <b>50 Punkten</b> soll <b>bestanden</b> erscheinen, sonst <b>nicht bestanden</b>. Ziehe sie bis C5 nach unten.',
+    data:{A1:'Name',B1:'Punkte',C1:'Ergebnis',A2:'Anna',B2:72,A3:'Ben',B3:49,A4:'Cem',B4:50,A5:'Dana',B5:38},
+    fmt:{},cols:3,rows:5,groups:[{cell:'C2',sol:'=WENN(B2>=50;"bestanden";"nicht bestanden")',must:/WENN\(/,mustMsg:'Nutze die Funktion WENN.',fill:['C3','C4','C5']}],
+    hints:['Gesucht ist eine Funktion, die je nach Bedingung zwischen zwei Ergebnissen wählt.','Die Funktion hat drei Teile: Bedingung, Wert wenn wahr, Wert wenn falsch. Beachte Cem mit genau 50 Punkten.','Aufbau: =WENN( Punkte-Zelle (Vergleich) 50 ; "…" ; "…" ). Text gehört in Anführungszeichen.']}]},
+ {name:'Büro – Absolute Bezüge',emoji:'🔒',col:'#117a7a',sky:['#dff5f3','#8fd1cc'],
+  fall:'Ein Büro bestellt Material. Zu jedem Nettopreis müssen Mehrwertsteuer und Bruttopreis berechnet werden. Der Steuersatz steht nur einmal in der Tabelle.',
+  info:'Beim Ausfüllen verschiebt sich ein Zellbezug mit (<code>B2</code> wird zu <code>B3</code>). Soll eine Zelle <b>fest bleiben</b>, braucht sie Dollarzeichen: <code>$B$7</code> ist ein <b>absoluter Bezug</b>. Prozentwerte sind Dezimalzahlen: 19 % entsprechen 0,19.',
+  fact:'Mit der Taste F4 setzt Excel die Dollarzeichen automatisch in den Zellbezug.',
+  tasks:[{type:'f',title:'Mehrwertsteuer und Brutto',text:'Berechne in <b>C2</b> den Steuerbetrag (Netto mal Steuersatz) und in <b>D2</b> den Bruttopreis (Netto plus Steuer). Ziehe beide Formeln bis Zeile 5 nach unten. Der Steuersatz in B7 muss beim Ausfüllen fest bleiben.',
+    data:{A1:'Artikel',B1:'Netto',C1:'MwSt',D1:'Brutto',A2:'Ordner',B2:2.5,A3:'Papier',B3:4.2,A4:'Stifte',B4:6.8,A5:'Toner',B5:49,A7:'MwSt-Satz',B7:0.19},
+    fmt:{B:'eur',C:'eur',D:'eur'},pctCells:['B7'],cols:4,rows:7,groups:[
+      {cell:'C2',sol:'=B2*$B$7',must:/\$B\$7/,mustMsg:'Der Steuersatz muss beim Ausfüllen fest bleiben: absoluter Bezug mit $.',fill:['C3','C4','C5']},
+      {cell:'D2',sol:'=B2+C2',fill:['D3','D4','D5']}],
+    hints:['Der Steuersatz steht nur in einer Zelle. Beim Nach-unten-Ziehen darf er nicht mitwandern.','Ein absoluter Bezug hat Dollarzeichen vor Spalte und Zeile.','C2: Netto-Zelle mal Steuersatz-Zelle (mit Dollarzeichen). D2: Netto-Zelle plus Steuer-Zelle.']}]},
+ {name:'Diagramme – das richtige Bild',emoji:'📈',col:'#d35400',sky:['#ffe9d6','#f5b183'],
+  fall:'Die Bäckerei möchte ihre Zahlen auf einer Wand-Infotafel zeigen. Nicht jedes Diagramm passt zu jeder Aussage – der Diagrammtyp muss zur Frage passen.',
+  info:'<b>Säulendiagramm</b>: Werte verschiedener Gruppen vergleichen. <b>Liniendiagramm</b>: Entwicklung über die Zeit. <b>Kreisdiagramm</b>: Anteile am Ganzen (nur eine Datenreihe). Zum Diagramm gehören der <b>Datenbereich</b> (inklusive Überschriften, z. B. <code>A1:B5</code>), ein <b>Titel</b> und bei mehreren Datenreihen eine <b>Legende</b>.',
+  fact:'Das Kreisdiagramm wurde schon 1801 von William Playfair vorgestellt.',
+  tasks:[
+   {type:'c',title:'Filialen vergleichen',text:'Die Filialen sollen beim <b>Umsatz verglichen</b> werden. Wähle Diagrammtyp, Datenbereich und Titel.',
+    data:{A1:'Filiale',B1:'Umsatz',A2:'Nord',B2:48000,A3:'Süd',B3:52000,A4:'Ost',B4:39000,A5:'West',B5:61000},fmt:{B:'eur'},cols:2,rows:5,exp:{type:'bar',range:'A1:B5'},
+    hints:['Es geht um den Vergleich von vier getrennten Gruppen.','Dafür eignen sich Säulen besonders gut.','Der Datenbereich beginnt in A1 und endet in der letzten Datenzeile der Umsatzspalte.']},
+   {type:'c',title:'Entwicklung zeigen',text:'Der Umsatz soll im <b>Verlauf der Monate</b> dargestellt werden: Wie hat er sich entwickelt?',
+    data:{A1:'Monat',B1:'Umsatz in T€',A2:'Jan',B2:41,A3:'Feb',B3:38,A4:'Mär',B4:45,A5:'Apr',B5:52,A6:'Mai',B6:58,A7:'Jun',B7:63},fmt:{},cols:2,rows:7,exp:{type:'line',range:'A1:B7'},
+    hints:['Die Monate folgen zeitlich aufeinander.','Für Zeitverläufe gibt es einen Diagrammtyp mit verbundenen Punkten.','Der Datenbereich umfasst die Überschriften und alle sechs Monate.']},
+   {type:'c',title:'Anteile darstellen',text:'Gezeigt werden soll, <b>welchen Anteil</b> jede Bäckerei am gesamten Markt hat.',
+    data:{A1:'Bäckerei',B1:'Anteil in %',A2:'Krümel',B2:35,A3:'Brotzeit',B3:25,A4:'Ofenfrisch',B4:22,A5:'Sonstige',B5:18},fmt:{},cols:2,rows:5,exp:{type:'pie',range:'A1:B5'},
+    hints:['Die vier Werte ergeben zusammen ein Ganzes (100 %).','Ein Diagramm in Tortenform zeigt Anteile am Ganzen.','Der Datenbereich beginnt in A1 und endet in B5.']},
+   {type:'c',title:'Zwei Reihen vergleichen',text:'Umsatz und Kosten je Quartal sollen <b>nebeneinander verglichen</b> werden. Beachte: Zwei Datenreihen brauchen eine Legende.',
+    data:{A1:'Quartal',B1:'Umsatz',C1:'Kosten',A2:'Q1',B2:120,C2:95,A3:'Q2',B3:135,C3:100,A4:'Q3',B4:150,C4:120,A5:'Q4',B5:170,C5:125},fmt:{},cols:3,rows:5,exp:{type:'bar',range:'A1:C5',legend:true},
+    hints:['Vier Quartale, zwei Datenreihen: Was gehört zu welcher Farbe?','Vergleich von Gruppen = Säulen. Damit man die Farben zuordnen kann, braucht es eine Legende.','Der Bereich geht von A1 bis zur letzten Spalte mit Werten und bis zur letzten Zeile.']}]},
+ {name:'Finale – Jahresabschluss',emoji:'🏆',col:'#6c3483',sky:['#ece0f5','#b690d6'],
+  fall:'Jahresabschluss bei Krümel & Co.: Aus Umsatz und Kosten soll der Gewinn je Quartal und insgesamt berechnet werden. Zum Schluss braucht die Geschäftsführung ein passendes Diagramm für die Gesellschafter-Versammlung.',
+  info:'Jetzt kommt alles zusammen: <b>Formeln</b> mit Zellbezügen, <b>SUMME</b>, das <b>Ausfüllkästchen</b> (auch nach rechts möglich) und ein <b>Diagramm</b> mit Titel und Legende. Gewinn = Umsatz minus Kosten.',
+  fact:'Fast jede Buchhaltung und Kalkulation in Unternehmen beruht auf Tabellen – Excel-Kenntnisse gehören zu den häufig gefragten Fähigkeiten in Stellenanzeigen.',
+  tasks:[
+   {type:'f',title:'Gewinn und Summen',text:'Berechne in <b>D2</b> den Gewinn je Quartal (bis D5 ausfüllen). Bilde in <b>B6</b> die Summe der Umsätze und fülle sie nach rechts bis D6 aus.',
+    data:{A1:'Quartal',B1:'Umsatz',C1:'Kosten',D1:'Gewinn',A2:'Q1',B2:120,C2:95,A3:'Q2',B3:135,C3:100,A4:'Q3',B4:150,C4:120,A5:'Q4',B5:170,C5:125,A6:'Gesamt'},
+    fmt:{},cols:4,rows:6,groups:[{cell:'D2',sol:'=B2-C2',fill:['D3','D4','D5']},{cell:'B6',sol:'=SUMME(B2:B5)',must:/SUMME\(/,mustMsg:'Nutze SUMME.',fill:['C6','D6']}],
+    hints:['Gewinn ist die Differenz aus zwei Spalten. Die Summenzeile entsteht aus einer Formel, die nach rechts kopiert wird.','D2: Umsatz-Zelle minus Kosten-Zelle. B6: SUMME über die vier Quartale.','Nach der Eingabe in B6 die Schaltfläche „Ausfüllkästchen“ nutzen: Sie kopiert nach rechts.']},
+   {type:'c',title:'Diagramm für die Versammlung',text:'Zeige <b>Umsatz, Kosten und Gewinn</b> je Quartal im direkten Vergleich. Wähle Typ, Bereich, Titel und Legende.',
+    data:{A1:'Quartal',B1:'Umsatz',C1:'Kosten',D1:'Gewinn',A2:'Q1',B2:120,C2:95,D2:25,A3:'Q2',B3:135,C3:100,D3:35,A4:'Q3',B4:150,C4:120,D4:30,A5:'Q5',B5:170,C5:125,D5:45},fmt:{},cols:4,rows:5,exp:{type:'bar',range:'A1:D5',legend:true},
+    hints:['Drei Datenreihen je Quartal sollen verglichen werden.','Säulen mit Legende. Die Gesamtzeile gehört nicht in das Diagramm.','Der Bereich geht von A1 bis zur Spalte Gewinn und bis zur Zeile des letzten Quartals.']}]}
+];
+LEVELS[5].tasks[3].data.A5='Q4';LEVELS[6].tasks[1].data.A5='Q4';
+
+/* ============ Charakter ============ */
+const TYPES=[
+ {n:'Flitzer',d:'schnell, aber zerbrechlich',spd:285,jmp:630,hp:3,w:34,h:46,b:[5,3,2]},
+ {n:'Allrounder',d:'ausgewogen',spd:255,jmp:650,hp:4,w:40,h:44,b:[3,3,3]},
+ {n:'Tank',d:'langsam, aber zäh',spd:232,jmp:660,hp:5,w:46,h:42,b:[2,3,5]}];
+const COLS=['#e74c3c','#f39c12','#f1c40f','#2ecc71','#1abc9c','#3498db','#9b59b6','#ec7ab5'];
+const PATS=['Einfarbig','Streifen','Punkte','Karo'],HATS=['Ohne','Kappe','Brille','Headset','Krone'],FACES=['Fröhlich','Cool','Staunend'];
+let CH=store('xr_char')||{name:'',type:1,col:5,pat:0,hat:0,face:0};
+const RIV=[{n:'Pivot Paul',cfg:{type:0,col:0,pat:1,hat:2,face:1},d:12},{n:'Summe Susi',cfg:{type:1,col:7,pat:2,hat:4,face:0},d:0},{n:'Makro Max',cfg:{type:2,col:3,pat:3,hat:1,face:2},d:-14}];
+
+function drawChar(c,cfg,x,y,sc,t,dir,fl){ // x,y = Fußmitte
+  const T=TYPES[cfg.type],w=T.w*sc,h=T.h*sc;
+  c.save();c.translate(x,y);if(dir<0)c.scale(-1,1);
+  const run=fl?0:Math.sin(t*14);
+  c.fillStyle='#222';c.beginPath();c.ellipse(-w*.22+run*w*.12,-3*sc,w*.2,5*sc,0,0,7);c.ellipse(w*.22-run*w*.12,-3*sc,w*.2,5*sc,0,0,7);c.fill();
+  const bx=-w/2,by=-h-2*sc;
+  c.beginPath();c.roundRect?c.roundRect(bx,by,w,h,10*sc):c.rect(bx,by,w,h);
+  c.fillStyle=COLS[cfg.col];c.fill();
+  c.save();c.clip();
+  c.fillStyle='rgba(255,255,255,.45)';
+  if(cfg.pat===1){for(let i=-2;i<8;i+=2)c.fillRect(bx,by+i*h/8+h*.1,w,h/8)}
+  if(cfg.pat===2){for(let i=0;i<3;i++)for(let j=0;j<4;j++){c.beginPath();c.arc(bx+w*(.2+i*.3),by+h*(.4+j*.22),3*sc,0,7);c.fill()}}
+  if(cfg.pat===3){for(let i=0;i<6;i++)for(let j=0;j<6;j++)if((i+j)%2)c.fillRect(bx+i*w/6,by+h*.35+j*h/9,w/6,h/9)}
+  c.restore();
+  c.lineWidth=3*sc;c.strokeStyle='#1c1c1c';c.beginPath();c.roundRect?c.roundRect(bx,by,w,h,10*sc):c.rect(bx,by,w,h);c.stroke();
+  // Gesicht
+  const ey=by+h*.28,ex=w*.2;
+  c.fillStyle='#fff';c.beginPath();c.ellipse(-ex+2*sc,ey,5.5*sc,cfg.face===2?7*sc:6*sc,0,0,7);c.ellipse(ex+2*sc,ey,5.5*sc,cfg.face===2?7*sc:6*sc,0,0,7);c.fill();
+  c.fillStyle='#111';c.beginPath();c.arc(-ex+4*sc,ey,2.6*sc,0,7);c.arc(ex+4*sc,ey,2.6*sc,0,7);c.fill();
+  c.strokeStyle='#111';c.lineWidth=2.4*sc;c.beginPath();
+  if(cfg.face===0){c.arc(2*sc,by+h*.5,6*sc,.15,Math.PI-.15)}
+  else if(cfg.face===1){c.moveTo(-5*sc,by+h*.54);c.lineTo(9*sc,by+h*.5)}
+  else{c.arc(2*sc,by+h*.56,3.4*sc,0,7)}
+  c.stroke();
+  // Kopfschmuck
+  const ty=by;
+  if(cfg.hat===1){c.fillStyle='#222';c.beginPath();c.arc(0,ty+2*sc,w*.42,Math.PI,0);c.fill();c.fillRect(0,ty-1*sc,w*.62,4*sc)}
+  if(cfg.hat===2){c.strokeStyle='#111';c.lineWidth=2.6*sc;c.strokeRect(-ex-4*sc,ey-6*sc,11*sc,11*sc);c.strokeRect(ex-3*sc,ey-6*sc,11*sc,11*sc);c.beginPath();c.moveTo(-ex+7*sc,ey-1*sc);c.lineTo(ex-3*sc,ey-1*sc);c.stroke()}
+  if(cfg.hat===3){c.strokeStyle='#111';c.lineWidth=3*sc;c.beginPath();c.arc(0,ty+h*.3,w*.5,Math.PI*1.05,Math.PI*1.95);c.stroke();c.fillStyle='#111';c.fillRect(-w*.56,ty+h*.28,6*sc,12*sc);c.fillRect(w*.5,ty+h*.28,6*sc,12*sc)}
+  if(cfg.hat===4){c.fillStyle='#ffc400';c.strokeStyle='#8a6500';c.lineWidth=2*sc;c.beginPath();c.moveTo(-w*.32,ty+2*sc);c.lineTo(-w*.32,ty-12*sc);c.lineTo(-w*.16,ty-4*sc);c.lineTo(0,ty-14*sc);c.lineTo(w*.16,ty-4*sc);c.lineTo(w*.32,ty-12*sc);c.lineTo(w*.32,ty+2*sc);c.closePath();c.fill();c.stroke()}
+  c.restore();
+}
+function buildCreator(){
+  $('tCards').innerHTML=TYPES.map((t,i)=>`<div class="tcard${CH.type===i?' sel':''}" data-t="${i}"><b>${t.n}</b><br><small>${t.d}</small>
+   <div>Tempo<div class="bar"><i style="width:${t.b[0]*20}%"></i></div>Sprung<div class="bar"><i style="width:${t.b[1]*20}%"></i></div>Herzen<div class="bar"><i style="width:${t.hp*20}%"></i></div></div></div>`).join('');
+  $('cCol').innerHTML=COLS.map((c,i)=>`<button class="sw${CH.col===i?' sel':''}" data-c="${i}" style="background:${c}"></button>`).join('');
+  $('cPat').innerHTML=PATS.map((c,i)=>`<button class="opt${CH.pat===i?' sel':''}" data-p="${i}">${c}</button>`).join('');
+  $('cHat').innerHTML=HATS.map((c,i)=>`<button class="opt${CH.hat===i?' sel':''}" data-h="${i}">${c}</button>`).join('');
+  $('cFace').innerHTML=FACES.map((c,i)=>`<button class="opt${CH.face===i?' sel':''}" data-f="${i}">${c}</button>`).join('');
+}
+function pvLoop(){
+  if(!$('creator').classList.contains('on'))return;
+  const c=$('pv').getContext('2d');c.clearRect(0,0,300,300);
+  const t=performance.now()/1000;
+  c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.ellipse(150,262,70,12,0,0,7);c.fill();
+  drawChar(c,CH,150,262+Math.abs(Math.sin(t*3))*-14,3.6,t*.2,1,true);
+  requestAnimationFrame(pvLoop);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-t],[data-c],[data-p],[data-h],[data-f]');if(!b||!$('creator').classList.contains('on'))return;
+  const d=b.dataset;if(d.t!==undefined)CH.type=+d.t;if(d.c!==undefined)CH.col=+d.c;if(d.p!==undefined)CH.pat=+d.p;if(d.h!==undefined)CH.hat=+d.h;if(d.f!==undefined)CH.face=+d.f;buildCreator();beep(660,.05);
+});
+
+/* ============ Fortschritt ============ */
+let S={score:0,lv:[],rival:[0,0,0],playMs:0};
+function resetRun(){S={score:0,lv:[],rival:[0,0,0],playMs:0}}
+const PL_PTS=[120,80,50,30];
+
+/* ============ Screens ============ */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));if(id)$(id).classList.add('on');
+  const playing=!id;$('ctl').style.display=playing&&isTouch()?'block':'none';$('hud2').style.display=playing?'flex':'none';mode=playing?'play':'ui';resize()}
+const isTouch=()=>matchMedia('(pointer:coarse)').matches||innerWidth<760;
+$('bStart').onclick=()=>{$('cName').value=CH.name;buildCreator();show('creator');pvLoop()};
+$('bLvls').onclick=()=>{const l=$('lvlList');l.style.display=l.style.display==='none'?'block':'none';const done=store('xr_done')||[];
+  l.innerHTML='<p><small>Zum Üben einzelner Strecken. Der volle Durchlauf (7 Level) dauert ca. 30 Minuten.</small></p>'+LEVELS.map((L,i)=>`<div class="lvl${done[i]?' done':''}"><b>${i+1}</b><span style="flex:1">${L.emoji} ${esc(L.name)}</span><button data-go="${i}">Start</button></div>`).join('')};
+$('menu').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(!CH.name)CH.name='Fahrer';resetRun();gotoIntro(+b.dataset.go)}});
+$('cRand').onclick=()=>{CH.type=Math.floor(Math.random()*3);CH.col=Math.floor(Math.random()*COLS.length);CH.pat=Math.floor(Math.random()*4);CH.hat=Math.floor(Math.random()*5);CH.face=Math.floor(Math.random()*3);buildCreator()};
+$('cBack').onclick=()=>show('menu');
+$('cGo').onclick=()=>{CH.name=($('cName').value.trim()||'Fahrer').slice(0,14);store('xr_char',CH);resetRun();gotoIntro(0)};
+
+let curLvl=0;
+function gotoIntro(i){
+  curLvl=i;const L=LEVELS[i];
+  $('intro').innerHTML=`<div class="card" style="border-top:10px solid ${L.col}"><div style="color:${L.col};font-weight:800">Strecke ${i+1} von ${LEVELS.length}</div><h2>${L.emoji} ${esc(L.name)}</h2>
+  <div class="case"><b>Der Fall:</b> ${L.fall}</div><div class="info"><b>Das musst du wissen:</b><br>${L.info}</div><div class="fact">💡 ${L.fact}</div>
+  <div class="row"><button class="big" id="iGo">🏁 Zum Start</button><button class="alt" id="iMenu">Menü</button></div></div>`;
+  show('intro');$('iGo').onclick=()=>startLevel(i);$('iMenu').onclick=()=>show('menu');
+}
+
+/* ============ Spielwelt ============ */
+const GY=460,WH=540;let G=null,mode='ui',keys={l:0,r:0,j:0,i:0},jumpEdge=0,itemEdge=0;
+const cvs=$('cv'),ctx=cvs.getContext('2d');let dpr=1,SC=1,VW=900,VH=540,CW=900,CH_=540;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);const W=innerWidth,H=innerHeight;const port=H>W&&isTouch();const ctlH=(mode==='play'&&isTouch()&&port)?170:0;
+  CW=W;CH_=H-ctlH;cvs.width=CW*dpr;cvs.height=CH_*dpr;cvs.style.width=CW+'px';cvs.style.height=CH_+'px';SC=Math.min(CH_/WH,CW/720);VW=CW/SC;VH=CH_/SC;
+  $('ctl').style.top=ctlH?CH_+'px':'auto';$('ctl').style.height=ctlH?ctlH+'px':'auto';$('ctl').style.bottom=ctlH?'auto':'0';
+  document.querySelectorAll('#ctl .b').forEach(b=>{b.style.bottom=ctlH?'40px':'14px'})}
+addEventListener('resize',resize);
+
+function genWorld(i){
+  const rnd=mul32(i*977+31);const segs=[],plats=[],coins=[],boxes=[],ens=[];
+  const names=['#DIV/0!','#BEZUG!','#NAME?','#WERT!','#NV','#ZAHL!'];
+  segs.push({x:0,w:560});let x=560;const n=13+i*2;
+  for(let k=0;k<n;k++){
+    const gap=70+Math.floor(rnd()*(55+i*3));const w=320+Math.floor(rnd()*260);
+    // Münzen-Bogen über Lücke
+    for(let q=0;q<3;q++)coins.push({x:x+gap*(q+1)/4,y:GY-60-Math.sin((q+1)/4*Math.PI)*70,t:0});
+    x+=gap;const sg={x,w};segs.push(sg);
+    if(rnd()<.75){const pw=120+Math.floor(rnd()*70),px=x+50+rnd()*(w-pw-100);plats.push({x:px,y:GY-100,w:pw,h:14});
+      for(let q=0;q<3;q++)coins.push({x:px+pw*(q+.5)/3,y:GY-135,t:0});
+      if(rnd()<.35){const p2=px+rnd()*30;plats.push({x:p2,y:GY-200,w:100,h:14});coins.push({x:p2+50,y:GY-235,t:0})}
+      if(rnd()<.4)boxes.push({x:px+pw/2-17,y:GY-160,used:0});}
+    else if(rnd()<.5)boxes.push({x:x+w/2-17,y:GY-150,used:0});
+    for(let q=0;q<3;q++)coins.push({x:x+w*.3+q*40,y:GY-40,t:0});
+    if(w>=360&&rnd()<.5+i*.06)ens.push({x:x+w*.5,y:GY-36,w:56,h:36,dir:rnd()<.5?-1:1,min:x+30,max:x+w-30,name:names[Math.floor(rnd()*names.length)],alive:1,sp:45+i*5});
+    x+=w;
+  }
+  const gx=x+90;segs.push({x:x+90,w:700});
+  return{segs,plats,coins,boxes,ens,gateX:gx+500,worldW:gx+700};
+}
+function startLevel(i){
+  curLvl=i;const T=TYPES[CH.type];const W=genWorld(i);
+  G={i,...W,t:0,phase:'count',cd:3.9,hearts:T.hp,maxHp:T.hp,item:null,turbo:0,shield:0,jboost:0,inv:0,cn:0,stomps:0,place:0,fin:0,boxTaken:0,rocket:0,
+   p:{x:90,y:GY-T.h,vx:0,vy:0,w:T.w,h:T.h,onG:true,jumps:0,coy:0,dir:1,cp:90,anim:0},
+   riv:RIV.map((r,k)=>({...r,sp:236+i*3+r.d+(k*2),x:40+k*8,done:0,ft:(W.gateX-40)/(236+i*3+r.d+k*2)+ (0)}) ),camX:0,start:performance.now(),msg:'',msgT:0,tick:0};
+  show(null);beep(440,.1);
+}
+function toast(m,t){G.msg=m;G.msgT=t||1.6}
+function hurt(){
+  if(G.inv>0||G.shield>0||G.phase!=='run')return;
+  G.hearts--;G.inv=1.6;beep(140,.25,'sawtooth',.08);
+  if(G.hearts<=0){gameOver()}
+}
+function respawn(){const p=G.p;p.x=p.cp;p.y=GY-p.h-40;p.vx=0;p.vy=0;G.inv=1.6}
+function gameOver(){mode='ui';$('over').style.display='flex';$('overc').innerHTML=`<h2>💥 Keine Herzen mehr</h2><p>Die Strecke beginnt von vorn – deine Münzen und Zeit zählen neu.</p><button class="big" id="oRe">Nochmal</button> <button class="alt" id="oMe">Menü</button>`;
+  $('oRe').onclick=()=>{$('over').style.display='none';startLevel(G.i)};$('oMe').onclick=()=>{$('over').style.display='none';show('menu')}}
+$('bPause').onclick=()=>{if(mode!=='play')return;mode='ui';$('over').style.display='flex';$('overc').innerHTML=`<h2>⏸ Pause</h2><button class="big" id="oGo">Weiter</button> <button class="alt" id="oMe">Menü</button>`;
+  $('oGo').onclick=()=>{$('over').style.display='none';mode='play'};$('oMe').onclick=()=>{$('over').style.display='none';show('menu')}};
+
+function useItem(){
+  if(!G.item||G.phase!=='run')return;
+  if(G.item==='turbo'){G.turbo=3;toast('🚀 Turbo!')}
+  if(G.item==='schild'){G.shield=6;toast('🛡️ Schild!')}
+  if(G.item==='sprung'){G.jboost=8;toast('🦘 Mega-Sprung!')}
+  G.item=null;beep(880,.15,'triangle',.07);
+}
+function update(dt){
+  const g=G,p=g.p,T=TYPES[CH.type];
+  g.tick+=dt;
+  if(g.msgT>0)g.msgT-=dt;
+  if(g.phase==='count'){
+    g.cd-=dt;if(g.jumpHeldAt===undefined)g.jumpHeldAt=0;
+    if(keys.j&&g.cd<.8&&g.cd>0)g.rocket=1;
+    if(g.cd<=0){g.phase='run';g.t=0;if(g.rocket){g.turbo=1.6;toast('🚀 Raketenstart!')}else toast('LOS!')}
+    jumpEdge=0;return;
+  }
+  if(g.phase==='gate'){g.gt-=dt;if(g.gt<=0){g.phase='done';openTasks()}return}
+  g.t+=dt;S.playMs+=dt*1000;
+  if(g.inv>0)g.inv-=dt;if(g.turbo>0)g.turbo-=dt;if(g.shield>0)g.shield-=dt;if(g.jboost>0)g.jboost-=dt;
+  // Rivalen
+  for(const r of g.riv){if(!r.done){r.x+=r.sp*dt*(1+.05*Math.sin(g.t*.7+r.d));if(r.x>=g.gateX){r.done=1;r.ft=g.t}}}
+  // Steuerung
+  const sp=T.spd*(g.turbo>0?1.55:1);
+  const dirIn=(keys.r?1:0)-(keys.l?1:0);
+  const target=dirIn?dirIn*sp:(dirIn===0&&!keys.l&&!keys.r?sp*.0:0);
+  p.vx+=(target-p.vx)*Math.min(1,dt*10);
+  if(dirIn)p.dir=dirIn;
+  p.coy=p.onG?.1:p.coy-dt;
+  if(jumpEdge){jumpEdge=0;
+    if(p.coy>0||p.jumps<2&&!p.onG){if(!(p.coy>0)){p.jumps=2}else p.jumps=1;p.vy=-T.jmp*(g.jboost>0?1.35:1);p.onG=false;p.coy=0;beep(520,.08,'square',.04)}}
+  if(!keys.j&&p.vy<-200)p.vy+=2600*dt;
+  if(itemEdge){itemEdge=0;useItem()}
+  const prevB=p.y+p.h;
+  p.vy+=1800*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.x=Math.max(10,p.x);
+  p.onG=false;
+  if(p.vy>=0){
+    const solids=g.segs.map(s=>({x:s.x,y:GY,w:s.w})).concat(g.plats);
+    for(const s of solids){if(p.x+p.w/2>s.x&&p.x-p.w/2<s.x+s.w&&prevB<=s.y+3&&p.y+p.h>=s.y){p.y=s.y-p.h;p.vy=0;p.onG=true;p.jumps=0;break}}
+  }
+  if(p.onG){for(const s of g.segs)if(p.y+p.h>=GY-1&&p.x>s.x+30&&p.x<s.x+s.w-30&&p.x>p.cp+200)p.cp=s.x+40}
+  if(p.y>WH+120){G.hearts--;beep(140,.3,'sawtooth',.08);if(G.hearts<=0){gameOver();return}respawn();toast('Zurück zum Checkpoint')}
+  p.anim+=dt*Math.abs(p.vx)/250;
+  // Münzen
+  for(const c of g.coins){if(!c.t&&Math.abs(c.x-p.x)<p.w/2+14&&Math.abs(c.y-(p.y+p.h/2))<p.h/2+14){c.t=1;g.cn++;S.score+=10;beep(990+(g.cn%5)*60,.06,'triangle',.05)}}
+  // Boxen
+  for(const b of g.boxes){if(!b.used&&p.x+p.w/2>b.x&&p.x-p.w/2<b.x+34&&p.y<b.y+34&&p.y+p.h>b.y){b.used=1;if(!g.item){g.item=['turbo','schild','sprung'][Math.floor(Math.random()*3)];toast('Item: '+({turbo:'🚀 Turbo',schild:'🛡️ Schild',sprung:'🦘 Mega-Sprung'})[g.item]+' (Item-Taste)');}else S.score+=5;beep(740,.12,'triangle',.06)}}
+  // Gegner
+  for(const e of g.ens){if(!e.alive)continue;e.x+=e.dir*e.sp*dt;if(e.x<e.min||e.x>e.max)e.dir*=-1;
+    if(Math.abs(e.x-p.x)<(e.w+p.w)/2-6&&p.y+p.h>e.y&&p.y<e.y+e.h){
+      if(p.vy>50&&prevB<=e.y+14||g.shield>0||g.turbo>0){e.alive=0;p.vy=-420;g.stomps++;S.score+=25;beep(300,.1,'square',.06)}else hurt()}}
+  // Tor
+  if(p.x>=g.gateX&&g.phase==='run'){
+    g.phase='gate';g.gt=1.4;g.fin=g.t;g.place=1+g.riv.filter(r=>r.done||r.ft<g.t&&r.x>=g.gateX).length;
+    toast('🏁 Platz '+g.place+' von 4!',3);beep(660,.3,'triangle',.07);
+  }
+}
+
+/* ============ Zeichnen ============ */
+function draw(){
+  const g=G;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const L=LEVELS[g.i];
+  const gr=ctx.createLinearGradient(0,0,0,CH_);gr.addColorStop(0,L.sky[0]);gr.addColorStop(1,L.sky[1]);ctx.fillStyle=gr;ctx.fillRect(0,0,CW,CH_);
+  ctx.scale(SC,SC);const ty=VH-WH;ctx.translate(0,ty);
+  const camX=clamp(g.p.x-VW*.3,0,Math.max(0,g.worldW-VW));g.camX=camX;
+  // Raster-Hintergrund (Parallax)
+  ctx.strokeStyle='rgba(0,0,0,.07)';ctx.lineWidth=1;const px=-(camX*.5)%80;
+  ctx.beginPath();for(let x=px;x<VW;x+=80){ctx.moveTo(x,-ty);ctx.lineTo(x,WH)}for(let y=GY%40-ty%40-40;y<WH;y+=40){ctx.moveTo(0,y);ctx.lineTo(VW,y)}ctx.stroke();
+  // Spaltenköpfe
+  ctx.fillStyle='#217346';ctx.fillRect(0,-ty,VW,22);ctx.fillStyle='#fff';ctx.font='bold 13px Segoe UI,Arial';ctx.textAlign='center';
+  for(let c=Math.floor(camX/160);c*160<camX+VW+160;c++){const x=c*160-camX;ctx.fillText(numCol(c%26+1),x+80,-ty+16);ctx.fillRect(x,-ty,1,22)}
+  ctx.translate(-camX,0);
+  // Boden
+  for(const s of g.segs){if(s.x>camX+VW||s.x+s.w<camX)continue;
+    ctx.fillStyle='#e9f3ec';ctx.fillRect(s.x,GY,s.w,WH+200);ctx.fillStyle=L.col;ctx.fillRect(s.x,GY,s.w,10);
+    ctx.strokeStyle='rgba(0,0,0,.15)';ctx.beginPath();for(let x=Math.ceil(s.x/70)*70;x<s.x+s.w;x+=70){ctx.moveTo(x,GY+10);ctx.lineTo(x,GY+200)}ctx.moveTo(s.x,GY+60);ctx.lineTo(s.x+s.w,GY+60);ctx.stroke()}
+  for(const p of g.plats){ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.fillStyle=L.col;ctx.fillRect(p.x,p.y,p.w,5);ctx.strokeStyle='#555';ctx.strokeRect(p.x,p.y,p.w,p.h)}
+  // Boxen
+  for(const b of g.boxes){ctx.fillStyle=b.used?'#bbb':'#ffc400';ctx.fillRect(b.x,b.y+Math.sin(g.tick*3)*(b.used?0:3),34,34);ctx.strokeStyle='#7a5b00';ctx.lineWidth=3;ctx.strokeRect(b.x,b.y+Math.sin(g.tick*3)*(b.used?0:3),34,34);ctx.fillStyle='#fff';ctx.font='bold 24px Segoe UI';ctx.textAlign='center';ctx.fillText('?',b.x+17,b.y+27+Math.sin(g.tick*3)*(b.used?0:3))}
+  // Münzen
+  for(const c of g.coins){if(c.t||c.x<camX-30||c.x>camX+VW+30)continue;const sw=Math.abs(Math.cos(g.tick*4+c.x));ctx.fillStyle='#ffc400';ctx.beginPath();ctx.ellipse(c.x,c.y,11*sw+2,11,0,0,7);ctx.fill();ctx.strokeStyle='#8a6500';ctx.lineWidth=2;ctx.stroke()}
+  // Gegner
+  for(const e of g.ens){if(!e.alive||e.x<camX-80||e.x>camX+VW+80)continue;ctx.fillStyle='#c0392b';ctx.beginPath();ctx.roundRect(e.x-e.w/2,e.y,e.w,e.h,8);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 12px Consolas,monospace';ctx.textAlign='center';ctx.fillText(e.name,e.x,e.y+22)}
+  // Tor
+  const gx=g.gateX;ctx.fillStyle='#217346';ctx.fillRect(gx-40,GY-170,80,170);ctx.fillStyle='#fff';ctx.fillRect(gx-30,GY-160,60,150);ctx.fillStyle='#217346';ctx.font='bold 60px Segoe UI';ctx.textAlign='center';ctx.fillText('=',gx,GY-80);ctx.font='bold 13px Segoe UI';ctx.fillText('AUFGABE',gx,GY-30);
+  // Ziellinie
+  for(let k=0;k<8;k++){ctx.fillStyle=k%2?'#fff':'#111';ctx.fillRect(gx-150,GY-k*16-16,12,16);ctx.fillStyle=k%2?'#111':'#fff';ctx.fillRect(gx-138,GY-k*16-16,12,16)}
+  // Rivalen
+  for(const r of g.riv){const rx=r.x,onseg=g.segs.some(s=>rx>s.x&&rx<s.x+s.w);const hop=onseg?Math.abs(Math.sin(g.tick*2+r.d))*(Math.sin(g.tick*2+r.d)>.97?30:0):55;drawChar(ctx,r.cfg,rx,GY-(onseg?0:0)-hop+(onseg?0:0),1,g.tick+r.d,1)}
+  // Spieler
+  const p=g.p;if(!(g.inv>0&&Math.floor(g.tick*12)%2)){
+    if(g.shield>0){ctx.fillStyle='rgba(80,180,255,.3)';ctx.beginPath();ctx.arc(p.x,p.y+p.h/2,p.h*.8,0,7);ctx.fill()}
+    if(g.turbo>0){ctx.fillStyle='rgba(255,140,0,.7)';for(let k=1;k<5;k++){ctx.beginPath();ctx.arc(p.x-p.dir*(20+k*14),p.y+p.h-8,10-k*1.5,0,7);ctx.fill()}}
+    drawChar(ctx,CH,p.x,p.y+p.h,1,p.anim,p.dir,!p.onG);
+    ctx.fillStyle='#000';ctx.font='bold 12px Segoe UI';ctx.textAlign='center';ctx.fillText(CH.name,p.x,p.y-8)}
+  // HUD
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const hs=Math.max(1,Math.min(1.3,innerWidth/700));ctx.font=`bold ${16*hs}px Segoe UI`;ctx.textAlign='left';
+  ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,26*hs-4,210*hs,76*hs);
+  ctx.fillStyle='#fff';ctx.fillText('❤'.repeat(Math.max(0,g.hearts)),8,26*hs+16*hs);
+  ctx.fillText('🪙 '+g.cn+'   ⭐ '+S.score,8,26*hs+38*hs);
+  ctx.fillText('Level '+(g.i+1)+' · '+Math.floor(S.playMs/60000)+':'+String(Math.floor(S.playMs/1000)%60).padStart(2,'0'),8,26*hs+60*hs);
+  // Item-Slot
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.fillRect(CW-64*hs,32*hs,54*hs,54*hs);ctx.strokeStyle='#217346';ctx.lineWidth=3;ctx.strokeRect(CW-64*hs,32*hs,54*hs,54*hs);
+  ctx.font=`${30*hs}px Segoe UI`;ctx.textAlign='center';ctx.fillStyle='#000';ctx.fillText(g.item?({turbo:'🚀',schild:'🛡️',sprung:'🦘'})[g.item]:'',CW-37*hs,70*hs);
+  // Rennbalken
+  const bw=Math.min(CW-300*hs,420),bx0=(CW-bw)/2+30,by0=44*hs;
+  if(bw>120){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(bx0-12,by0-14,bw+24,28);ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(bx0,by0);ctx.lineTo(bx0+bw,by0);ctx.stroke();
+    ctx.font='bold 11px Segoe UI';ctx.textAlign='center';
+    for(const r of g.riv){ctx.fillStyle=COLS[r.cfg.col];ctx.beginPath();ctx.arc(bx0+bw*clamp(r.x/g.gateX,0,1),by0,7,0,7);ctx.fill()}
+    ctx.fillStyle=COLS[CH.col];ctx.beginPath();ctx.arc(bx0+bw*clamp(g.p.x/g.gateX,0,1),by0,9,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    const pl=g.phase==='run'||g.phase==='count'?1+g.riv.filter(r=>r.x>g.p.x).length:g.place;ctx.fillStyle='#fff';ctx.font=`bold ${16*hs}px Segoe UI`;ctx.fillText('Platz '+pl+'/4',bx0+bw/2,by0+30*hs)}
+  // Countdown / Nachricht
+  ctx.textAlign='center';
+  if(g.phase==='count'){const n=Math.ceil(g.cd-.9);ctx.font=`900 ${110*hs}px Segoe UI`;ctx.fillStyle=n>0?'#fff':'#ffc400';ctx.strokeStyle='#000';ctx.lineWidth=8;const tx=n>0?String(n):'LOS!';
+    if(g.cd>0.0){ctx.strokeText(g.cd<.9?'LOS!':String(Math.max(1,n)),CW/2,CH_/2);ctx.fillText(g.cd<.9?'LOS!':String(Math.max(1,n)),CW/2,CH_/2)}
+    ctx.font=`bold ${16*hs}px Segoe UI`;ctx.fillStyle='#fff';ctx.fillText('Tipp: Sprung kurz vor „LOS!“ halten = Raketenstart 🚀',CW/2,CH_/2+40*hs)}
+  if(g.msgT>0){ctx.font=`900 ${34*hs}px Segoe UI`;ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=6;ctx.strokeText(g.msg,CW/2,CH_*.3);ctx.fillText(g.msg,CW/2,CH_*.3)}
+}
+let last=0;
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.033,(t-last)/1000||0);last=t;
+  if(G&&mode==='play'){update(dt);if(mode==='play')draw()}
+  else if(G&&mode==='ui'&&!document.querySelector('.screen.on'))draw()}
+requestAnimationFrame(loop);
+
+/* ============ Eingabe ============ */
+const KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'j',w:'j',W:'j',' ':'j',e:'i',E:'i',Shift:'i',Enter:'i'};
+addEventListener('keydown',e=>{if(mode!=='play')return;const k=KM[e.key];if(!k)return;e.preventDefault();if(k==='j'&&!keys.j)jumpEdge=1;if(k==='i'&&!keys.i)itemEdge=1;keys[k]=1});
+addEventListener('keyup',e=>{const k=KM[e.key];if(k)keys[k]=0});
+function hold(id,k){const b=$(id);const dn=e=>{e.preventDefault();b.classList.add('p');if(k==='j'&&!keys.j)jumpEdge=1;if(k==='i')itemEdge=1;keys[k]=1};const up=e=>{e.preventDefault();b.classList.remove('p');keys[k]=0};
+  b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);b.addEventListener('contextmenu',e=>e.preventDefault())}
+hold('bL','l');hold('bR','r');hold('bJ','j');hold('bI','i');
+addEventListener('gesturestart',e=>e.preventDefault());
+
+/* ============ Aufgabenfenster ============ */
+let TK=null;// aktuelle Aufgaben-Sitzung
+function openTasks(){mode='ui';TK={idx:0,pts:0};showTask()}
+function showTask(){
+  const L=LEVELS[curLvl],t=L.tasks[TK.idx];TK.t=t;TK.hint=0;TK.wrong=0;TK.wait=0;TK.done=false;
+  if(t.type==='f')renderFormulaTask();else renderChartTask();
+  show('task');
+}
+function hintHTML(){return`<div id="hbox">${TK.t.hints.slice(0,TK.hint).map((h,i)=>`<div class="hint"><b>Hilfe ${i+1}:</b> ${h}</div>`).join('')}</div>
+ <div id="hask"></div><div class="row"><button class="alt" id="bHelp">💡 Hilfe anfordern</button><span id="hinfo" style="font-size:13px;color:#666"></span></div>`}
+function hintLogic(){
+  const b=$('bHelp');
+  b.onclick=()=>{
+    if(TK.wait>0)return;
+    if(TK.hint>=TK.t.hints.length){$('hinfo').textContent='Alle Hilfen sind genutzt.';return}
+    $('hask').innerHTML=`<div class="hint">Hilfe ${TK.hint+1} von ${TK.t.hints.length} kostet 10 Punkte und kommt nach kurzer Wartezeit. <button id="hYes">Annehmen</button> <button class="alt" id="hNo">Lieber selbst</button></div>`;
+    $('hYes').onclick=()=>{$('hask').innerHTML='';TK.wait=6+TK.hint*5;b.disabled=true;const iv=setInterval(()=>{TK.wait--;if(TK.wait>0){$('hinfo').textContent='Hilfe kommt in '+TK.wait+' s …'}else{clearInterval(iv);TK.hint++;TK.hpen=(TK.hpen||0)+10;S.score=Math.max(0,S.score-10);$('hbox').innerHTML=TK.t.hints.slice(0,TK.hint).map((h,i)=>`<div class="hint"><b>Hilfe ${i+1}:</b> ${h}</div>`).join('');$('hinfo').textContent='';b.disabled=false}},1000);$('hinfo').textContent='Hilfe kommt in '+TK.wait+' s …'};
+    $('hNo').onclick=()=>{$('hask').innerHTML=''};
+  };
+}
+function taskHead(){const L=LEVELS[curLvl];return`<div class="card" style="border-top:10px solid ${L.col}"><div style="color:${L.col};font-weight:800">${L.emoji} Strecke ${curLvl+1} · Aufgabe ${TK.idx+1} von ${L.tasks.length}</div><h2>${esc(TK.t.title)}</h2><p>${TK.t.text}</p>`}
+function finishTask(){
+  TK.done=true;const gain=Math.max(30,100-5*TK.wrong);S.score+=gain;TK.pts+=gain;beep(880,.2,'triangle',.07);setTimeout(()=>beep(1175,.25,'triangle',.07),150);
+  const last=TK.idx>=LEVELS[curLvl].tasks.length-1;
+  $('tmsg').className='msg good';$('tmsg').innerHTML=`✅ Richtig! +${gain} Punkte`;
+  const nb=document.createElement('button');nb.className='big';nb.textContent=last?'Zum Ergebnis ▶':'Nächste Aufgabe ▶';nb.onclick=()=>{if(last)levelResult();else{TK.idx++;showTask()}};
+  $('tbtn').appendChild(nb);$('bCheck').disabled=true;
+}
+/* --- Formel-Aufgabe --- */
+function renderFormulaTask(){
+  const t=TK.t;TK.user={};TK.sel=null;
+  const edCells=[];t.groups.forEach(g=>{edCells.push(g.cell,...(g.fill||[]))});TK.ed=edCells;
+  let h=taskHead()+`<div class="fbar"><span class="cn" id="fcell">–</span><span class="fx">fx</span><input type="text" id="fin" placeholder="Orange Zelle anklicken, dann Formel eingeben …" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="fok">✓</button></div>
+  <div class="wrapx"><table class="sheet" id="sh"></table></div><div class="msg" id="tmsg"></div>
+  <div class="row" id="tbtn"><button class="alt" id="bFill">Ausfüllkästchen ⬇➡</button><button id="bCheck">Prüfen</button></div>${hintHTML()}</div>`;
+  $('task').innerHTML=h;
+  renderSheet();hintLogic();
+  const sel=k=>{TK.sel=k;$('fcell').textContent=k;const r=TK.user[k];$('fin').value=r===undefined?'':String(r).replace('.',',');renderSheet();$('fin').focus()};
+  $('sh').onclick=e=>{const td=e.target.closest('td[data-k]');if(td&&TK.ed.includes(td.dataset.k))sel(td.dataset.k)};
+  const commit=()=>{if(!TK.sel)return;let v=$('fin').value.trim().replace(/[“”„]/g,'"');if(v==='')delete TK.user[TK.sel];else if(v[0]==='=')TK.user[TK.sel]=v;else if(/^-?\d+(,\d+)?$/.test(v))TK.user[TK.sel]=parseFloat(v.replace(',','.'));else TK.user[TK.sel]=v;renderSheet();TK.chk=null};
+  $('fok').onclick=commit;$('fin').onkeydown=e=>{if(e.key==='Enter'){commit()}};
+  $('bFill').onclick=()=>{commit();if(!TK.sel){$('tmsg').className='msg bad';$('tmsg').textContent='Wähle zuerst die orange Zelle mit deiner Formel.';return}
+    const g=t.groups.find(g=>g.cell===TK.sel||(g.fill||[]).includes(TK.sel));const src=g&&g.cell;
+    if(!g||TK.sel!==g.cell){$('tmsg').className='msg bad';$('tmsg').textContent='Das Ausfüllen startet in der obersten bzw. linken orangen Zelle.';return}
+    const f=TK.user[src];if(!(typeof f==='string'&&f[0]==='=')){$('tmsg').className='msg bad';$('tmsg').textContent='Erst eine Formel in '+src+' eingeben.';return}
+    const [c0,r0]=splitRef(src);(g.fill||[]).forEach(k=>{const [c,r]=splitRef(k);TK.user[k]=shiftF(f,r-r0,c-c0)});
+    $('tmsg').className='msg';$('tmsg').textContent='Formel wurde ausgefüllt.';renderSheet();beep(600,.08)};
+  $('bCheck').onclick=()=>{commit();checkFormula()};
+}
+function renderSheet(){
+  const t=TK.t,cells={...t.data,...TK.user};const sh=mkSheet(cells);
+  let h='<tr><th></th>'+Array.from({length:t.cols},(_,i)=>'<th>'+numCol(i+1)+'</th>').join('')+'</tr>';
+  for(let r=1;r<=t.rows;r++){h+='<tr><th>'+r+'</th>';for(let c=1;c<=t.cols;c++){const k=numCol(c)+r,v=sh.val(k);const ed=TK.ed.includes(k);let f=t.fmt[numCol(c)];if(t.pctCells&&t.pctCells.includes(k))f='pct';
+      const cls=[(typeof v==='number')?'num':'',ed?'ed':'',TK.sel===k?'sel':'',v&&v.err?'err':'',r===1?'hd':'',TK.bad&&TK.bad.includes(k)?'bad':'',TK.good&&TK.good.includes(k)?'ok':''].join(' ');
+      h+=`<td class="${cls}" data-k="${k}">${esc(r===1&&typeof v==='string'?v:fmtVal(v,r===1?null:f))}</td>`}h+='</tr>'}
+  $('sh').innerHTML=h;
+}
+function checkFormula(){
+  const t=TK.t,res=[];let ok=true;TK.bad=[];TK.good=[];
+  const solCells={...t.data};t.groups.forEach(g=>{solCells[g.cell]=g.sol;const [c0,r0]=splitRef(g.cell);(g.fill||[]).forEach(k=>{const [c,r]=splitRef(k);solCells[k]=shiftF(g.sol,r-r0,c-c0)})});
+  const sE=mkSheet(solCells),sU=mkSheet({...t.data,...TK.user});
+  for(const g of t.groups){
+    const all=[g.cell,...(g.fill||[])];
+    for(const k of all){
+      const raw=TK.user[k];
+      if(!(typeof raw==='string'&&raw[0]==='=')){ok=false;TK.bad.push(k);res.push(k+': Hier fehlt eine Formel.');continue}
+      if(k===g.cell&&g.must&&!g.must.test(raw.toUpperCase().replace(/\s/g,''))){ok=false;TK.bad.push(k);res.push(g.mustMsg||k+': Die Formel nutzt nicht das Gesuchte.');continue}
+      const a=sU.val(k),b=sE.val(k);
+      if(!sameVal(a,b)){ok=false;TK.bad.push(k);res.push(k+': Ergebnis stimmt nicht'+(a&&a.err?' (Fehlerwert '+a.err+').':' (angezeigt: '+fmtVal(a)+').'))}
+      else TK.good.push(k);
+    }
+  }
+  renderSheet();
+  if(ok){TK.bad=[];renderSheet();finishTask();return}
+  TK.wrong++;beep(180,.2,'sawtooth',.06);
+  const tm=$('tmsg');tm.className='msg bad';tm.innerHTML='Noch nicht ganz:<br>'+res.slice(0,5).map(esc).join('<br>');
+}
+/* --- Diagramm-Aufgabe --- */
+const CT=[['bar','📊 Säulen'],['line','📈 Linie'],['pie','🥧 Kreis']];
+function parseRange(s){const m=/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(s.toUpperCase().replace(/[\s$]/g,''));if(!m)return null;return{c1:colNum(m[1]),r1:+m[2],c2:colNum(m[3]),r2:+m[4]}}
+function chartData(t,rangeStr){
+  const r=parseRange(rangeStr);if(!r||r.c2<=r.c1||r.r2<=r.r1)return null;
+  const v=(c,rr)=>t.data[numCol(c)+rr];const cats=[],series=[];
+  for(let rr=r.r1+1;rr<=r.r2;rr++)cats.push(String(v(r.c1,rr)??''));
+  for(let c=r.c1+1;c<=r.c2;c++){const vals=[];for(let rr=r.r1+1;rr<=r.r2;rr++){const x=v(c,rr);vals.push(typeof x==='number'?x:0)}series.push({name:String(v(c,r.r1)??''),vals})}
+  return{cats,series};
+}
+const PAL=['#217346','#e0a800','#2f6fd6','#c0392b'];
+function drawChart(c,W,H,type,data,title,legend){
+  c.clearRect(0,0,W,H);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#000';c.font='bold 15px Segoe UI';c.textAlign='center';
+  if(title)c.fillText(title,W/2,20);
+  if(!data){c.font='14px Segoe UI';c.fillStyle='#777';c.fillText('Datenbereich ungültig (Beispiel: A1:B5)',W/2,H/2);return}
+  let top=title?34:12;
+  if(legend&&type!=='pie'){c.font='12px Segoe UI';let lx=W/2-data.series.length*40;data.series.forEach((s,i)=>{c.fillStyle=PAL[i%4];c.fillRect(lx,top,12,12);c.fillStyle='#000';c.textAlign='left';c.fillText(s.name,lx+16,top+11);lx+=80});top+=20}
+  if(type==='pie'){const s=data.series[0],tot=s.vals.reduce((a,b)=>a+Math.max(0,b),0)||1;const cx=W*.38,cy=(H+top)/2,rad=Math.min(W*.3,(H-top)/2-8);let a0=-Math.PI/2;
+    s.vals.forEach((v,i)=>{const a=v/tot*Math.PI*2;c.fillStyle=PAL[i%4];c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,rad,a0,a0+a);c.fill();a0+=a});
+    c.font='12px Segoe UI';c.textAlign='left';data.cats.forEach((n,i)=>{c.fillStyle=PAL[i%4];c.fillRect(W*.7,top+20+i*20,12,12);c.fillStyle='#000';c.fillText(n,W*.7+18,top+31+i*20)});return}
+  const L=40,B=H-24,R=W-10;const max=Math.max(1,...data.series.flatMap(s=>s.vals))*1.1;
+  c.strokeStyle='#bbb';c.fillStyle='#444';c.font='11px Segoe UI';c.textAlign='right';
+  for(let i=0;i<=4;i++){const y=B-(B-top)*i/4;c.beginPath();c.moveTo(L,y);c.lineTo(R,y);c.stroke();c.fillText(Math.round(max*i/4).toLocaleString('de-DE'),L-4,y+4)}
+  const n=data.cats.length,sw=(R-L)/n;c.textAlign='center';data.cats.forEach((x,i)=>c.fillText(x,L+sw*(i+.5),H-8));
+  if(type==='bar'){const k=data.series.length,bw=sw*.7/k;data.series.forEach((s,j)=>{c.fillStyle=PAL[j%4];s.vals.forEach((v,i)=>{const h=(B-top)*v/max;c.fillRect(L+sw*i+sw*.15+bw*j,B-h,bw,h)})})}
+  else{data.series.forEach((s,j)=>{c.strokeStyle=PAL[j%4];c.lineWidth=3;c.beginPath();s.vals.forEach((v,i)=>{const x=L+sw*(i+.5),y=B-(B-top)*v/max;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();c.fillStyle=PAL[j%4];s.vals.forEach((v,i)=>{c.beginPath();c.arc(L+sw*(i+.5),B-(B-top)*v/max,4,0,7);c.fill()})})}
+}
+function renderChartTask(){
+  const t=TK.t;TK.ct='';TK.cr='';TK.ctitle='';TK.cleg=false;TK.ed=[];TK.user={};TK.sel=null;
+  let h=taskHead()+`<div class="tbl2"><div><div class="wrapx"><table class="sheet" id="sh"></table></div></div><div><canvas id="chv" width="360" height="230" style="width:100%;max-width:360px;border:1px solid #9aa8a0;border-radius:6px;background:#fff"></canvas></div></div>
+  <b>Diagrammtyp</b><div class="chartopt">${CT.map(c=>`<button class="opt" data-ct="${c[0]}">${c[1]}</button>`).join('')}</div>
+  <div class="tbl2"><div><b>Datenbereich</b><input type="text" id="cr" placeholder="z. B. A1:B5" autocomplete="off" autocapitalize="characters"></div><div><b>Diagrammtitel</b><input type="text" id="ctt" placeholder="Titel eingeben" maxlength="40"></div></div>
+  <label style="display:block;margin:8px 0"><input type="checkbox" id="cleg"> Legende anzeigen</label><div class="msg" id="tmsg"></div>
+  <div class="row" id="tbtn"><button id="bCheck">Prüfen</button></div>${hintHTML()}</div>`;
+  $('task').innerHTML=h;renderSheet();hintLogic();
+  const upd=()=>{TK.cr=$('cr').value.trim().toUpperCase();TK.ctitle=$('ctt').value.trim();TK.cleg=$('cleg').checked;drawChart($('chv').getContext('2d'),360,230,TK.ct||'bar',TK.ct?chartData(t,TK.cr):null,TK.ctitle,TK.cleg);
+    if(!TK.ct){const c=$('chv').getContext('2d');c.font='14px Segoe UI';c.fillStyle='#777';c.textAlign='center';c.fillText('Wähle einen Diagrammtyp',180,120)}
+    // Bereich in Tabelle markieren
+    const r=parseRange(TK.cr);document.querySelectorAll('#sh td[data-k]').forEach(td=>{const [c,rr]=splitRef(td.dataset.k);td.classList.toggle('sel',!!r&&c>=r.c1&&c<=r.c2&&rr>=r.r1&&rr<=r.r2)})};
+  $('task').querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{TK.ct=b.dataset.ct;$('task').querySelectorAll('[data-ct]').forEach(x=>x.classList.toggle('sel',x===b));upd()});
+  ['cr','ctt'].forEach(i=>$(i).oninput=upd);$('cleg').onchange=upd;upd();
+  $('bCheck').onclick=()=>{
+    upd();const e=t.exp,res=[];
+    if(!TK.ct)res.push('Wähle einen Diagrammtyp.');else if(TK.ct!==e.type)res.push('Der Diagrammtyp passt nicht zur Aussage.');
+    const a=parseRange(TK.cr),b=parseRange(e.range);
+    if(!a)res.push('Der Datenbereich ist ungültig.');else if(!(a.c1===b.c1&&a.r1===b.r1&&a.c2===b.c2&&a.r2===b.r2))res.push('Der Datenbereich stimmt nicht: Es fehlen Daten oder es sind zu viele (Überschriften nicht vergessen).');
+    if(TK.ctitle.length<3)res.push('Gib dem Diagramm einen aussagekräftigen Titel.');
+    if(e.legend&&!TK.cleg)res.push('Bei mehreren Datenreihen braucht das Diagramm eine Legende.');
+    if(!res.length){finishTask();return}
+    TK.wrong++;beep(180,.2,'sawtooth',.06);$('tmsg').className='msg bad';$('tmsg').innerHTML='Noch nicht ganz:<br>'+res.map(esc).join('<br>');
+  };
+}
+
+/* ============ Ergebnis ============ */
+function levelResult(){
+  const g=G,L=LEVELS[curLvl];const place=g.place||4;const bonus=PL_PTS[place-1];S.score+=bonus;
+  // Rivalen-Punkte nach Zielzeit
+  const times=g.riv.map((r,k)=>({k,t:r.done?r.ft:(g.gateX/r.sp)}));times.push({k:-1,t:g.fin||999});times.sort((a,b)=>a.t-b.t);
+  times.forEach((x,i)=>{if(x.k>=0)S.rival[x.k]+=PL_PTS[i]});
+  const done=store('xr_done')||[];done[curLvl]=1;store('xr_done',done);S.lv[curLvl]={place,bonus,coins:g.cn};
+  const nxt=curLvl+1<LEVELS.length;
+  $('end').innerHTML=`<div class="card" style="text-align:center"><h2>🏁 Strecke ${curLvl+1} geschafft!</h2><canvas id="rc" width="200" height="160"></canvas>
+  <p style="font-size:20px"><b>Platz ${place} von 4</b> · +${bonus} Punkte Platzierung<br>🪙 ${g.cn} Münzen · Aufgaben +${TK.pts} Punkte</p>
+  <p><b>Gesamtpunkte: ${S.score}</b></p>
+  <div class="row" style="justify-content:center"><button class="big" id="rNext">${nxt?'Nächste Strecke ▶':'Zur Siegerehrung 🏆'}</button><button class="alt" id="rRe">Strecke wiederholen</button><button class="alt" id="rMe">Menü</button></div></div>`;
+  show('end');const c=$('rc').getContext('2d');drawChar(c,CH,100,150,2.8,0,1,true);
+  $('rNext').onclick=()=>nxt?gotoIntro(curLvl+1):podium();$('rRe').onclick=()=>startLevel(curLvl);$('rMe').onclick=()=>show('menu');
+}
+function podium(){
+  const all=[{n:CH.name,s:S.score,cfg:CH,me:1},...RIV.map((r,k)=>({n:r.n,s:S.rival[k]+Math.round(S.score*0)+(k+1)*0,cfg:r.cfg}))];
+  // Rivalen: Rennpunkte plus Basis, damit Vergleich fair ist (Spieler enthält Aufgaben- und Münzpunkte)
+  all.forEach(a=>{if(!a.me)a.s+=LEVELS.length*95+LEVELS.length*20});
+  all.sort((a,b)=>b.s-a.s);const rank=all.findIndex(a=>a.me)+1;
+  const stars=rank===1?3:rank===2?2:1;const mins=Math.max(1,Math.round(S.playMs/60000));
+  $('end').innerHTML=`<div class="card" style="text-align:center"><h2>🏆 Siegerehrung</h2><div class="pod" id="pod"></div>
+  <p style="font-size:22px"><b>${esc(CH.name)}: Platz ${rank}</b> ${'⭐'.repeat(stars)}<br>${S.score} Punkte · Spielzeit ca. ${mins} Minuten</p>
+  <p>Gelernt: Formeln mit Zellbezügen · SUMME, MITTELWERT, MAX, MIN · WENN · absolute Bezüge · Ausfüllkästchen · Diagrammtypen.</p>
+  <div class="row" style="justify-content:center"><button class="big" id="pAgain">Nochmal spielen</button></div></div>`;
+  show('end');
+  const order=[all[1],all[0],all[2]],hs=[130,170,100],cs=['#a8b0b5','#e0a800','#b87333'];
+  $('pod').innerHTML=order.map((a,i)=>`<div style="height:${hs[i]+90}px;background:${cs[i]}"><canvas width="110" height="100" data-pi="${i}" style="width:100%"></canvas><br>${esc(a.n)}<br>${a.s}</div>`).join('');
+  document.querySelectorAll('[data-pi]').forEach(cv=>{const a=order[+cv.dataset.pi];drawChar(cv.getContext('2d'),a.cfg,55,96,1.5,0,1,true)});
+  $('pAgain').onclick=()=>show('menu');
+}
+window.__xr={get G(){return G},get TK(){return TK},get S(){return S},startLevel,openTasks,levelResult,podium,gotoIntro,LEVELS,CH,get mode(){return mode}};
+resize();
+</script>
+</body>
+</html>

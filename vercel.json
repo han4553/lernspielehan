@@ -139,6 +139,14 @@
     {
       "source": "/ss",
       "destination": "/safespot/"
+    },
+    {
+      "source": "/excel-runner",
+      "destination": "/excel-runner/Excel_Runner.html"
+    },
+    {
+      "source": "/excel-runner/",
+      "destination": "/excel-runner/Excel_Runner.html"
     }
   ],
   "redirects": [
