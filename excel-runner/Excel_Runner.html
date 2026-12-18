@@ -416,7 +416,7 @@ function genWorld(i){
       if(rnd()<.4)boxes.push({x:px+pw/2-17,y:GY-160,used:0});}
     else if(rnd()<.5)boxes.push({x:x+w/2-17,y:GY-150,used:0});
     for(let q=0;q<3;q++)coins.push({x:x+w*.3+q*40,y:GY-40,t:0});
-    if(w>=360&&rnd()<.5+i*.06)ens.push({x:x+w*.5,y:GY-36,w:56,h:36,dir:rnd()<.5?-1:1,min:x+30,max:x+w-30,name:names[Math.floor(rnd()*names.length)],alive:1,sp:45+i*5});
+    if(w>=420&&rnd()<.4+i*.04)ens.push({x:x+w*.5,y:GY-36,w:56,h:36,dir:rnd()<.5?-1:1,min:x+110,max:x+w-140,name:names[Math.floor(rnd()*names.length)],alive:1,sp:45+i*5});
     x+=w;
   }
   const gx=x+90;segs.push({x:x+90,w:700});
@@ -426,7 +426,7 @@ function startLevel(i){
   curLvl=i;const T=TYPES[CH.type];const W=genWorld(i);
   G={i,...W,t:0,phase:'count',cd:3.9,hearts:T.hp,maxHp:T.hp,item:null,turbo:0,shield:0,jboost:0,inv:0,cn:0,stomps:0,place:0,fin:0,boxTaken:0,rocket:0,
    p:{x:90,y:GY-T.h,vx:0,vy:0,w:T.w,h:T.h,onG:true,jumps:0,coy:0,dir:1,cp:90,anim:0},
-   riv:RIV.map((r,k)=>({...r,sp:236+i*3+r.d+(k*2),x:40+k*8,done:0,ft:(W.gateX-40)/(236+i*3+r.d+k*2)+ (0)}) ),camX:0,start:performance.now(),msg:'',msgT:0,tick:0};
+   riv:RIV.map((r,k)=>({...r,sp:205+i*4+r.d+(k*2),x:40+k*8,done:0,ft:0}) ),camX:0,start:performance.now(),msg:'',msgT:0,tick:0};
   show(null);beep(440,.1);
 }
 function toast(m,t){G.msg=m;G.msgT=t||1.6}
