@@ -90,7 +90,7 @@ const ACTIONS = {
     const m = await getMeta(code);
     if (!m) return { err: 'Raum nicht gefunden', gone: 1 };
     const host = b.hk && b.hk === m.hk;
-    const out = { now: Date.now(), ph: m.ph, qi: m.qi, ts: m.ts, v: m.v, seed: m.seed, cfg: m.cfg, msg: m.msg || null, pz: m.pz || 0 };
+    const out = { now: Date.now(), ph: m.ph, qi: m.qi, ts: m.ts, v: m.v, seed: m.seed, cfg: m.cfg, msg: m.msg || null, pz: m.pz || 0, ended: m.ended || 0 };
     const paceQ = !!(m.cfg && m.cfg.pace && m.ph === 'q');
     const full = host || paceQ || m.ph === 'lobby' || m.ph === 'reveal' || m.ph === 'end';
     if (full) {
@@ -157,6 +157,7 @@ const ACTIONS = {
       }
       if (b.ph === 'reveal' && m.ph !== 'q') return { stale: 1 };
       if (b.ph === 'end' && m.ph === 'end') return { stale: 1 };
+      if (b.ph === 'end') m.ended = (m.ph === 'q' || (m.ph === 'reveal' && m.qi + 1 < (m.cfg && m.cfg.n ? m.cfg.n : 99))) ? 1 : 0;
       m.ph = b.ph;
       m.ts = Date.now();
       m.pz = 0;
@@ -192,6 +193,7 @@ const ACTIONS = {
     m.seed = Math.floor(Math.random() * 2 ** 31);
     m.v = (m.v || 1) + 1;
     m.pz = 0;
+    m.ended = 0;
     if (m.ph !== 'lobby') { m.ph = 'q'; m.qi = 0; m.ts = Date.now(); }
     const all = flat(await one(['HGETALL', pk(code)]));
     for (const [pid, v] of Object.entries(all)) {
