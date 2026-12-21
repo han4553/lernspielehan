@@ -423,23 +423,25 @@ const FEAT=[
  {laser:.6,chair:.4,turbo:.5},
  {steps:1,bat:.4,spring:.3},
  {belt:.2,mover:.2,crumble:.2,laser:.2,thwomp:.2,spike:.25,chair:.2,turbo:.2,spring:.15,bat:.2,tower:.2,walker:.2}];
+const MIX=[{spring:.25,bat:.25,hill:1},{belt:.25,spike:.25,hill:1},{belt:.2,mover:.3,laser:.2,hill:1},{spike:.25,belt:.2,spring:.25,hill:1},{spike:.25,mover:.3,thwomp:.25,hill:1},{belt:.25,laser:.25,crumble:.3},{}];
 function genWorld(i){
-  const F=FEAT[i],rnd=mul32(i*977+31);
+  const F=Object.assign({},MIX[i],FEAT[i]),rnd=mul32(i*977+31);
   const segs=[],plats=[],coins=[],boxes=[],ens=[],movers=[],crum=[],springs=[],spikes=[],thw=[],lasers=[],pads=[],belts=[];
   const names=['#DIV/0!','#BEZUG!','#NAME?','#WERT!','#NV','#ZAHL!'];
-  segs.push({x:0,w:560,y:GY});let x=560,prevY=GY;const n=13+i*2;
+  segs.push({x:0,w:560,y:GY});let x=560,prevY=GY,lastSp=null;const n=22+i*3;
   for(let k=0;k<n;k++){
     let gap=70+Math.floor(rnd()*(55+i*3));let gf=null;
     if(k>0&&k<n-1){if(rnd()<(F.mover||0)){gf='mover';gap=185+Math.floor(rnd()*20)}else if(rnd()<(F.crumble||0)){gf='crumble';gap=190+Math.floor(rnd()*15)}}
     let w=320+Math.floor(rnd()*260);let sy=GY;
     if(F.steps){const o=[-50,-25,0,25,50];sy=clamp(prevY+o[Math.floor(rnd()*5)],GY-100,GY);if(k===n-1)sy=GY}
+    else if(F.hill&&k>0&&k<n-1){const o=[-30,0,0,30];sy=clamp(prevY+o[Math.floor(rnd()*4)],GY-60,GY)}else if(F.hill)sy=GY;
     const top=Math.min(prevY,sy);
     for(let q=0;q<3;q++)coins.push({x:x+gap*(q+1)/4,y:top-60-Math.sin((q+1)/4*Math.PI)*70,t:0});
     if(gf==='mover'){const m={x:x+gap/2-50,x0:x+gap/2-50,y:prevY-12,w:100,h:14,ax:34,sp:1.1,ph:rnd()*6,dx:0,dy:0,mv:1};movers.push(m);coins.push({x:x+gap/2,y:prevY-50,t:0})}
     if(gf==='crumble'){const s=(gap-76)/2;for(let q=0;q<3;q++){crum.push({x:x+10+s*q,y:prevY-8,w:56,h:14,t:-1,gone:0,resp:0,cr:1});coins.push({x:x+38+s*q,y:prevY-46,t:0})}}
     x+=gap;const sg={x,w,y:sy};segs.push(sg);prevY=sy;
     const cx=x+w/2;let special=null,hadPlat=false;
-    if(w>=380&&k>0&&k<n-1){const sp=['belt','spike','spring','thwomp','laser','turbo','tower'].filter(s=>F[s]&&rnd()<F[s]);if(sp.length)special=sp[Math.floor(rnd()*sp.length)]}
+    if(w>=380&&k>0&&k<n-1){const sp=['belt','spike','spring','thwomp','laser','turbo','tower'].filter(s=>F[s]&&s!==lastSp&&rnd()<F[s]);if(sp.length)special=sp[Math.floor(rnd()*sp.length)];lastSp=special}
     if(rnd()<.75&&special!=='tower'&&special!=='spring'){const pw=120+Math.floor(rnd()*70),px=x+50+rnd()*(w-pw-100);plats.push({x:px,y:sy-100,w:pw,h:14});hadPlat=true;
       for(let q=0;q<3;q++)coins.push({x:px+pw*(q+.5)/3,y:sy-135,t:0});
       if(rnd()<.35&&!special){const p2=px+rnd()*30;plats.push({x:p2,y:sy-200,w:100,h:14});coins.push({x:p2+50,y:sy-235,t:0})}
@@ -461,7 +463,23 @@ function genWorld(i){
     x+=w;
   }
   const gx=x+90;segs.push({x:x+90,w:700,y:GY});
-  return{segs,plats,coins,boxes,ens,movers,crum,springs,spikes,thw,lasers,pads,belts,gateX:gx+500,worldW:gx+700};
+  // Formel-Zone: Zahlenzellen einsammeln
+  const FN=['SUMME','MITTELWERT','MAX','MIN','ANZAHL','SUMME','MAX'];const fn=FN[i];
+  const busy=s=>[].concat(springs,spikes,thw,lasers,pads,belts,movers,crum,ens,plats,boxes).some(o=>o.x+(o.w||0)>s.x&&o.x<s.x+s.w);
+  let zs=null;for(let q=Math.floor(segs.length*.45);q<segs.length-2;q++){const s=segs[q];if(s.w>=420&&!busy(s)){zs=s;break}}
+  if(!zs){const cand=segs.slice(Math.floor(segs.length*.4),-2).find(s=>s.w>=400)||segs.slice(2,-2).find(s=>s.w>=380);
+    if(cand){zs=cand;const inz=o=>o.x+(o.w||0)>cand.x-20&&o.x<cand.x+cand.w+20;
+      for(const arr of [springs,spikes,thw,lasers,pads,belts,movers,crum,ens,plats,boxes]){for(let q=arr.length-1;q>=0;q--)if(inz(arr[q]))arr.splice(q,1)}}}
+  let zone=null;
+  if(zs){const cells=[];const rv=mul32(i*131+7);const vals=[];for(let q=0;q<4;q++)vals.push(fn==='ANZAHL'?(q%2?'x':10+Math.floor(rv()*40)):(fn==='MITTELWERT'?[10,20,30,40][q]+Math.floor(rv()*3)*0:2+Math.floor(rv()*18)));
+    if(fn==='MITTELWERT'){const b=10+Math.floor(rv()*10);for(let q=0;q<4;q++)vals[q]=b+[-6,-2,2,6][q]}
+    const gap=Math.min(90,(zs.w-120)/3);const x0=zs.x+(zs.w-gap*3)/2;
+    for(let q=0;q<4;q++)cells.push({x:x0+q*gap,y:zs.y-85-(q%2)*55,v:vals[q],t:0,lab:'A'+(q+1)});
+    let res;const nums=vals.filter(v=>typeof v==='number');
+    if(fn==='SUMME')res=nums.reduce((a,b)=>a+b,0);else if(fn==='MITTELWERT')res=nums.reduce((a,b)=>a+b,0)/nums.length;else if(fn==='MAX')res=Math.max(...nums);else if(fn==='MIN')res=Math.min(...nums);else res=nums.length;
+    const opts=[res,res+(fn==='ANZAHL'?1:5),Math.max(0,res-(fn==='ANZAHL'?1:3))].map(v=>Math.round(v*10)/10);
+    zone={fn,cells,res:Math.round(res*10)/10,opts,got:0,done:0,x0:zs.x,x1:zs.x+zs.w}}
+  return{zone,segs,plats,coins,boxes,ens,movers,crum,springs,spikes,thw,lasers,pads,belts,gateX:gx+500,worldW:gx+700};
 }
 const segY=x=>{for(const s of G.segs)if(x>=s.x-1&&x<=s.x+s.w+1)return s.y;return GY};
 const thwY=(t,ph)=>ph<2?t.y0:ph<2.2?t.y0+(t.yd-t.y0)*((ph-2)/.2):ph<2.7?t.yd:t.yd+(t.y0-t.yd)*((ph-2.7)/.5);
@@ -493,6 +511,7 @@ function useItem(){
 }
 function update(dt){
   const g=G,p=g.p,T=TYPES[CH.type];
+  if(g.zq)return;
   g.tick+=dt;
   if(g.msgT>0)g.msgT-=dt;
   if(g.phase==='count'){
@@ -540,6 +559,9 @@ function update(dt){
   for(const s of g.springs)if(s.pop>0)s.pop-=dt;
   if(p.y>WH+120){G.hearts--;beep(140,.3,'sawtooth',.08);if(G.hearts<=0){gameOver();return}respawn();toast('Zurück zum Checkpoint')}
   p.anim+=dt*Math.abs(p.vx)/250;
+  // Formel-Zone
+  if(g.zone&&!g.zone.done)for(const c of g.zone.cells){if(!c.t&&Math.abs(c.x-p.x)<p.w/2+20&&Math.abs(c.y-(p.y+p.h/2))<p.h/2+22){c.t=1;g.zone.got++;S.score+=15;beep(520+g.zone.got*110,.12,'triangle',.07);g.msg=c.lab+' = '+c.v;g.msgT=.9;
+    if(g.zone.got===4){g.zone.done=1;openZQ()}}}
   // Münzen
   for(const c of g.coins){if(!c.t&&Math.abs(c.x-p.x)<p.w/2+14&&Math.abs(c.y-(p.y+p.h/2))<p.h/2+14){c.t=1;g.cn++;S.score+=10;beep(990+(g.cn%5)*60,.06,'triangle',.05)}}
   // Boxen
@@ -567,6 +589,11 @@ function draw(){
   const gr=ctx.createLinearGradient(0,0,0,CH_);gr.addColorStop(0,L.sky[0]);gr.addColorStop(1,L.sky[1]);ctx.fillStyle=gr;ctx.fillRect(0,0,CW,CH_);
   ctx.scale(SC,SC);const ty=VH-WH;ctx.translate(0,ty);
   const camX=clamp(g.p.x-VW*.3,0,Math.max(0,g.worldW-VW));g.camX=camX;
+  // Sonne, Wolken, Hügel (Parallax)
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(VW-110,-ty+88,34,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.arc(VW-110,-ty+88,52,0,7);ctx.fill();
+  for(let k=0;k<7;k++){const cx0=((k*330-camX*.12)%(VW+400)+VW+400)%(VW+400)-150,cy0=-ty+70+(k*53)%120;ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.ellipse(cx0,cy0,46,16,0,0,7);ctx.ellipse(cx0+30,cy0-8,32,15,0,0,7);ctx.ellipse(cx0-30,cy0-5,28,12,0,0,7);ctx.fill()}
+  for(let l=0;l<2;l++){ctx.fillStyle=l?'rgba(0,0,0,.09)':'rgba(0,0,0,.06)';const sp=l?.28:.18,bw=l?380:520;ctx.beginPath();ctx.moveTo(0,WH);for(let x=-bw;x<VW+bw;x+=bw){const o=((x-camX*sp)%(bw*2)+bw*2)%(bw*2);}
+   for(let x=0;x<=VW+40;x+=40){const wx=x+camX*sp;ctx.lineTo(x,GY-60-l*20-Math.sin(wx/(bw/3.1)+l*2)*38-Math.sin(wx/(bw/7))*12)}ctx.lineTo(VW,WH);ctx.fill()}
   // Raster-Hintergrund (Parallax)
   ctx.strokeStyle='rgba(0,0,0,.07)';ctx.lineWidth=1;const px=-(camX*.5)%80;
   ctx.beginPath();for(let x=px;x<VW;x+=80){ctx.moveTo(x,-ty);ctx.lineTo(x,WH)}for(let y=GY%40-ty%40-40;y<WH;y+=40){ctx.moveTo(0,y);ctx.lineTo(VW,y)}ctx.stroke();
@@ -577,6 +604,8 @@ function draw(){
   // Spaltenköpfe
   ctx.fillStyle='#217346';ctx.fillRect(0,-ty,VW,22);ctx.fillStyle='#fff';ctx.font='bold 13px Segoe UI,Arial';ctx.textAlign='center';
   for(let c=Math.floor(camX/160);c*160<camX+VW+160;c++){const x=c*160-camX;ctx.fillText(numCol(c%26+1),x+80,-ty+16);ctx.fillRect(x,-ty,1,22)}
+  ctx.fillStyle='#e6e6e6';ctx.fillRect(0,-ty+22,30,WH+ty);ctx.fillStyle='#555';ctx.font='11px Segoe UI,Arial';ctx.textAlign='center';
+  for(let y=GY%40;y<WH;y+=40){if(y<-ty+30)continue;ctx.fillText(Math.round((y-GY%40)/40)+1,15,y-14);ctx.fillStyle='#bbb';ctx.fillRect(0,y,30,1);ctx.fillStyle='#555'}
   ctx.translate(-camX,0);
   // Boden
   for(const s of g.segs){if(s.x>camX+VW||s.x+s.w<camX)continue;
@@ -594,7 +623,10 @@ function draw(){
     const off=(g.tick*60*b.dir)%30;for(let x=b.x-30+((off%30)+30)%30;x<b.x+b.w;x+=30){if(x<b.x)continue;ctx.beginPath();if(b.dir>0){ctx.moveTo(x,b.y+2);ctx.lineTo(x+10,b.y+6);ctx.lineTo(x,b.y+10)}else{ctx.moveTo(x+10,b.y+2);ctx.lineTo(x,b.y+6);ctx.lineTo(x+10,b.y+10)}ctx.fill()}}
   // Turbo-Pads
   for(const d of g.pads){ctx.fillStyle='#ff8f00';ctx.fillRect(d.x,d.y,d.w,d.h);ctx.fillStyle='#fff';for(let x=d.x+8;x<d.x+d.w-8;x+=18){ctx.beginPath();ctx.moveTo(x,d.y+1);ctx.lineTo(x+8,d.y+3);ctx.lineTo(x,d.y+5);ctx.fill()}}
-  for(const p of g.plats){ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.fillStyle=L.col;ctx.fillRect(p.x,p.y,p.w,5);ctx.strokeStyle='#555';ctx.strokeRect(p.x,p.y,p.w,p.h)}
+  for(const p of g.plats){ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(p.x+4,p.y+p.h+2,p.w,6);ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,p.w,p.h);
+    const nc=Math.max(1,Math.round(p.w/45)),cw=p.w/nc;ctx.strokeStyle='#b5b5b5';ctx.lineWidth=1;ctx.beginPath();for(let q=1;q<nc;q++){ctx.moveTo(p.x+q*cw,p.y);ctx.lineTo(p.x+q*cw,p.y+p.h)}ctx.stroke();
+    ctx.fillStyle='#333';ctx.font='bold 10px Consolas,monospace';ctx.textAlign='center';const tv=['42','=A1*2','7,5','=B2+3','1.250','=C3','19 %','=SUMME'];for(let q=0;q<nc;q++)ctx.fillText(tv[(Math.floor(p.x/7)+q)%tv.length],p.x+q*cw+cw/2,p.y+11);
+    ctx.fillStyle=L.col;ctx.fillRect(p.x,p.y,p.w,4);ctx.strokeStyle='#217346';ctx.lineWidth=2;ctx.strokeRect(p.x,p.y,p.w,p.h)}
   for(const m of g.movers){ctx.fillStyle='#fff';ctx.fillRect(m.x,m.y,m.w,m.h);ctx.fillStyle='#2f6fd6';ctx.fillRect(m.x,m.y,m.w,5);ctx.strokeStyle='#555';ctx.strokeRect(m.x,m.y,m.w,m.h);ctx.fillStyle='#2f6fd6';ctx.font='bold 12px Segoe UI';ctx.textAlign='center';ctx.fillText('◀ ▶',m.x+m.w/2,m.y+12)}
   for(const c of g.crum){if(c.gone)continue;const sh=c.t>0?Math.sin(g.tick*60)*2:0;ctx.fillStyle='#f3dcc2';ctx.fillRect(c.x+sh,c.y,c.w,c.h);ctx.strokeStyle='#7a4a1e';ctx.strokeRect(c.x+sh,c.y,c.w,c.h);ctx.beginPath();ctx.moveTo(c.x+sh+10,c.y);ctx.lineTo(c.x+sh+22,c.y+14);ctx.moveTo(c.x+sh+c.w-18,c.y);ctx.lineTo(c.x+sh+c.w-8,c.y+14);ctx.stroke()}
   for(const s of g.springs){const sq=s.pop>0?.5:1;ctx.fillStyle='#e91e63';ctx.fillRect(s.x,s.y+(1-sq)*14,s.w,14*sq);ctx.fillStyle='#fff';ctx.font='bold 11px Segoe UI';ctx.textAlign='center';ctx.fillText('FEDER',s.x+s.w/2,s.y+11)}
@@ -605,10 +637,13 @@ function draw(){
     else{ctx.fillStyle='rgba(255,40,40,.12)';ctx.fillRect(l.x+4,l.y,2,l.h)}}
   for(const t of g.thw){const sh=t.shake?Math.sin(g.tick*80)*3:0;ctx.strokeStyle='#555';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(t.x+t.w/2,t.y0-600);ctx.lineTo(t.x+t.w/2,t.cy);ctx.stroke();
     ctx.fillStyle='#5b5f66';ctx.fillRect(t.x+sh,t.cy,t.w,t.h);ctx.strokeStyle='#222';ctx.lineWidth=3;ctx.strokeRect(t.x+sh,t.cy,t.w,t.h);ctx.fillStyle=t.danger||t.shake?'#ff3b30':'#fff';ctx.fillRect(t.x+sh+14,t.cy+18,12,10);ctx.fillRect(t.x+sh+t.w-26,t.cy+18,12,10);ctx.fillStyle='#222';ctx.font='bold 13px Consolas,monospace';ctx.textAlign='center';ctx.fillText('WENN',t.x+sh+t.w/2,t.cy+50)}
+  // Formel-Zone zeichnen
+  if(g.zone){const z=g.zone;ctx.fillStyle='rgba(33,115,70,.10)';ctx.fillRect(z.x0,GY-230,z.x1-z.x0,230);
+    for(const c of z.cells){if(c.x<camX-60||c.x>camX+VW+60)continue;const bob=Math.sin(g.tick*3+c.x)*3;ctx.globalAlpha=c.t?.35:1;ctx.fillStyle='#fff';ctx.fillRect(c.x-26,c.y-18+bob,52,38);ctx.strokeStyle=c.t?'#999':'#217346';ctx.lineWidth=3;ctx.strokeRect(c.x-26,c.y-18+bob,52,38);ctx.fillStyle='#217346';ctx.fillRect(c.x-26,c.y-18+bob,52,12);ctx.fillStyle='#fff';ctx.font='bold 10px Consolas,monospace';ctx.textAlign='center';ctx.fillText(c.lab,c.x,c.y-8+bob);ctx.fillStyle='#000';ctx.font='bold 17px Consolas,monospace';ctx.fillText(c.v,c.x,c.y+12+bob);ctx.globalAlpha=1}}
   // Boxen
-  for(const b of g.boxes){ctx.fillStyle=b.used?'#bbb':'#ffc400';ctx.fillRect(b.x,b.y+Math.sin(g.tick*3)*(b.used?0:3),34,34);ctx.strokeStyle='#7a5b00';ctx.lineWidth=3;ctx.strokeRect(b.x,b.y+Math.sin(g.tick*3)*(b.used?0:3),34,34);ctx.fillStyle='#fff';ctx.font='bold 24px Segoe UI';ctx.textAlign='center';ctx.fillText('?',b.x+17,b.y+27+Math.sin(g.tick*3)*(b.used?0:3))}
+  for(const b of g.boxes){ctx.fillStyle=b.used?'#bbb':'#ffc400';ctx.fillRect(b.x,b.y+Math.sin(g.tick*3)*(b.used?0:3),34,34);ctx.strokeStyle='#7a5b00';ctx.lineWidth=3;ctx.strokeRect(b.x,b.y+Math.sin(g.tick*3)*(b.used?0:3),34,34);ctx.fillStyle='#fff';ctx.font='italic bold 20px Georgia,serif';ctx.textAlign='center';ctx.fillText('fx',b.x+17,b.y+25+Math.sin(g.tick*3)*(b.used?0:3))}
   // Münzen
-  for(const c of g.coins){if(c.t||c.x<camX-30||c.x>camX+VW+30)continue;const sw=Math.abs(Math.cos(g.tick*4+c.x));ctx.fillStyle='#ffc400';ctx.beginPath();ctx.ellipse(c.x,c.y,11*sw+2,11,0,0,7);ctx.fill();ctx.strokeStyle='#8a6500';ctx.lineWidth=2;ctx.stroke()}
+  for(const c of g.coins){if(c.t||c.x<camX-30||c.x>camX+VW+30)continue;const sw=Math.abs(Math.cos(g.tick*4+c.x));ctx.fillStyle='#ffc400';ctx.beginPath();ctx.ellipse(c.x,c.y,11*sw+2,11,0,0,7);ctx.fill();ctx.strokeStyle='#8a6500';ctx.lineWidth=2;ctx.stroke();if(sw>.55){ctx.fillStyle='#8a6500';ctx.font='bold 13px Segoe UI';ctx.textAlign='center';ctx.fillText('€',c.x,c.y+5)}}
   // Gegner
   for(const e of g.ens){if(!e.alive||e.x<camX-80||e.x>camX+VW+80)continue;
     if(e.kind==='chair'){ctx.fillStyle='#6d4c41';ctx.fillRect(e.x-e.w/2+8,e.y,e.w-16,18);ctx.fillRect(e.x-4,e.y+18,8,14);ctx.fillRect(e.x-e.w/2+4,e.y+32,e.w-8,5);ctx.fillStyle='#222';for(const dx of[-22,0,22]){ctx.beginPath();ctx.arc(e.x+dx,e.y+40,4,0,7);ctx.fill()}ctx.fillStyle='#fff';ctx.fillRect(e.x+e.dir*10-3,e.y+4,6,6)}
@@ -648,6 +683,7 @@ function draw(){
   if(g.phase==='count'){const n=Math.ceil(g.cd-.9);ctx.font=`900 ${110*hs}px Segoe UI`;ctx.fillStyle=n>0?'#fff':'#ffc400';ctx.strokeStyle='#000';ctx.lineWidth=8;const tx=n>0?String(n):'LOS!';
     if(g.cd>0.0){ctx.strokeText(g.cd<.9?'LOS!':String(Math.max(1,n)),CW/2,CH_/2);ctx.fillText(g.cd<.9?'LOS!':String(Math.max(1,n)),CW/2,CH_/2)}
     ctx.font=`bold ${16*hs}px Segoe UI`;ctx.fillStyle='#fff';ctx.fillText('Tipp: Sprung kurz vor „LOS!“ halten = Raketenstart 🚀',CW/2,CH_/2+40*hs)}
+  if(g.zone&&g.phase==='run'&&(g.zone.got>0&&!g.zone.done||Math.abs(g.p.x-(g.zone.x0+g.zone.x1)/2)<650&&!g.zone.done)){const z=g.zone;ctx.font=`bold ${15*hs}px Consolas,monospace`;const parts=z.cells.map(c=>c.t?c.v:'_').join(' ; ');const txt='fx  ='+z.fn+'('+parts+')';const wd=ctx.measureText(txt).width+26;ctx.fillStyle='rgba(255,255,255,.93)';ctx.fillRect(CW/2-wd/2,CH_-52*hs,wd,30*hs);ctx.strokeStyle='#217346';ctx.lineWidth=2;ctx.strokeRect(CW/2-wd/2,CH_-52*hs,wd,30*hs);ctx.fillStyle='#000';ctx.textAlign='center';ctx.fillText(txt,CW/2,CH_-31*hs);ctx.font=`bold ${12*hs}px Segoe UI`;const tw=ctx.measureText('Springe und sammle A1 bis A4 ein!').width+20;ctx.fillStyle='#217346';ctx.fillRect(CW/2-tw/2,CH_-80*hs,tw,22*hs);ctx.fillStyle='#fff';ctx.fillText('Springe und sammle A1 bis A4 ein!',CW/2,CH_-64*hs)}
   if(g.phase==='run'&&g.t<7&&L.short){ctx.font=`bold ${17*hs}px Segoe UI`;ctx.globalAlpha=Math.min(1,(7-g.t));const wd=ctx.measureText(L.short).width+24;ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(CW/2-wd/2,CH_*.42,wd,32*hs);ctx.fillStyle='#fff';ctx.fillText(L.short,CW/2,CH_*.42+22*hs);ctx.globalAlpha=1}
   if(g.msgT>0){ctx.font=`900 ${34*hs}px Segoe UI`;ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=6;ctx.strokeText(g.msg,CW/2,CH_*.3);ctx.fillText(g.msg,CW/2,CH_*.3)}
 }
@@ -840,7 +876,20 @@ function podium(){
   document.querySelectorAll('[data-pi]').forEach(cv=>{const a=order[+cv.dataset.pi];drawChar(cv.getContext('2d'),a.cfg,55,96,1.5,0,1,true)});
   $('pAgain').onclick=()=>show('menu');
 }
-window.__xr={get G(){return G},get TK(){return TK},get S(){return S},startLevel,openTasks,levelResult,podium,gotoIntro,LEVELS,CH,get mode(){return mode}};
+function zoneText(z,full){const arr=z.cells.map(c=>c.t?c.v:'…');return '='+z.fn+'(A1:A4)'+(full?'':'')}
+function openZQ(){const g=G,z=g.zone;g.zq=1;keys.l=keys.r=keys.j=0;
+  let d=$('zq');if(d)d.remove();d=document.createElement('div');d.id='zq';
+  d.style.cssText='position:fixed;inset:0;background:rgba(10,30,20,.72);display:flex;align-items:center;justify-content:center;z-index:50;font-family:Segoe UI,Arial,sans-serif';
+  const opts=z.opts.slice();for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+  const cellsT=z.cells.map(c=>`<td style="border:1px solid #bbb;padding:6px 12px;background:#fff;color:#000"><div style="font-size:10px;color:#777">${c.lab}</div><b>${c.v}</b></td>`).join('');
+  const expl={SUMME:'addiert alle Zahlen.',MITTELWERT:'bildet den Durchschnitt.',MAX:'liefert die größte Zahl.',MIN:'liefert die kleinste Zahl.',ANZAHL:'zählt nur die Zellen mit Zahlen.'}[z.fn];
+  d.innerHTML=`<div style="background:#fff;color:#000;border-radius:14px;padding:18px 22px;max-width:460px;width:92%;border:4px solid #217346;text-align:center"><div style="font-weight:800;font-size:18px;color:#217346">Formel-Zelle gefüllt!</div><table style="margin:10px auto;border-collapse:collapse"><tr>${cellsT}</tr></table><div style="background:#f3f3f3;border:1px solid #999;padding:6px 10px;font-family:Consolas,monospace;font-size:17px;margin-bottom:6px">fx &nbsp;=${z.fn}(A1:A4)</div><div style="font-size:13px;margin-bottom:10px">${z.fn} ${expl} Was zeigt die Zelle an?</div><div id="zqo" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"></div><div id="zqm" style="min-height:22px;margin-top:10px;font-size:13px;font-weight:700"></div></div>`;
+  document.body.appendChild(d);const box=d.querySelector('#zqo');
+  opts.forEach(v=>{const b=document.createElement('button');b.textContent=String(v).replace('.',',');b.style.cssText='font-size:20px;font-weight:800;padding:8px 20px;border:3px solid #217346;background:#e8f5ec;color:#000;border-radius:10px;cursor:pointer';b.onclick=()=>zqAnswer(v);box.appendChild(b)})}
+function zqAnswer(v){const g=G,z=g.zone;if(!g.zq)return;
+  if(v===z.res){const d=$('zq');if(d)d.remove();g.zq=0;S.score+=150;g.hearts=Math.min(TYPES[CH.type].hp,g.hearts+1);g.msg='Richtig! +150 Punkte';g.msgT=1.6;beep(880,.25,'triangle',.08)}
+  else{const m=$('zqm');if(m){m.style.color='#b00020';m.textContent='Nicht ganz. Rechne die Zahlen in A1 bis A4 noch einmal durch.'}beep(200,.2,'sawtooth',.05)}}
+window.__xr={zqAnswer,get G(){return G},get TK(){return TK},get S(){return S},startLevel,openTasks,levelResult,podium,gotoIntro,LEVELS,CH,get mode(){return mode}};
 resize();
 </script>
 </body>
