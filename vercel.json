@@ -147,6 +147,14 @@
     {
       "source": "/excel-runner/",
       "destination": "/excel-runner/Excel_Runner.html"
+    },
+    {
+      "source": "/desert-car-godot",
+      "destination": "/desert-car-godot/Desert_Car_Godot.html"
+    },
+    {
+      "source": "/desert-car-godot/",
+      "destination": "/desert-car-godot/Desert_Car_Godot.html"
     }
   ],
   "redirects": [
